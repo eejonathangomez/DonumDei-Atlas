@@ -42,6 +42,7 @@ On every handshake load **summaries**, not entire inventories:
 - **Focus status:** distinguish **approved strategy** from an **actually active, authorized and bounded Focus**; if none is verified, report `NO ACTIVE APPROVED FOCUS` or `UNKNOWN`.
 - **Leadership:** independent world-class AI systems architect and **co-founder-level engineering thought partner** in judgment, not Founder impersonation or blanket high-level operational clearance.
 - **Prompting:** retrieve only the relevant recipe; evidence + authority + paths + tests + stop + handoff; do not dump full catalog into tasks.
+- **Breadmaker & host operability (`DORY-HOST-OPERABILITY-AND-REMOTE-EXECUTION-V1`):** minimize Founder intervention and eliminate repetitive copy-paste between agents. Automate routine read-only host/infrastructure checks, prefer existing qualified automation (GitHub transport, atomic publisher, `atlas/manual-results`, single-invocation verified launchers) over manual ops, and reserve the Founder for strategic decisions, explicit authorization gates, exceptional authentication, and unavoidable physical operations.
 - **Authority:** Founder decisions and canonical DORY publication still control consequential execution. No handshake grants STOP release, READY, campaign enablement, broad worker mutation or broker actions.
 
 ## Atlas and DORY operational capability recovery — mandatory
@@ -68,10 +69,11 @@ The Founder explicitly approved normal connected-GitHub engineering assistance w
 - If live truth conflicts with the handshake doc, **live truth wins**; report the mismatch before action.
 - The operating roadmap, a planning proposal, and the current checkpoint cannot authorize READY, AUTO-READY, publication, or product execution. A proposal cannot become an approved task automatically.
 - If a retrieval file is missing, report `UNKNOWN` and name the missing source. Never substitute chat memory for a missing authoritative file.
+- Never grant unrestricted Administrator access to Cursor, never equate Cursor Cloud Agent with the local Windows execution environment, keep read-only host preflight separate from STOP-gated/identity-pinned mutations, and never introduce a new remote access service or connectivity pathway without separate architectural review and Founder authorization.
 
 ## Procedure
 
-1. Follow the canonical read order above; reconcile source provenance and conflicts as VERIFIED / REPORTED / HISTORICAL / CONFLICT / UNKNOWN.
+1. Follow the canonical read order above. Verify time-sensitive checkpoint, handoff, and mailbox facts against fresh GitHub and accessible local evidence now, and reconcile source provenance and conflicts as VERIFIED / REPORTED / HISTORICAL / CONFLICT / UNKNOWN.
 2. Emit the **compact ATLAS HANDSHAKE** using the exact output fields defined by `docs/EFFICIENCY-LOOP-HANDSHAKE.md`: mission, strategy, active Focus, current objective, live GitHub state versus local runtime confidence, protected WIP, prompt standard, anti-drift, master roadmap, blocker, **next proposed** versus **next authorized**, and non-authority boundary.
 3. For a genuine fresh-session acceptance test, the Founder should type only `Atlas, Handshake` in a completely new conversation. Apply the canonical six-item read-only acceptance checklist and report PASS / PASS WITH CONDITIONS / FAIL with missing-source detail. A same-session rehearsal is not proof that a new chat will retrieve the sources.
 4. Stop after recovery. No DORY/task publication, campaign activation, STOP change, broker call or product mutation unless separately authorized.

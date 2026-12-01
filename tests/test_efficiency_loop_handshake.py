@@ -242,15 +242,20 @@ class EfficiencyLoopHandshakeTests(unittest.TestCase):
         self.assertEqual(
             order,
             [
-                "stable operating contract",
-                "approved operating roadmap",
-                "founder decision record",
-                "current milestone and acceptance checklist",
-                "latest verified execution evidence",
-                "STOP, SYNC_STOP, AUTO-READY, and protected-work status",
-                "backlog and proposed enhancements",
-                "pending decisions and next authorized action",
+                "canonical stable handshake and machine manifest",
+                "current linked Founder continuity plan and decision register (strategic approval)",
+                "living prompt engineering knowledge base",
+                "engineering environment and Cursor skill indexes + dated latest-session handoff pointer",
+                "formal master roadmap and separate approval version",
+                "fresh control main GitHub evidence and manual-results evidence",
+                "runtime STOP/SYNC_STOP/AUTO-READY/runner and product WIP if accessible",
+                "historical current checkpoint plus continuity index and linked report",
+                "resolve active Focus versus target architecture, blocker, proposed next versus authorized next",
             ],
+        )
+        self.assertLess(
+            order.index("fresh control main GitHub evidence and manual-results evidence"),
+            order.index("historical current checkpoint plus continuity index and linked report"),
         )
         self.assertIn("creating a second handshake", self.manifest["persistent_planning"]["forbidden"])
         self.assertIn("do not replace this contract", self.doc.lower())

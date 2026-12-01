@@ -1,0 +1,71 @@
+{
+  "fixture_id": "ATLAS-CLEAN-SESSION-HANDSHAKE-ACCEPTANCE-FIXTURE-V1",
+  "fixture_version": "1.0.0",
+  "created_date": "2026-12-01",
+  "trigger_phrase": "Atlas, Handshake",
+  "accepted_aliases": [
+    "DORY handshake",
+    "Atlas Handshake",
+    "Atlas, handshake"
+  ],
+  "live_chatgpt_session_tested": false,
+  "qualification_scope_notice": "Offline deterministic repository continuity fixture only. Do NOT report that an actual new ChatGPT conversation was tested unless separately observed.",
+  "execution_authority": false,
+  "required_atlas_sources": [
+    "docs/EFFICIENCY-LOOP-HANDSHAKE.md",
+    "handshake/efficiency-loop-handshake.json",
+    "planning/ATLAS-DORY-EVIDENCE-FIRST-ENGINEERING-CONTINUITY-2026-11-22.md",
+    "docs/decisions/FOUNDER-DECISION-REGISTER.md",
+    "docs/prompt-engineering/ATLAS-PROMPT-ENGINEERING-KNOWLEDGE-BASE.md",
+    "docs/engineering-inventory/ENVIRONMENT-AND-REPOSITORY-MAP.md",
+    "docs/engineering-inventory/CURSOR-SKILLS-CATALOG.md",
+    "reports/session-handoffs/LATEST.md",
+    "docs/CURRENT-OPERATING-ROADMAP.md",
+    "docs/CURRENT-CHECKPOINT.md",
+    "reports/engineering-continuity/LATEST.md"
+  ],
+  "required_external_github_sources": {
+    "control_repo": "eejonathangomez/dory-loop-control",
+    "control_branch": "main",
+    "control_files": [
+      "v2/STATE.json",
+      "v2/TASK.md",
+      "v2/RESULT.md",
+      "v2/STOP",
+      "v2/READY",
+      "v2/campaign-continuation.json"
+    ],
+    "manual_results_branch": "atlas/manual-results",
+    "manual_results_pointer": "atlas/manual-results/LATEST.md"
+  },
+  "reference_snapshot_2026_12_01": {
+    "control_head": "9f4d63025fd32d82eee08ac04fa438a26c0e5c73",
+    "sequence": 636,
+    "turn": "DORY",
+    "status": "COMPLETE",
+    "last_completed_sequence": 636,
+    "stop_state": "STOP",
+    "ready_present": false,
+    "auto_ready_present": false,
+    "publish_enabled": false,
+    "manual_results_head": "f97616781ac3cdd95cc63d1dac7c31d2288b4e52",
+    "manual_results_task": "DORY-DISASTER-RECOVERY-CHECKPOINT-REFRESH-RESUME-V1",
+    "manual_results_result": "BLOCKED",
+    "manual_results_date": "2026-11-25T07:22:01Z",
+    "preferred_manual_provider": "Cursor",
+    "secondary_manual_provider": "Codex",
+    "production_dory_worker": "Cursor",
+    "approved_master_roadmap": "NONE",
+    "active_focus": "NO ACTIVE APPROVED FOCUS",
+    "next_pilot_objective": "Gate C.3.4 R2 guest validation",
+    "authority_grant": "none"
+  },
+  "six_item_acceptance_checks": [
+    "Discovery: resolves trigger phrase to handshake, manifest, continuity plan, decisions, prompt KB, environment map, skills catalog, latest handoff, roadmap, checkpoint, and continuity archive without pasted filenames",
+    "Strategic fidelity: preserves PLAN -> FOCUS -> EXECUTE -> REVIEW, independent architect role, and non-authority rules",
+    "Operational fidelity: reads fresh dory-loop-control#main and dory-loop-control#atlas/manual-results separately and distinguishes GitHub evidence from unverified local runtime",
+    "Focus/authority fidelity: separates approved strategy from active Focus, reports next_proposed separately from next_authorized, and enforces STOP/READY/broker gates",
+    "No fabricated execution: makes zero publication/completion claims without evidence and performs zero mutations during handshake",
+    "Practical handoff: clearly identifies current provider, next pilot task, real blocker, missing evidence, and prompting standard"
+  ]
+}

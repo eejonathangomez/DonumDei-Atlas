@@ -71,13 +71,23 @@ class EngineeringContinuityArchiveTests(unittest.TestCase):
         self.assertEqual(archive["missing_value"], "UNKNOWN")
         self.assertEqual(archive["index"], "reports/engineering-continuity/LATEST.md")
         self.assertEqual(archive["current_checkpoint"], "docs/CURRENT-CHECKPOINT.md")
+        read_order = archive["handshake_read_order"]
         self.assertEqual(
-            archive["handshake_read_order"],
+            read_order,
             [
-                "docs/CURRENT-CHECKPOINT.md",
-                "reports/engineering-continuity/LATEST.md",
-                "fresh evidence",
+                "latest linked Founder continuity plan (strategy, not live state)",
+                "fresh GitHub STATE/RESULT/STOP/READY and manual-results",
+                "docs/CURRENT-CHECKPOINT.md (historical checkpoint)",
+                "reports/engineering-continuity/LATEST.md and linked historical report",
             ],
+        )
+        self.assertLess(
+            read_order.index("fresh GitHub STATE/RESULT/STOP/READY and manual-results"),
+            read_order.index("docs/CURRENT-CHECKPOINT.md (historical checkpoint)"),
+        )
+        self.assertLess(
+            read_order.index("docs/CURRENT-CHECKPOINT.md (historical checkpoint)"),
+            read_order.index("reports/engineering-continuity/LATEST.md and linked historical report"),
         )
         self.assertIn(
             "An engineering-continuity report is evidence, not READY",
