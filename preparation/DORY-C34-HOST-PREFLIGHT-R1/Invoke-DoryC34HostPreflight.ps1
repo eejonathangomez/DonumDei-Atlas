@@ -2,9 +2,10 @@
 .SYNOPSIS
     Read-only consolidated host safety preflight for Gate C.3.4 R2.
 .DESCRIPTION
-    Inspects Hyper-V VMs, Gateway GUID, virtual switches, VM/host network adapters
-    and MACs, Gateway DVD controller/location and emptiness, VHDX attachments,
-    R2 ISO size/SHA-256, local and published DORY STOP state, external/unknown disk
+    Inspects Hyper-V VMs, Gateway GUID, Gateway EFI firmware boot order and Secure Boot,
+    virtual switches, VM/host network adapters and MACs, Gateway DVD controller/location
+    and emptiness, VHDX attachments, R2 ISO size/SHA-256, local and freshly fetched
+    published DORY STOP state (via git ls-remote + git fetch), external/unknown disk
     attachment state, and unexpected additional infrastructure.
     Strictly read-only; never escalates privileges, starts/stops VMs, or mutates files.
     Fail-closed exit codes: 0 = PASS, 1 = FAIL, 2 = UNKNOWN.
@@ -89,37 +90,43 @@ function Get-PrivilegeContext {
 
 function Get-LiveHostSnapshot {
     $snap = [ordered]@{
-        mode                = 'LIVE'
-        privilege_context   = (Get-PrivilegeContext)
-        vms                 = $null
-        vms_error           = $null
-        switches            = $null
-        switches_error      = $null
-        vm_adapters         = $null
-        vm_adapters_error   = $null
-        host_adapters       = $null
-        host_adapters_error = $null
-        gateway_dvd         = $null
-        gateway_dvd_error   = $null
-        all_dvds            = $null
-        all_dvds_error      = $null
-        vhdx                = $null
-        vhdx_error          = $null
-        r2_iso              = $null
-        r2_iso_error        = $null
-        control             = [ordered]@{
-            local_stop         = $null
-            local_stop_error   = $null
-            published_stop     = $null
-            published_stop_err = $null
-            ready_present      = $null
-            sync_stop_present  = $null
-            auto_ready_present = $null
+        mode                   = 'LIVE'
+        script_path            = $PSCommandPath
+        privilege_context      = (Get-PrivilegeContext)
+        vms                    = $null
+        vms_error              = $null
+        gateway_firmware       = $null
+        gateway_firmware_error = $null
+        switches               = $null
+        switches_error         = $null
+        vm_adapters            = $null
+        vm_adapters_error      = $null
+        host_adapters          = $null
+        host_adapters_error    = $null
+        gateway_dvd            = $null
+        gateway_dvd_error      = $null
+        all_dvds               = $null
+        all_dvds_error         = $null
+        vhdx                   = $null
+        vhdx_error             = $null
+        r2_iso                 = $null
+        r2_iso_error           = $null
+        control                = [ordered]@{
+            local_stop           = $null
+            local_stop_error     = $null
+            published_stop       = $null
+            published_stop_err   = $null
+            remote_main_sha      = $null
+            fetched_main_sha     = $null
+            live_remote_verified = $false
+            ready_present        = $null
+            sync_stop_present    = $null
+            auto_ready_present   = $null
         }
-        disks               = $null
-        disks_error         = $null
-        volumes             = $null
-        volumes_error       = $null
+        disks                  = $null
+        disks_error            = $null
+        volumes                = $null
+        volumes_error          = $null
     }
 
     try {
@@ -134,6 +141,25 @@ function Get-LiveHostSnapshot {
         $snap.vms = $rows
     } catch {
         $snap.vms_error = $_.Exception.Message
+    }
+
+    try {
+        $fw = Get-VMFirmware -VMName 'DORY-Pilot-Gateway' -ErrorAction Stop
+        $bootRows = @($fw.BootOrder | ForEach-Object {
+            [ordered]@{
+                boot_type     = $_.BootType.ToString()
+                description   = [string]$_.Description
+                firmware_path = [string]$_.FirmwarePath
+            }
+        })
+        $snap.gateway_firmware = [ordered]@{
+            secure_boot                   = $fw.SecureBoot.ToString()
+            secure_boot_template          = [string]$fw.SecureBootTemplate
+            preferred_network_boot        = $fw.PreferredNetworkBootProtocol.ToString()
+            boot_order                    = $bootRows
+        }
+    } catch {
+        $snap.gateway_firmware_error = $_.Exception.Message
     }
 
     try {
@@ -240,11 +266,31 @@ function Get-LiveHostSnapshot {
     }
 
     try {
-        $pubOut = & git -C $ControlRepoPath show 'origin/main:v2/STOP' 2>&1
+        $lsRemoteOut = & git -C $ControlRepoPath ls-remote --heads origin main 2>&1
         if ($LASTEXITCODE -ne 0) {
-            $snap.control.published_stop_err = ($pubOut | Out-String).Trim()
+            $snap.control.published_stop_err = "git ls-remote failed: $(($lsRemoteOut | Out-String).Trim())"
         } else {
-            $snap.control.published_stop = (($pubOut | Out-String).Trim())
+            $lsLine = (($lsRemoteOut | Out-String).Trim() -split "`r?`n" | Where-Object { $_ -match 'refs/heads/main$' } | Select-Object -First 1)
+            if ([string]::IsNullOrWhiteSpace($lsLine)) {
+                $snap.control.published_stop_err = 'git ls-remote did not return refs/heads/main'
+            } else {
+                $remoteSha = ($lsLine -split '\s+')[0].Trim()
+                $snap.control.remote_main_sha = $remoteSha
+                $fetchOut = & git -C $ControlRepoPath fetch --quiet origin main 2>&1
+                if ($LASTEXITCODE -ne 0) {
+                    $snap.control.published_stop_err = "git fetch origin main failed: $(($fetchOut | Out-String).Trim())"
+                } else {
+                    $fetchedSha = ((& git -C $ControlRepoPath rev-parse origin/main 2>&1 | Out-String).Trim())
+                    $snap.control.fetched_main_sha = $fetchedSha
+                    $pubOut = & git -C $ControlRepoPath show "${remoteSha}:v2/STOP" 2>&1
+                    if ($LASTEXITCODE -ne 0) {
+                        $snap.control.published_stop_err = ($pubOut | Out-String).Trim()
+                    } else {
+                        $snap.control.published_stop = (($pubOut | Out-String).Trim())
+                        $snap.control.live_remote_verified = ($remoteSha -eq $fetchedSha)
+                    }
+                }
+            }
         }
     } catch {
         $snap.control.published_stop_err = $_.Exception.Message
@@ -343,7 +389,31 @@ function Evaluate-PreflightSnapshot {
         }
     }
 
-    # 3. Virtual switch types (no External, no extra unexpected switches)
+    # 3. Gateway EFI firmware & boot order
+    $gwFw = Get-OptionalProp -Obj $Snap -Name 'gateway_firmware'
+    $gwFwErr = Get-OptionalProp -Obj $Snap -Name 'gateway_firmware_error'
+    if ($gwFwErr -or $null -eq $gwFw) {
+        $checks.Add((New-CheckResult -Id 'gateway_firmware' -Name 'DORY-Pilot-Gateway EFI firmware & boot order' -Status 'UNKNOWN' `
+            -Summary 'Unable to query DORY-Pilot-Gateway EFI firmware' -Command 'Get-VMFirmware -VMName DORY-Pilot-Gateway' `
+            -ErrorDetail ([string]$gwFwErr)))
+    } else {
+        $boot = @($gwFw.boot_order)
+        $firstOk = $boot.Count -ge 4 -and $boot[0].boot_type -eq 'File' -and $boot[0].description -eq 'Ubuntu' -and $boot[0].firmware_path -like '*\EFI\ubuntu\shimx64.efi'
+        $dvdOk = $boot.Count -ge 4 -and $boot[1].boot_type -eq 'Drive' -and $boot[1].firmware_path -like '*/Scsi(0,1)'
+        $sbTemplate = Get-OptionalProp -Obj $gwFw -Name 'secure_boot_template'
+        $secureBootOk = ($gwFw.secure_boot -eq 'On') -and ($sbTemplate -eq 'MicrosoftUEFICertificateAuthority')
+        if (-not ($secureBootOk -and $firstOk -and $dvdOk)) {
+            $checks.Add((New-CheckResult -Id 'gateway_firmware' -Name 'DORY-Pilot-Gateway EFI firmware & boot order' -Status 'FAIL' `
+                -Summary ("Unexpected Gateway firmware/boot order: SecureBoot=$($gwFw.secure_boot) ($sbTemplate), Boot0=$($boot[0].description), Boot1=$($boot[1].firmware_path)") `
+                -Observed $gwFw -Command 'Get-VMFirmware -VMName DORY-Pilot-Gateway'))
+        } else {
+            $checks.Add((New-CheckResult -Id 'gateway_firmware' -Name 'DORY-Pilot-Gateway EFI firmware & boot order' -Status 'PASS' `
+                -Summary 'SecureBoot On (MicrosoftUEFICertificateAuthority); Ubuntu shimx64.efi boots first ahead of DVD Scsi(0,1)' `
+                -Observed $gwFw -Command 'Get-VMFirmware -VMName DORY-Pilot-Gateway'))
+        }
+    }
+
+    # 4. Virtual switch types (no External, no extra unexpected switches)
     if ($Snap.switches_error -or $null -eq $Snap.switches) {
         $checks.Add((New-CheckResult -Id 'virtual_switches' -Name 'Virtual switch types' -Status 'UNKNOWN' `
             -Summary 'Unable to query Hyper-V virtual switches' -Command 'Get-VMSwitch' `
@@ -369,7 +439,7 @@ function Evaluate-PreflightSnapshot {
         }
     }
 
-    # 4. Network adapter inventory & MAC addresses
+    # 5. Network adapter inventory & MAC addresses
     if ($Snap.vm_adapters_error -or $null -eq $Snap.vm_adapters -or $Snap.host_adapters_error) {
         $errParts = @($Snap.vm_adapters_error, $Snap.host_adapters_error) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
         $checks.Add((New-CheckResult -Id 'network_adapters' -Name 'VM & host network adapter inventory and MACs' -Status 'UNKNOWN' `
@@ -413,7 +483,7 @@ function Evaluate-PreflightSnapshot {
         }
     }
 
-    # 5. Gateway DVD controller/location and emptiness across all VMs
+    # 6. Gateway DVD controller/location and emptiness across all VMs
     $allDvds = Get-OptionalProp -Obj $Snap -Name 'all_dvds'
     $allDvdsErr = Get-OptionalProp -Obj $Snap -Name 'all_dvds_error'
     if ($Snap.gateway_dvd_error -or $allDvdsErr -or $null -eq $Snap.gateway_dvd) {
@@ -446,7 +516,7 @@ function Evaluate-PreflightSnapshot {
         }
     }
 
-    # 6. VHDX attachments (exact 5 attachments, controller/location verified)
+    # 7. VHDX attachments (exact 5 attachments, controller/location verified)
     if ($Snap.vhdx_error -or $null -eq $Snap.vhdx) {
         $checks.Add((New-CheckResult -Id 'vhdx_attachments' -Name 'VM VHDX attachments' -Status 'UNKNOWN' `
             -Summary 'Unable to query VM hard disk drives' -Command 'Get-VMHardDiskDrive -VMName *' `
@@ -474,7 +544,7 @@ function Evaluate-PreflightSnapshot {
         }
     }
 
-    # 7. R2 ISO size and SHA-256
+    # 8. R2 ISO size and SHA-256
     if ($Snap.r2_iso_error -or $null -eq $Snap.r2_iso) {
         $checks.Add((New-CheckResult -Id 'r2_iso_integrity' -Name 'Approved R2 ISO size and SHA-256' -Status 'UNKNOWN' `
             -Summary 'Unable to inspect R2 ISO' -Command 'Get-Item; Get-FileHash -Algorithm SHA256' `
@@ -489,26 +559,32 @@ function Evaluate-PreflightSnapshot {
             -Observed $Snap.r2_iso))
     }
 
-    # 8. Local and published DORY v2/STOP
+    # 9. Local and freshly verified live remote DORY v2/STOP
     $ctrl = $Snap.control
-    if ($null -eq $ctrl -or $ctrl.local_stop_error -or $ctrl.published_stop_err -or $null -eq $ctrl.local_stop -or $null -eq $ctrl.published_stop -or $null -eq $ctrl.ready_present -or $null -eq $ctrl.sync_stop_present -or $null -eq $ctrl.auto_ready_present) {
+    $liveRemoteVerified = Get-OptionalProp -Obj $ctrl -Name 'live_remote_verified'
+    $remoteMainSha = Get-OptionalProp -Obj $ctrl -Name 'remote_main_sha'
+    $fetchedMainSha = Get-OptionalProp -Obj $ctrl -Name 'fetched_main_sha'
+    if ($null -eq $ctrl -or $ctrl.local_stop_error -or $ctrl.published_stop_err -or $null -eq $ctrl.local_stop -or $null -eq $ctrl.published_stop -or $null -eq $ctrl.ready_present -or $null -eq $ctrl.sync_stop_present -or $null -eq $ctrl.auto_ready_present -or ($liveRemoteVerified -ne $true)) {
         $errParts = @()
         if ($null -ne $ctrl) {
-            $errParts = @($ctrl.local_stop_error, $ctrl.published_stop_err) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+            $errParts = @(@($ctrl.local_stop_error, $ctrl.published_stop_err) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+            if ($liveRemoteVerified -ne $true -and $errParts.Count -eq 0) {
+                $errParts = @('Remote STOP was not freshly verified via git ls-remote + git fetch origin main')
+            }
         }
-        $checks.Add((New-CheckResult -Id 'dory_stop_state' -Name 'Local and published v2/STOP asserted' -Status 'UNKNOWN' `
-            -Summary 'Unable to verify both local and published v2/STOP' -Observed $ctrl `
-            -Command 'Get-Content v2/STOP; git show origin/main:v2/STOP' -ErrorDetail ($errParts -join '; ')))
-    } elseif ($ctrl.local_stop -ne 'STOP' -or $ctrl.published_stop -ne 'STOP' -or $ctrl.ready_present -or $ctrl.sync_stop_present -or $ctrl.auto_ready_present) {
-        $checks.Add((New-CheckResult -Id 'dory_stop_state' -Name 'Local and published v2/STOP asserted' -Status 'FAIL' `
-            -Summary ("Safety gate violation: local_stop=$($ctrl.local_stop), published_stop=$($ctrl.published_stop), ready=$($ctrl.ready_present), sync_stop=$($ctrl.sync_stop_present), auto_ready=$($ctrl.auto_ready_present)") `
+        $checks.Add((New-CheckResult -Id 'dory_stop_state' -Name 'Local and freshly fetched remote v2/STOP asserted' -Status 'UNKNOWN' `
+            -Summary 'Unable to verify local and freshly fetched remote v2/STOP' -Observed $ctrl `
+            -Command 'Get-Content v2/STOP; git ls-remote --heads origin main; git fetch origin main; git show <remote_sha>:v2/STOP' -ErrorDetail ($errParts -join '; ')))
+    } elseif ($ctrl.local_stop -ne 'STOP' -or $ctrl.published_stop -ne 'STOP' -or $ctrl.ready_present -or $ctrl.sync_stop_present -or $ctrl.auto_ready_present -or ($remoteMainSha -ne $fetchedMainSha)) {
+        $checks.Add((New-CheckResult -Id 'dory_stop_state' -Name 'Local and freshly fetched remote v2/STOP asserted' -Status 'FAIL' `
+            -Summary ("Safety gate violation: local_stop=$($ctrl.local_stop), published_stop=$($ctrl.published_stop), remote_sha=$remoteMainSha, fetched_sha=$fetchedMainSha, ready=$($ctrl.ready_present), sync_stop=$($ctrl.sync_stop_present), auto_ready=$($ctrl.auto_ready_present)") `
             -Observed $ctrl))
     } else {
-        $checks.Add((New-CheckResult -Id 'dory_stop_state' -Name 'Local and published v2/STOP asserted' -Status 'PASS' `
-            -Summary 'Both local and published v2/STOP are STOP; READY/SYNC_STOP/AUTO-READY absent' -Observed $ctrl))
+        $checks.Add((New-CheckResult -Id 'dory_stop_state' -Name 'Local and freshly fetched remote v2/STOP asserted' -Status 'PASS' `
+            -Summary "Local and live remote ($remoteMainSha) v2/STOP are STOP; READY/SYNC_STOP/AUTO-READY absent" -Observed $ctrl))
     }
 
-    # 9. External Seagate and unknown physical disk attachment state
+    # 10. External Seagate and unknown physical disk attachment state
     if ($Snap.disks_error -or $Snap.volumes_error -or $null -eq $Snap.disks -or $null -eq $Snap.volumes) {
         $errParts = @($Snap.disks_error, $Snap.volumes_error) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
         $checks.Add((New-CheckResult -Id 'seagate_disconnected' -Name 'External Seagate & unknown disks disconnected' -Status 'UNKNOWN' `
@@ -528,7 +604,7 @@ function Evaluate-PreflightSnapshot {
         }
     }
 
-    # 10. Unexpected additional infrastructure (fail-closed across VMs, switches, NICs, DVDs, disks)
+    # 11. Unexpected additional infrastructure (fail-closed across VMs, switches, NICs, DVDs, disks)
     if ($Snap.vms_error -or $Snap.switches_error -or $Snap.vm_adapters_error -or $Snap.vhdx_error -or $Snap.disks_error -or $null -eq $Snap.vms -or $null -eq $Snap.switches -or $null -eq $Snap.vm_adapters -or $null -eq $Snap.vhdx -or $null -eq $Snap.disks) {
         $errParts = @($Snap.vms_error, $Snap.switches_error, $Snap.vm_adapters_error, $Snap.vhdx_error, $Snap.disks_error) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
         $checks.Add((New-CheckResult -Id 'extra_infrastructure' -Name 'No unexpected additional infrastructure' -Status 'UNKNOWN' `
@@ -571,10 +647,12 @@ function Evaluate-PreflightSnapshot {
         $verdict = 'UNKNOWN'
     }
 
+    $scriptPath = Get-OptionalProp -Obj $Snap -Name 'script_path'
     return [ordered]@{
         schema            = 'dory-c34-host-preflight-v1'
         evaluated_at_pst  = [DateTimeOffset]::Now.ToOffset([TimeSpan]::FromHours(-8)).ToString('o')
         mode              = $Snap.mode
+        script_path       = if ($null -eq $scriptPath) { $PSCommandPath } else { [string]$scriptPath }
         privilege_context = $Snap.privilege_context
         verdict           = $verdict
         authority_grant   = 'none'

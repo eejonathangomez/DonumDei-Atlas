@@ -1,4 +1,4 @@
-"""Host tests for Invoke-DoryC34HostPreflight.ps1 (all 10 WS3 scenarios + live host)."""
+"""Host tests for Invoke-DoryC34HostPreflight.ps1 (WS1/WS3 scenarios + live host)."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ SCRIPT = Path(__file__).resolve().parent / "Invoke-DoryC34HostPreflight.ps1"
 def base_passing_fixture() -> dict:
     return {
         "mode": "FIXTURE",
+        "script_path": str(SCRIPT),
         "privilege_context": {"user": "TEST\\Fixture", "is_admin": True, "integrity_level": "High"},
         "vms": [
             {"name": "DORY-Pilot-Staging", "id": "11fa58ec-d3e2-4f35-b450-33cab4e990ac", "state": "Off", "generation": 2},
@@ -22,6 +23,34 @@ def base_passing_fixture() -> dict:
             {"name": "DORY-Recovery-Test", "id": "fc9d6546-2baf-4d00-9f11-d4520a86c41d", "state": "Off", "generation": 2},
         ],
         "vms_error": None,
+        "gateway_firmware": {
+            "secure_boot": "On",
+            "secure_boot_template": "MicrosoftUEFICertificateAuthority",
+            "preferred_network_boot": "IPv4",
+            "boot_order": [
+                {
+                    "boot_type": "File",
+                    "description": "Ubuntu",
+                    "firmware_path": "HD(1,GPT,260E985F-BCC6-4FA9-9E6D-66B07346B934,0x800,0x17D800)/\\EFI\\ubuntu\\shimx64.efi",
+                },
+                {
+                    "boot_type": "Drive",
+                    "description": "EFI SCSI Device",
+                    "firmware_path": "AcpiEx(VMBus,0,0)/VenHw(9B17E5A2-0891-42DD-B653-80B5C22809BA,D96361BAA104294DB60572E2FFB1DC7F7BDC42DAD9B0F94FAA6ECF48694472DD)/Scsi(0,1)",
+                },
+                {
+                    "boot_type": "Network",
+                    "description": "EFI Network",
+                    "firmware_path": "AcpiEx(VMBus,0,0)/VenHw(9B17E5A2-0891-42DD-B653-80B5C22809BA,635161F83EDFC546913FF2D2F965ED0E7E02307A5AFAD04692E0F0F60FC72D94)/MAC(000000000000)",
+                },
+                {
+                    "boot_type": "Drive",
+                    "description": "EFI SCSI Device",
+                    "firmware_path": "AcpiEx(VMBus,0,0)/VenHw(9B17E5A2-0891-42DD-B653-80B5C22809BA,D96361BAA104294DB60572E2FFB1DC7F7BDC42DAD9B0F94FAA6ECF48694472DD)/Scsi(0,0)",
+                },
+            ],
+        },
+        "gateway_firmware_error": None,
         "switches": [
             {"name": "DORY-Pilot-Private", "switch_type": "Private"},
             {"name": "Default Switch", "switch_type": "Internal"},
@@ -67,6 +96,9 @@ def base_passing_fixture() -> dict:
             "local_stop_error": None,
             "published_stop": "STOP",
             "published_stop_err": None,
+            "remote_main_sha": "9f4d63025fd32d82eee08ac04fa438a26c0e5c73",
+            "fetched_main_sha": "9f4d63025fd32d82eee08ac04fa438a26c0e5c73",
+            "live_remote_verified": True,
             "ready_present": False,
             "sync_stop_present": False,
             "auto_ready_present": False,
@@ -104,7 +136,7 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(data["verdict"], "PASS")
         self.assertEqual(data["authority_grant"], "none")
-        self.assertEqual(len(data["checks"]), 10)
+        self.assertEqual(len(data["checks"]), 11)
         self.assertTrue(all(c["status"] == "PASS" for c in data["checks"]))
 
     def test_01_unauthorized_vm_identity_or_state(self) -> None:
@@ -168,19 +200,19 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual({c["id"]: c for c in data["checks"]}["r2_iso_integrity"]["status"], "FAIL")
 
-    def test_07_missing_or_cleared_stop(self) -> None:
+    def test_07_missing_cleared_or_uncached_stop(self) -> None:
         fx = base_passing_fixture()
         fx["control"]["published_stop"] = "CLEAR"
         code, data = run_preflight(fx)
         self.assertEqual(code, 1)
         self.assertEqual({c["id"]: c for c in data["checks"]}["dory_stop_state"]["status"], "FAIL")
 
-        fx2 = base_passing_fixture()
-        fx2["control"]["local_stop"] = None
-        fx2["control"]["local_stop_error"] = "Missing local v2/STOP"
-        code2, data2 = run_preflight(fx2)
-        self.assertEqual(code2, 2)
-        self.assertEqual({c["id"]: c for c in data2["checks"]}["dory_stop_state"]["status"], "UNKNOWN")
+        # Stale cached remote STOP without live ls-remote/fetch verification must fail-closed as UNKNOWN
+        fx_stale = base_passing_fixture()
+        fx_stale["control"]["live_remote_verified"] = False
+        code_stale, data_stale = run_preflight(fx_stale)
+        self.assertEqual(code_stale, 2)
+        self.assertEqual({c["id"]: c for c in data_stale["checks"]}["dory_stop_state"]["status"], "UNKNOWN")
 
     def test_08_unknown_or_seagate_disk_attachment(self) -> None:
         fx = base_passing_fixture()
@@ -219,12 +251,31 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(by_id["extra_infrastructure"]["status"], "FAIL")
         self.assertIn("DORY-Rogue-VM", by_id["extra_infrastructure"]["summary"])
 
-    def test_11_live_host_preflight_passes_cleanly(self) -> None:
+    def test_11_gateway_efi_firmware_and_boot_order_enforced(self) -> None:
+        fx = base_passing_fixture()
+        fx["gateway_firmware"]["boot_order"][0]["description"] = "EFI DVD"
+        fx["gateway_firmware"]["boot_order"][0]["boot_type"] = "Drive"
+        code, data = run_preflight(fx)
+        self.assertEqual(code, 1)
+        self.assertEqual({c["id"]: c for c in data["checks"]}["gateway_firmware"]["status"], "FAIL")
+
+        fx2 = base_passing_fixture()
+        fx2["gateway_firmware"] = None
+        fx2["gateway_firmware_error"] = "Denied firmware query"
+        code2, data2 = run_preflight(fx2)
+        self.assertEqual(code2, 2)
+        self.assertEqual({c["id"]: c for c in data2["checks"]}["gateway_firmware"]["status"], "UNKNOWN")
+
+    def test_12_live_host_preflight_passes_cleanly(self) -> None:
         code, data = run_preflight(None)
         self.assertEqual(code, 0, msg=f"Live host preflight returned {code}: {json.dumps(data, indent=2)}")
         self.assertEqual(data["verdict"], "PASS")
         self.assertEqual(data["mode"], "LIVE")
-        self.assertEqual(len(data["checks"]), 10)
+        self.assertEqual(Path(data["script_path"]).resolve(), SCRIPT.resolve())
+        self.assertEqual(len(data["checks"]), 11)
+        by_id = {c["id"]: c for c in data["checks"]}
+        self.assertTrue(by_id["dory_stop_state"]["observed"]["live_remote_verified"])
+        self.assertEqual(by_id["gateway_firmware"]["status"], "PASS")
 
 
 if __name__ == "__main__":

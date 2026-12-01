@@ -1,12 +1,12 @@
 # Founder decision register
 
-### Governance & Execution-Boundary Finding — Publication Precedence, Host Privilege Constraint, and Strict Local-Only Incompatibility (2026-12-01)
+### Governance & Execution-Boundary Finding — Publication Precedence, Least-Privilege Constraint, and Strict Local-Only Incompatibility (2026-12-01)
 
-**RECORDED AS VERIFIED EVIDENCE AND ARCHITECTURAL CONSTRAINT (`DORY-DECEMBER-ACCELERATION-CAMPAIGN-03-V1`). NOT EXECUTION AUTHORITY.**
+**RECORDED AS VERIFIED EVIDENCE AND ARCHITECTURAL CONSTRAINT (`DORY-DECEMBER-ACCELERATION-CAMPAIGN-03-V1` / `DORY-DECEMBER-CAMPAIGN-04-QUALIFICATION-READINESS-V1`). NOT EXECUTION AUTHORITY.**
 
 1. **Publication-Authority Precedence:** Later or stricter `DENY_PUBLICATION` directives supersede earlier `ALLOW_CANDIDATE_PR` grants and default cloud-agent PR workflow instructions unless explicitly re-authorized by the Founder for a named scope (`tests/test_publication_governance_precedence.py`). Protected dirty/behind checkouts and DORY control boundaries stay unconditionally denied.
 2. **Technical Boundary Verification & Mode Incompatibility:** Read-only inspection of `PGOMEZGONZALEZ` confirmed `core.hookspath` contains only `commit-msg`/`prepare-commit-msg` hooks and **no `pre-push` or branch-guard hook**, while `credential.helper=manager` and Cursor OAuth remain active. Because non-publication in `CURSOR / AUTO` relies on prompt instruction compliance rather than technical boundary enforcement, **`CURSOR / AUTO` is classified as `INCOMPATIBLE` with strict local-only campaigns requiring hard technical no-publication enforcement**.
-3. **Host Privilege Limitation:** The live `CURSOR / AUTO` worker inherits `High` Mandatory Integrity Level (`S-1-16-12288`) and `BUILTIN\Administrators` from elevated parent GUI `Cursor.exe` (`PID 22448`) through `--service-sandbox-type=none` despite UAC `EnableLUA=1`. `Hyper-V Administrators` has `0` members. Target constrained baseline: launch Cursor/worker at non-elevated `Medium` IL and grant only `Hyper-V Administrators` or a constrained read-only JEA PowerShell endpoint for host preflight.
+3. **Host Privilege Limitation & Least-Privilege Policy:** The live `CURSOR / AUTO` worker inherits `High` Mandatory Integrity Level (`S-1-16-12288`) and `BUILTIN\Administrators` from elevated parent GUI `Cursor.exe` (`PID 22448`) through `--service-sandbox-type=none` despite UAC `EnableLUA=1`. `Hyper-V Administrators` has `0` members. **Hard rule:** Do **NOT** grant `BUILTIN\Hyper-V Administrators` membership merely for read-only preflight checks (that group conveys full Hyper-V VM mutation authority). **Target transition:** launch Cursor/worker at non-elevated `Medium` IL, expose a constrained read-only JEA PowerShell endpoint (`Get-VM*`, `Get-Disk`, `Get-Volume`, `Get-NetAdapter`, `Get-FileHash`) for host preflight, and keep VM mutations behind a separately authorized mutation controller.
 
 ### Founder direction — Host operability, remote execution, and Breadmaker operating requirements (2026-12-01)
 

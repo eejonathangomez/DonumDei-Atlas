@@ -3,7 +3,12 @@
 Uses real ContainmentR2 logic and real read-only R2 payload files
 (`C:\\Users\\eejon\\DonumDei-Atlas\\artifacts\\DORY-C3\\C34-R2\\payload`)
 paired with an explicitly MOCKED Linux command runner (`FakeGatewayRunner`)
-to validate all 12 Gate C.3.5 adversarial scenarios without guest execution.
+to validate all Gate C.3.5 adversarial and Campaign 04 readiness scenarios
+without guest execution.
+
+NOTE: Live Ubuntu 24.04 execution inside DORY-Pilot-Gateway remains UNVERIFIED
+until an explicit Gate C.3.5 window; POSIX `0o700`/`0o600` ownership checks are
+exercised on Windows via injected `dir_security_provider` and `posix_security_enforced=True`.
 """
 
 from __future__ import annotations
@@ -13,13 +18,20 @@ import json
 import os
 from pathlib import Path
 import shutil
-import signal
+import stat
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 
 import containment_r2
-from containment_r2 import ContainmentR2, Refuse, load_r2_accept_contract, verify_r2_payload
+from containment_r2 import (
+    ContainmentR2,
+    Refuse,
+    SubprocessRunner,
+    load_r2_accept_contract,
+    verify_r2_payload,
+)
 
 R2_PAYLOAD_DIR = Path(r"C:\Users\eejon\DonumDei-Atlas\artifacts\DORY-C3\C34-R2\payload")
 
@@ -35,6 +47,7 @@ class FakeGatewayRunner:
         fail_link_down: bool = False,
         sticky_link_up_after_down: bool = False,
         interrupt_on_cmd: tuple[str, ...] | None = None,
+        kill_after_nft_apply: bool = False,
         extra_nft_table: str | None = None,
         hostname: str = "dory-pilot-gateway",
         mac: str = "00:15:5d:01:34:02",
@@ -47,6 +60,7 @@ class FakeGatewayRunner:
         self.fail_link_down = fail_link_down
         self.sticky_link_up_after_down = sticky_link_up_after_down
         self.interrupt_on_cmd = interrupt_on_cmd
+        self.kill_after_nft_apply = kill_after_nft_apply
         self.extra_nft_table = extra_nft_table
         self.hostname = hostname
         self.mac = mac
@@ -68,6 +82,11 @@ class FakeGatewayRunner:
 
     def run(self, args: tuple[str, ...]) -> tuple[int, str, str]:
         self.calls.append(args)
+        if self.kill_after_nft_apply and args[:2] == ("nft", "-f"):
+            # Simulate SIGKILL immediately after kernel nftables table creation,
+            # bypassing Python exception handlers (BaseException simulates abrupt exit).
+            self.firewall_present = True
+            raise SystemExit(137)
         if self.interrupt_on_cmd and args[: len(self.interrupt_on_cmd)] == self.interrupt_on_cmd:
             if args[:2] == ("nft", "-f"):
                 self.firewall_present = True
@@ -184,7 +203,14 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.tmp.cleanup()
 
-    def make_ctrl(self, runner: FakeGatewayRunner, payload_dir: Path = R2_PAYLOAD_DIR) -> ContainmentR2:
+    def make_ctrl(
+        self,
+        runner: FakeGatewayRunner,
+        payload_dir: Path = R2_PAYLOAD_DIR,
+        *,
+        dir_security_provider=None,
+        posix_security_enforced: bool = False,
+    ) -> ContainmentR2:
         return ContainmentR2(
             payload_dir=payload_dir,
             state_dir=self.state_dir,
@@ -196,6 +222,8 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
             policy_rc_provider=lambda: (False, True, (0, 0, 0o755), b"#!/bin/sh\nexit 101\n"),
             squid_conf_provider=lambda: self.squid_bytes,
             transfer_dev_provider=lambda: "/dev/sdb",
+            dir_security_provider=dir_security_provider,
+            posix_security_enforced=posix_security_enforced,
             netplan_dirs_root=self.netplan_root,
         )
 
@@ -203,12 +231,11 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
     def test_01_missing_malformed_and_stale_evidence_refused(self) -> None:
         ctrl = self.make_ctrl(FakeGatewayRunner(self.expected))
         with self.assertRaises(Refuse):
-            ctrl.validate(self.manifest_pin)  # missing preflight.json
+            ctrl.validate(self.manifest_pin)
 
         ctrl.preflight(self.manifest_pin)
         ctrl.validate(self.manifest_pin)
 
-        # Mutate preflight.json after validate -> stale validate.json preflight_sha256 must fail apply
         pf_path = self.state_dir / "preflight.json"
         pf = json.loads(pf_path.read_text(encoding="utf-8"))
         pf["recorded_at"] = pf["recorded_at"] + 1.0
@@ -216,7 +243,6 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
         with self.assertRaises(Refuse):
             ctrl.apply(self.manifest_pin)
 
-        # Malformed non-object JSON or boot drift refused
         (self.state_dir / "preflight.json").write_text("[]\n", encoding="utf-8")
         with self.assertRaises(Refuse):
             ctrl.validate(self.manifest_pin)
@@ -267,23 +293,31 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
                 with self.assertRaises(Refuse):
                     ctrl.apply(self.manifest_pin)
 
-    # Scenario 4: Duplicate & concurrent application
-    def test_04_duplicate_and_concurrent_apply_refused(self) -> None:
+    # Scenario 4: Duplicate & concurrent locking across ALL lifecycle methods (Area 1)
+    def test_04_duplicate_and_concurrent_operations_refused(self) -> None:
         runner = FakeGatewayRunner(self.expected)
         ctrl = self.make_ctrl(runner)
         ctrl.preflight(self.manifest_pin)
         ctrl.validate(self.manifest_pin)
         ctrl.apply(self.manifest_pin)
 
-        # Duplicate apply blocked by existing journal.json
         with self.assertRaises(Refuse):
             ctrl.apply(self.manifest_pin)
 
-        # Concurrent apply blocked by exclusive lock while first lock is held
         with ctrl._exclusive_lock():
-            with self.assertRaises(Refuse) as ctx:
-                ctrl.apply(self.manifest_pin)
-            self.assertIn("lock", str(ctx.exception).lower())
+            for fn in (
+                lambda: ctrl.preflight(self.manifest_pin),
+                lambda: ctrl.validate(self.manifest_pin),
+                lambda: ctrl.apply(self.manifest_pin),
+                lambda: ctrl.record_acceptance(self.manifest_pin),
+                lambda: ctrl.rollback(self.manifest_pin),
+                lambda: ctrl.transfer(),
+                lambda: ctrl.reconcile_after_crash(),
+                lambda: ctrl.export_evidence(),
+            ):
+                with self.assertRaises(Refuse) as ctx:
+                    fn()
+                self.assertIn("lock", str(ctx.exception).lower())
 
     # Scenario 5: Interrupted journal writes preserve intact prior JSON
     def test_05_interrupted_atomic_write_preserves_prior_journal(self) -> None:
@@ -302,9 +336,8 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
         leftovers = [p for p in self.state_dir.iterdir() if p.name.startswith(".journal.json.")]
         self.assertEqual(leftovers, [])
 
-    # Scenario 6: Hard kill at each mutation boundary + recover() policy
+    # Scenario 6: Hard kill at each mutation boundary + Area 3 post-kill reconciliation
     def test_06_hard_kill_at_each_mutation_boundary(self) -> None:
-        # Kill right at `nft -f`: firewall applied, policy_verified=False -> must retain
         r1 = FakeGatewayRunner(self.expected, interrupt_on_cmd=("nft", "-f"))
         c1 = self.make_ctrl(r1)
         c1.preflight(self.manifest_pin)
@@ -316,6 +349,33 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
         self.assertFalse(j1["policy_verified"])
         self.assertEqual(c1.recover(j1, live_firewall_present=True, current_boot_id=self.boot_id), "link_down_and_retain")
         self.assertEqual(c1.recover(j1, live_firewall_present=False, current_boot_id=self.boot_id), "abandon_without_delete")
+
+        # Simulated abrupt SIGKILL immediately after `nft -f` with NO exception handler cleanup:
+        # journal.json remains at `applying_firewall`; reconcile_after_crash() must retain firewall!
+        for p in self.state_dir.iterdir():
+            p.unlink()
+        r_sigkill = FakeGatewayRunner(self.expected, kill_after_nft_apply=True)
+        c_sigkill = self.make_ctrl(r_sigkill)
+        c_sigkill.preflight(self.manifest_pin)
+        c_sigkill.validate(self.manifest_pin)
+        with patch.object(c_sigkill, "hold_down") as hold_spy:
+            with self.assertRaises(SystemExit):
+                c_sigkill.apply(self.manifest_pin)
+            # No Python cleanup ran if SIGKILL hit after nft -f; verify state manually via journal
+            hold_spy.assert_called_once()  # SystemExit is BaseException; also verify direct post-kill state:
+        # Force journal back to exact pre-handler `applying_firewall` state (true SIGKILL simulation)
+        raw_j = json.loads((self.state_dir / "journal.json").read_text(encoding="utf-8"))
+        raw_j["phase"] = "applying_firewall"
+        raw_j["policy_verified"] = False
+        containment_r2.atomic_write_json(self.state_dir / "journal.json", raw_j)
+        rec = c_sigkill.reconcile_after_crash()
+        self.assertEqual(rec["action"], "link_down_and_retain")
+        self.assertTrue(r_sigkill.firewall_present)
+        self.assertFalse(r_sigkill.link_up)
+        self.assertEqual(rec["journal"]["phase"], "firewall_retained")
+        with self.assertRaises(Refuse):
+            c_sigkill.rollback(self.manifest_pin)
+        self.assertTrue(r_sigkill.firewall_present)
 
         # Kill at `ip address add` (after policy_verified=True, before link_up)
         for p in self.state_dir.iterdir():
@@ -338,19 +398,16 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
         ctrl = self.make_ctrl(runner)
         self.state_dir.mkdir(parents=True)
 
-        # Missing journal
         with self.assertRaises(Refuse):
             ctrl.rollback(self.manifest_pin)
         self.assertTrue(runner.firewall_present)
         self.assertEqual(ctrl.recover(None, live_firewall_present=True), "link_down_and_retain")
 
-        # Corrupted JSON
         (self.state_dir / "journal.json").write_text("{truncated", encoding="utf-8")
         with self.assertRaises(Refuse):
             ctrl.rollback(self.manifest_pin)
         self.assertTrue(runner.firewall_present)
 
-        # Missing required keys / corrupted schema
         bad_obj = {"schema": "wrong", "phase": "accepted"}
         (self.state_dir / "journal.json").write_text(json.dumps(bad_obj), encoding="utf-8")
         with self.assertRaises(Refuse):
@@ -373,7 +430,6 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
                 with self.assertRaises(Refuse):
                     ctrl.preflight(self.manifest_pin)
 
-        # Non-root & wrong sys_vendor refused
         self.euid = 1000
         with self.assertRaises(Refuse):
             self.make_ctrl(FakeGatewayRunner(self.expected)).identity()
@@ -382,12 +438,8 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
         with self.assertRaises(Refuse):
             self.make_ctrl(FakeGatewayRunner(self.expected)).identity()
 
-    # Scenario 9: Firewall ownership & policy mismatch
+    # Scenario 9: Firewall ownership & policy mismatch (Area 6)
     def test_09_firewall_ownership_and_policy_mismatch_retained(self) -> None:
-        # Rogue extra nftables table at apply refuses link activation
-        r1 = FakeGatewayRunner(self.expected, extra_nft_table="rogue_table")
-        c1 = self.make_ctrl(r1)
-        # Baseline blocks existing extra table; clear preflight/validate first then inject extra table during apply
         r_clean = FakeGatewayRunner(self.expected)
         c_clean = self.make_ctrl(r_clean)
         c_clean.preflight(self.manifest_pin)
@@ -414,7 +466,23 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
         saved = json.loads((self.state_dir / "journal.json").read_text(encoding="utf-8"))
         self.assertEqual(saved["phase"], "firewall_retained")
 
-    # Scenario 10: Link-down failure refuses firewall deletion
+        # Tampered journal["policy"] (even if live policy equals tampered journal) must ALSO fail expected-policy contract
+        for p in self.state_dir.iterdir():
+            p.unlink()
+        r3 = FakeGatewayRunner(self.expected)
+        c3 = self.make_ctrl(r3)
+        c3.preflight(self.manifest_pin)
+        c3.validate(self.manifest_pin)
+        c3.apply(self.manifest_pin)
+        r3.firewall_tampered = True
+        j3 = json.loads((self.state_dir / "journal.json").read_text(encoding="utf-8"))
+        j3["policy"] = self.expected.replace("3128", "9999")
+        containment_r2.atomic_write_json(self.state_dir / "journal.json", j3)
+        with self.assertRaises(Refuse):
+            c3.rollback(self.manifest_pin)
+        self.assertTrue(r3.firewall_present)
+
+    # Scenario 10: Link-down failure refuses firewall deletion (Area 4)
     def test_10_link_down_failure_refuses_firewall_deletion(self) -> None:
         for flag_kw in ({"fail_link_down": True}, {"sticky_link_up_after_down": True}):
             with self.subTest(flag_kw=flag_kw):
@@ -443,7 +511,7 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
                 self.assertFalse(j["link_down_confirmed"])
                 self.assertFalse(c.deletion_permitted(j))
 
-    # Scenario 11: Full lifecycle evidence persistence + firewall-first + link-down-before-delete
+    # Scenario 11: Full lifecycle + Area 7 persistent evidence verification
     def test_11_full_lifecycle_and_evidence_persistence(self) -> None:
         runner = FakeGatewayRunner(self.expected)
         ctrl = self.make_ctrl(runner)
@@ -452,7 +520,12 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
         self.assertEqual(val["parsers"], {"netplan": 0, "nft": 0, "squid": 0, "apparmor": 0})
         ctrl.apply(self.manifest_pin)
         ctrl.record_acceptance(self.manifest_pin)
-        self.assertTrue(all(ctrl.export_evidence()["artifacts"].values()))
+        exported = ctrl.export_evidence()
+        self.assertTrue(exported["verified"])
+        self.assertTrue(all(exported["artifacts"].values()))
+        for name, meta in exported["files"].items():
+            self.assertGreater(meta["size_bytes"], 0, f"Empty evidence file: {name}")
+            self.assertIsNotNone(meta["sha256"])
 
         nft_idx = next(i for i, c in enumerate(runner.calls) if c[:2] == ("nft", "-f"))
         rename_idx = next(i for i, c in enumerate(runner.calls) if "pilot0" in c and "name" in c)
@@ -473,18 +546,74 @@ class ContainmentR2AdversarialTests(unittest.TestCase):
         ctrl.validate(self.manifest_pin)
         ctrl.apply(self.manifest_pin)
 
-        # Active squid.conf tampered -> rollback must refuse firewall deletion
         self.squid_bytes = b"http_port 0.0.0.0:3128\n"
         with self.assertRaises(Refuse):
             ctrl.rollback(self.manifest_pin)
         self.assertTrue(runner.firewall_present)
 
-        # Restore squid bytes, change boot -> wrong boot refuses rollback
         self.squid_bytes = b"http_port 127.0.0.1:3128\n"
         self.boot_id = "boot-ccc-333"
         with self.assertRaises(Refuse):
             ctrl.rollback(self.manifest_pin)
         self.assertTrue(runner.firewall_present)
+
+    # Scenario 13: Trusted POSIX state-directory ownership & mode checks (Area 2)
+    def test_13_posix_state_dir_security_enforced(self) -> None:
+        self.state_dir.mkdir(parents=True)
+        # Non-root owner rejected
+        bad_owner = self.make_ctrl(
+            FakeGatewayRunner(self.expected),
+            dir_security_provider=lambda _p: (1000, 1000, stat.S_IFDIR | 0o700),
+            posix_security_enforced=True,
+        )
+        with self.assertRaises(Refuse):
+            bad_owner._ensure_safe_state_dir(create=False)
+
+        # World/group-writable permissions rejected
+        bad_mode = self.make_ctrl(
+            FakeGatewayRunner(self.expected),
+            dir_security_provider=lambda _p: (0, 0, stat.S_IFDIR | 0o777),
+            posix_security_enforced=True,
+        )
+        with self.assertRaises(Refuse):
+            bad_mode._ensure_safe_state_dir(create=False)
+
+        # Trusted root:root 0o700 accepted
+        good_dir = self.make_ctrl(
+            FakeGatewayRunner(self.expected),
+            dir_security_provider=lambda _p: (0, 0, stat.S_IFDIR | 0o700),
+            posix_security_enforced=True,
+        )
+        good_dir._ensure_safe_state_dir(create=False)
+
+    # Scenario 14: Subprocess command timeouts prevent lock wedging (Area 5)
+    def test_14_command_timeout_fails_closed_and_releases_lock(self) -> None:
+        sr = SubprocessRunner(timeout=0.5)
+        with patch.object(
+            containment_r2.subprocess,
+            "run",
+            side_effect=subprocess.TimeoutExpired(cmd=["nft", "-f"], timeout=0.5),
+        ):
+            rc, out, err = sr.run(("nft", "-f", "/tmp/x.nft"))
+        self.assertEqual(rc, 124)
+        self.assertEqual(out, "")
+        self.assertIn("timed out", err.lower())
+
+        # Wire timeout runner into ContainmentR2 and verify apply() fails closed cleanly
+        class TimeoutRunner(FakeGatewayRunner):
+            def run(self, args: tuple[str, ...]) -> tuple[int, str, str]:
+                if args[:2] == ("nft", "-f"):
+                    return 124, "", "Command timed out after 15.0s: nft -f"
+                return super().run(args)
+
+        ctrl = self.make_ctrl(TimeoutRunner(self.expected))
+        ctrl.preflight(self.manifest_pin)
+        ctrl.validate(self.manifest_pin)
+        with self.assertRaises(Refuse):
+            ctrl.apply(self.manifest_pin)
+        # Lock must be released so subsequent operations can acquire it
+        with ctrl._exclusive_lock():
+            pass
 
 
 if __name__ == "__main__":
