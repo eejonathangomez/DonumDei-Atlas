@@ -1,8 +1,12 @@
 # Atlas latest session checkpoint
 
-**Latest checkpoint:** [ATLAS-SESSION-DORY-OFFLINE-INSTALLATION-CLOSEOUT.md](2026-11-26/ATLAS-SESSION-DORY-OFFLINE-INSTALLATION-CLOSEOUT.md)
-**Date:** 2026-11-26 Pacific
-**Result:** Gate A and B.1–B.5 PASS within observed scope; gateway OFF confirmed; Squid/nftables installed, masked and inactive at last guest check; eth0 DOWN, no routes. Gate C next, proposed only. Final unmount and installed inventory hash not captured; transfer attached to gateway. No new backup, external uplink or production execution.
-**Handoff commit:** `c5030d7d0e0d56f9159d27020258dd434b62df90`.
-Fresh control read at close: STOP, seq 636 DORY COMPLETE YELLOW; AUTO-READY NO, runner unknown. Manual-results older recovery BLOCKED. Refresh before action; this pointer is not live runtime truth. Preserve local divergent WIP.
-Prior handoff: [VM installation baseline](2026-11-26/ATLAS-DORY-PILOT-INSTALLATION-CHECKPOINT.md).
+**Latest handoff:** [December 1 acceleration campaign](2026-12-01/ATLAS-DORY-DECEMBER-ACCELERATION-HANDOFF.md)
+**Date:** 2026-12-01 Pacific
+**Result:** PASS WITH CONDITIONS for continuity reconciliation and host-side preparation. Gate C.3.4 R2 guest validation remains open. No production authority.
+**Campaign report:** [DORY-DECEMBER-ACCELERATION-CAMPAIGN-01](../engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md)
+
+Cursor is the preferred manual provider. Codex is secondary. Control `main` was sequence 636 COMPLETE YELLOW with STOP asserted at the December 1 read. Manual-results `LATEST.md` is still the older recovery BLOCKED record. Refresh live state on the next handshake. This pointer is not runtime truth and does not grant READY.
+
+Prior pilot handoff: [C.3.4 parser remediation](2026-11-30/ATLAS-DORY-C34-PARSER-REMEDIATION-CLOSEOUT.md).
+Prior recovery handoff: [Seagate recovery checkpoint closeout](2026-11-25/ATLAS-DORY-RECOVERY-CHECKPOINT-CLOSEOUT-V1.md).
+Earlier published handoff: [offline installation closeout](2026-11-26/ATLAS-SESSION-DORY-OFFLINE-INSTALLATION-CLOSEOUT.md).

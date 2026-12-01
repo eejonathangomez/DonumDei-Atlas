@@ -1,5 +1,15 @@
 # Founder decision register
 
+### Founder campaign — Cursor restored; December planning targets (2026-12-01)
+
+**APPROVED AS MANUAL PROVIDER SELECTION AND PLANNING TARGETS. NOT PRODUCTION AUTHORITY.** Campaign `DORY-DECEMBER-ACCELERATION-CAMPAIGN-01-V1` restores Cursor as the preferred primary manual engineering provider. Codex remains the secondary manual provider and is not a qualified DORY worker. The production path remains Founder → Atlas → DORY → Cursor → DORY → Atlas/Founder, including the existing `CURSOR/READY` contract.
+
+Accelerated planning targets are December 5–7, 2026, for the automated efficiency loop, or earlier only if qualification permits; December 14 as the secondary target; and a return to active Donum Dei development before December 31. These dates do not bypass a qualification gate, release STOP, publish READY or AUTO-READY, or approve a master roadmap. Approved roadmap version remains `NONE`.
+
+Also retained: the Breadmaker single-invocation workflow, independent artifact verification, separate retrieval of `atlas/manual-results`, task-last reporting, and protected WIP. The immediate pilot task remains Founder-operated Gate C.3.4 R2 guest validation. R2 artifacts stay unmodified. No VM power change, live firewall application, Seagate reconnection, backup, broker access, or DORY control publication follows from this entry.
+
+This entry supersedes only the 2026-11-24 manual-provider preference for Codex. The 2026-11-24 adoption record remains historical evidence. Durable campaign record: [December 1 acceleration campaign](../../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md).
+
 ### Founder direction — continuous recovery, reconstruction, architecture and handshake maintenance (2026-11-26)
 
 **APPROVED AS DOCUMENTATION AND MILESTONE CLOSURE DIRECTION ONLY.** Founder direction (2026-11-26): on every handshake and significant engineering change maintain four continuous obligations: comprehensive recovery documentation, enhanced as-built versus target architecture and design rationale, clean reconstruction from scratch with qualification evidence, and continuous handshake enhancement. Retrieve the current checkpoint and session index first; capture evidence during work, reconcile and publish at session close; never substitute chat memory for canonical evidence or grant execution authority. Before Gate D, close Gate C, reconcile the existing local RECOVERY.md, complete reconstruction and architecture documentation, expand and verify the backup manifest, then perform a separately authorized incremental checkpoint and targeted restoration. Preserve local divergent WIP; avoid duplicate authority. Independent-machine recovery remains open. See [installation checkpoint](../../reports/session-handoffs/2026-11-26/ATLAS-DORY-PILOT-INSTALLATION-CHECKPOINT.md). No change to approved master roadmap version NONE; no permission to clear STOP, attach uplinks, run production or perform backup without applicable authorization.

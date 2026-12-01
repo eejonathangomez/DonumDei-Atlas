@@ -1,5 +1,13 @@
 # Latest engineering continuity report
 
+## December 1, 2026 Pacific
+
+[DORY-DECEMBER-ACCELERATION-CAMPAIGN-01](2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md) is the current continuity record. It reconciles the November 30 parser remediation with the published November 26 planning branch and names Gate C.3.4 R2 guest validation as the next task. This index cannot authorize READY or AUTO-READY.
+
+The November 25 recovery closeout remains the last scoped technical recovery disposition. It is not a reason to repeat that restore. The November 15 archive below is historical.
+
+## Historical archive
+
 | Field | Value |
 | --- | --- |
 | Status | Qualified report imported |
@@ -10,16 +18,14 @@
 | Scope | Full project continuity reconciliation |
 | Authority | Evidence only. This index cannot authorize READY or AUTO-READY |
 
-## Provenance
+## Provenance of the 2026-11-15 archive
 
 The report file is the verbatim Markdown result extracted from local transcript `a0feca7a-ef41-4da9-a5a1-5a5e6d9bfa15.jsonl` line 1260. The preceding user message in that transcript is timestamped Sunday, Nov 15, 2026, 7:30 PM (UTC-8). The date was taken from that timestamp, not from an attachment filename. The text was not rewritten.
 
 ## Unresolved limitations
 
-The archived report states them. They include unread live control and product GitHub tips, unverified off-laptop credential access, unverified independent-machine restore, and snapshot `8c63b6ee` left NOT VERIFIED. This index does not close them.
+Independent-machine recovery, current offsite coverage, and fresh Family Kanban export freshness remain unverified. Snapshot `8c63b6ee` stays NOT VERIFIED. The December 1 report does not close those items.
 
 ## Handshake use
 
-On every handshake, read `docs/CURRENT-CHECKPOINT.md` first, then this index and the named report, then verify time-sensitive rows against fresh evidence. Do not start a FULL continuity audit on every handshake. If this file or the checkpoint is missing, report `UNKNOWN`.
-
-The first living checkpoint is recorded in `reports/engineering-continuity/2026-11-15/CHECKPOINT-ESTABLISHED.md`. That entry does not replace the qualified report above.
+On every handshake, read fresh control and manual-results evidence before this index. Then read `docs/CURRENT-CHECKPOINT.md` and this file. Do not start a FULL continuity audit on every handshake. If this file or the checkpoint is missing, report `UNKNOWN`.

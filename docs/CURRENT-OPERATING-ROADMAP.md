@@ -1,5 +1,17 @@
 # Current operating roadmap
 
+## December 2026 planning targets — not an approved roadmap
+
+Recorded 2026-12-01 from Founder campaign `DORY-DECEMBER-ACCELERATION-CAMPAIGN-01-V1`. The approved roadmap version remains `NONE`. These dates are planning targets. They do not authorize a gate, a guest session, STOP release, READY, or production commissioning.
+
+| Target | Meaning |
+| --- | --- |
+| December 5–7, 2026, or earlier if qualification permits | Restore the automated efficiency loop |
+| December 14, 2026 | Secondary target if an earlier gate slips |
+| Before December 31, 2026 | Return to active Donum Dei development |
+
+The dependency map and the exact next task are in the [December 1 campaign report](../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md). Current pilot task: Founder-operated Gate C.3.4 R2 guest validation. Do not repeat completed Gate A, Gate B, or the host-side R2 remediation.
+
 This file is the retrieval record for the operating plan. It is not execution authority, not a second handshake, and not an approved master roadmap.
 
 | Field | Value |

@@ -183,6 +183,7 @@
     ],
     "planning_branch": "atlas/planning",
     "current_plan": "planning/ATLAS-DORY-EVIDENCE-FIRST-ENGINEERING-CONTINUITY-2026-11-22.md",
+    "current_provider_and_pilot_pointer": "Newest dated entry in docs/decisions/FOUNDER-DECISION-REGISTER.md, then the top of docs/CURRENT-CHECKPOINT.md. The 2026-11-24 Codex preference paragraph is historical.",
     "read_automatically": true,
     "read_with": [
       "docs/decisions/FOUNDER-DECISION-REGISTER.md",
