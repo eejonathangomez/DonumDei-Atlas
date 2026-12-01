@@ -12,6 +12,8 @@ Recorded 2026-12-01 from Founder campaign `DORY-DECEMBER-ACCELERATION-CAMPAIGN-0
 
 The dependency map and the exact next task are in the [December 1 campaign report](../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md). Current pilot task: Founder-operated Gate C.3.4 R2 guest validation. Do not repeat completed Gate A, Gate B, or the host-side R2 remediation.
 
+**Host operability and remote execution preparation (Addendum `DORY-HOST-OPERABILITY-AND-REMOTE-EXECUTION-V1`, 2026-12-01, Proposed — Not Authorized):** Incorporates Workstreams 7–9 and the permanent Founder **Breadmaker** requirements: minimum necessary Founder intervention, eliminating repetitive copy-paste between agents, automating routine read-only host/infrastructure checks, automating task delivery and evidence retrieval, supporting remotely operable engineering workflows, preferring existing qualified automation over manual operations, and reserving the Founder for strategic decisions, explicit authorizations, exceptional authentication, and unavoidable physical operations. Preserve quality, security, isolation, and recoverability: never grant unrestricted Administrator access to Cursor, do not equate Cloud Agent with the local execution environment, and do not add unreviewed remote-access pathways. This workstream requires separate Atlas architectural review and explicit Founder authorization before privilege configuration or VM execution, and does not block or delay Gate C.3.4 R2 guest validation.
+
 This file is the retrieval record for the operating plan. It is not execution authority, not a second handshake, and not an approved master roadmap.
 
 | Field | Value |

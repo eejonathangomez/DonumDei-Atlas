@@ -1,5 +1,19 @@
 # Founder decision register
 
+### Founder direction — Host operability, remote execution, and Breadmaker operating requirements (2026-12-01)
+
+**RECORDED AS PERMANENT ARCHITECTURAL AND OPERATING DIRECTION (`DORY-HOST-OPERABILITY-AND-REMOTE-EXECUTION-V1`). IMPLEMENTATION REMAINS PROPOSED — NOT EXECUTION AUTHORITY.** Under the Breadmaker operating principle (Campaign 02 Workstreams 7–9), the Founder established permanent requirements for Atlas, DORY, and Cursor workflows:
+
+1. Require minimum necessary Founder intervention (single-invocation, verified workflows over nested manual reconstruction).
+2. Eliminate repetitive copy-paste between agents by preferring connected GitHub task submission (`v2/atlas-publication-request.json` → `Publish-DoryAtomicReadyMailbox`) and `atlas/manual-results` evidence retrieval whenever eligible.
+3. Automate routine host and infrastructure inspection via unprivileged or constrained read-only preflight, separating read-only diagnosis from explicitly authorized, identity-pinned, STOP-gated mutations.
+4. Automate task delivery and evidence retrieval; prefer existing qualified automation over manual operations.
+5. Support remotely operable engineering workflows so the Founder is not required to be physically present at home for routine infrastructure inspection and, once separately qualified and authorized, bounded pilot qualification operations.
+6. Reserve Founder intervention strictly for strategic decisions, explicit authorization gates, exceptional authentication (vault/2FA/broker), and unavoidable physical operations (such as external Seagate drive connection).
+7. Preserve quality, security, isolation, and recoverability: never grant unrestricted Administrator access to Cursor, do not equate Cursor Cloud Agent with the local execution environment, and do not introduce any new remote access service or host connectivity pathway without separate Atlas architectural review and explicit Founder authorization.
+
+This entry authorizes documentation alignment only. It does not authorize privilege changes, new remote access pathways, VM execution, STOP release, READY publication, or roadmap ratification (`NONE`).
+
 ### Founder campaign — Cursor restored; December planning targets (2026-12-01)
 
 **APPROVED AS MANUAL PROVIDER SELECTION AND PLANNING TARGETS. NOT PRODUCTION AUTHORITY.** Campaign `DORY-DECEMBER-ACCELERATION-CAMPAIGN-01-V1` restores Cursor as the preferred primary manual engineering provider. Codex remains the secondary manual provider and is not a qualified DORY worker. The production path remains Founder → Atlas → DORY → Cursor → DORY → Atlas/Founder, including the existing `CURSOR/READY` contract.
