@@ -3,8 +3,9 @@
     Read-only consolidated host safety preflight for Gate C.3.4 R2.
 .DESCRIPTION
     Inspects Hyper-V VMs, Gateway GUID, virtual switches, VM/host network adapters
-    and MACs, Gateway DVD state, VHDX attachments, R2 ISO size/SHA-256, local and
-    published DORY STOP state, and external Seagate attachment state.
+    and MACs, Gateway DVD controller/location and emptiness, VHDX attachments,
+    R2 ISO size/SHA-256, local and published DORY STOP state, external/unknown disk
+    attachment state, and unexpected additional infrastructure.
     Strictly read-only; never escalates privileges, starts/stops VMs, or mutates files.
     Fail-closed exit codes: 0 = PASS, 1 = FAIL, 2 = UNKNOWN.
 #>
@@ -50,13 +51,39 @@ function Normalize-Mac {
     return ($Mac -replace '[:-]', '').ToUpperInvariant()
 }
 
+function Get-OptionalProp {
+    param(
+        $Obj,
+        [string]$Name
+    )
+    if ($null -eq $Obj) { return $null }
+    if ($Obj -is [System.Collections.IDictionary]) {
+        if ($Obj.Contains($Name)) { return $Obj[$Name] }
+        return $null
+    }
+    $prop = $Obj.PSObject.Properties[$Name]
+    if ($null -ne $prop) { return $prop.Value }
+    return $null
+}
+
 function Get-PrivilegeContext {
     $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
     $principal = [Security.Principal.WindowsPrincipal]::new($identity)
     $isAdmin = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+    $il = 'Unknown'
+    try {
+        $who = (& whoami /groups 2>$null | Out-String)
+        if ($who -match 'S-1-16-12288') { $il = 'High' }
+        elseif ($who -match 'S-1-16-8192') { $il = 'Medium' }
+        elseif ($who -match 'S-1-16-16384') { $il = 'System' }
+        elseif ($who -match 'S-1-16-4096') { $il = 'Low' }
+    } catch {
+        $il = 'Unknown'
+    }
     return [ordered]@{
-        user     = $identity.Name
-        is_admin = $isAdmin
+        user            = $identity.Name
+        is_admin        = $isAdmin
+        integrity_level = $il
     }
 }
 
@@ -74,6 +101,8 @@ function Get-LiveHostSnapshot {
         host_adapters_error = $null
         gateway_dvd         = $null
         gateway_dvd_error   = $null
+        all_dvds            = $null
+        all_dvds_error      = $null
         vhdx                = $null
         vhdx_error          = $null
         r2_iso              = $null
@@ -93,10 +122,8 @@ function Get-LiveHostSnapshot {
         volumes_error       = $null
     }
 
-    $vmNames = @('DORY-Pilot-Staging', 'DORY-Pilot-Gateway', 'DORY-Pilot-Worker', 'DORY-Recovery-Test')
-
     try {
-        $rows = @(Get-VM -Name $vmNames -ErrorAction Stop | ForEach-Object {
+        $rows = @(Get-VM -ErrorAction Stop | ForEach-Object {
             [ordered]@{
                 name       = $_.Name
                 id         = $_.Id.ToString().ToLowerInvariant()
@@ -122,7 +149,7 @@ function Get-LiveHostSnapshot {
     }
 
     try {
-        $rows = @(Get-VMNetworkAdapter -VMName $vmNames -ErrorAction Stop | ForEach-Object {
+        $rows = @(Get-VMNetworkAdapter -VMName * -ErrorAction Stop | ForEach-Object {
             [ordered]@{
                 vm_name     = $_.VMName
                 name        = $_.Name
@@ -150,7 +177,7 @@ function Get-LiveHostSnapshot {
     }
 
     try {
-        $rows = @(Get-VMDvdDrive -VMName 'DORY-Pilot-Gateway' -ErrorAction Stop | ForEach-Object {
+        $allDvdRows = @(Get-VMDvdDrive -VMName * -ErrorAction Stop | ForEach-Object {
             [ordered]@{
                 vm_name             = $_.VMName
                 controller_type     = $_.ControllerType.ToString()
@@ -159,13 +186,15 @@ function Get-LiveHostSnapshot {
                 path                = if ($null -eq $_.Path) { '' } else { [string]$_.Path }
             }
         })
-        $snap.gateway_dvd = $rows
+        $snap.all_dvds = $allDvdRows
+        $snap.gateway_dvd = @($allDvdRows | Where-Object { $_.vm_name -eq 'DORY-Pilot-Gateway' })
     } catch {
         $snap.gateway_dvd_error = $_.Exception.Message
+        $snap.all_dvds_error = $_.Exception.Message
     }
 
     try {
-        $rows = @(Get-VMHardDiskDrive -VMName $vmNames -ErrorAction Stop | ForEach-Object {
+        $rows = @(Get-VMHardDiskDrive -VMName * -ErrorAction Stop | ForEach-Object {
             [ordered]@{
                 vm_name             = $_.VMName
                 controller_type     = $_.ControllerType.ToString()
@@ -257,33 +286,48 @@ function Evaluate-PreflightSnapshot {
     param($Snap)
 
     $checks = New-Object System.Collections.Generic.List[object]
-
-    # 1. All four VM power states
     $requiredVms = @('DORY-Pilot-Staging', 'DORY-Pilot-Gateway', 'DORY-Pilot-Worker', 'DORY-Recovery-Test')
+    $allowedSwitches = @('DORY-Pilot-Private', 'Default Switch')
+
+    $expectedVmIds = @{
+        'DORY-Pilot-Gateway' = $ExpectedGatewayGuid.ToLowerInvariant()
+        'DORY-Pilot-Staging' = '11fa58ec-d3e2-4f35-b450-33cab4e990ac'
+        'DORY-Pilot-Worker'  = 'b427c316-ba98-4a38-93aa-2aed713f8983'
+        'DORY-Recovery-Test' = 'fc9d6546-2baf-4d00-9f11-d4520a86c41d'
+    }
+
+    # 1. All four VM power states, generations, and no unauthorized extra VMs
     if ($Snap.vms_error -or $null -eq $Snap.vms) {
         $checks.Add((New-CheckResult -Id 'vm_power_states' -Name 'All four VM power states (Off)' -Status 'UNKNOWN' `
             -Summary 'Unable to query Hyper-V VMs' -Observed $null `
-            -Command 'Get-VM -Name DORY-Pilot-Staging,DORY-Pilot-Gateway,DORY-Pilot-Worker,DORY-Recovery-Test' `
+            -Command 'Get-VM' `
             -ErrorDetail ([string]$Snap.vms_error)))
     } else {
         $byName = @{}
-        foreach ($vm in @($Snap.vms)) { $byName[$vm.name] = $vm }
+        $dupNames = New-Object System.Collections.Generic.List[string]
+        foreach ($vm in @($Snap.vms)) {
+            if ($byName.ContainsKey($vm.name)) { $dupNames.Add($vm.name) }
+            $byName[$vm.name] = $vm
+        }
         $missing = @($requiredVms | Where-Object { -not $byName.ContainsKey($_) })
         $notOff = @($requiredVms | Where-Object { $byName.ContainsKey($_) -and $byName[$_].state -ne 'Off' })
-        if ($missing.Count -gt 0 -or $notOff.Count -gt 0) {
+        $badGen = @($requiredVms | Where-Object { $byName.ContainsKey($_) -and $byName[$_].generation -ne 2 })
+        $badId = @($requiredVms | Where-Object { $byName.ContainsKey($_) -and ($byName[$_].id.ToLowerInvariant() -ne $expectedVmIds[$_]) })
+        $extraVms = @($Snap.vms | Where-Object { $requiredVms -notcontains $_.name } | ForEach-Object { $_.name })
+        if ($missing.Count -gt 0 -or $notOff.Count -gt 0 -or $badGen.Count -gt 0 -or $badId.Count -gt 0 -or $extraVms.Count -gt 0 -or $dupNames.Count -gt 0) {
             $checks.Add((New-CheckResult -Id 'vm_power_states' -Name 'All four VM power states (Off)' -Status 'FAIL' `
-                -Summary ("Missing: [{0}]; Not Off: [{1}]" -f ($missing -join ','), ($notOff -join ',')) `
+                -Summary ("Missing: [{0}]; Not Off: [{1}]; BadGen: [{2}]; BadId: [{3}]; Extra: [{4}]; Dup: [{5}]" -f ($missing -join ','), ($notOff -join ','), ($badGen -join ','), ($badId -join ','), ($extraVms -join ','), ($dupNames -join ',')) `
                 -Observed $Snap.vms -Command 'Get-VM'))
         } else {
             $checks.Add((New-CheckResult -Id 'vm_power_states' -Name 'All four VM power states (Off)' -Status 'PASS' `
-                -Summary 'All 4 required VMs exist and are Off' -Observed $Snap.vms -Command 'Get-VM'))
+                -Summary 'Exact 4 required Gen-2 VMs exist with expected GUIDs and are Off' -Observed $Snap.vms -Command 'Get-VM'))
         }
     }
 
     # 2. Gateway GUID
     if ($Snap.vms_error -or $null -eq $Snap.vms) {
         $checks.Add((New-CheckResult -Id 'gateway_guid' -Name 'DORY-Pilot-Gateway GUID' -Status 'UNKNOWN' `
-            -Summary 'Gateway GUID could not be read' -Command 'Get-VM -Name DORY-Pilot-Gateway' `
+            -Summary 'Gateway GUID could not be read' -Command 'Get-VM' `
             -ErrorDetail ([string]$Snap.vms_error)))
     } else {
         $gw = @($Snap.vms | Where-Object { $_.name -eq 'DORY-Pilot-Gateway' })
@@ -299,7 +343,7 @@ function Evaluate-PreflightSnapshot {
         }
     }
 
-    # 3. Virtual switch types
+    # 3. Virtual switch types (no External, no extra unexpected switches)
     if ($Snap.switches_error -or $null -eq $Snap.switches) {
         $checks.Add((New-CheckResult -Id 'virtual_switches' -Name 'Virtual switch types' -Status 'UNKNOWN' `
             -Summary 'Unable to query Hyper-V virtual switches' -Command 'Get-VMSwitch' `
@@ -308,28 +352,36 @@ function Evaluate-PreflightSnapshot {
         $swMap = @{}
         foreach ($sw in @($Snap.switches)) { $swMap[$sw.name] = $sw.switch_type }
         $externalSwitches = @($Snap.switches | Where-Object { $_.switch_type -eq 'External' })
+        $extraSwitches = @($Snap.switches | Where-Object { $allowedSwitches -notcontains $_.name })
         if (-not $swMap.ContainsKey('DORY-Pilot-Private') -or $swMap['DORY-Pilot-Private'] -ne 'Private') {
             $checks.Add((New-CheckResult -Id 'virtual_switches' -Name 'Virtual switch types' -Status 'FAIL' `
                 -Summary 'DORY-Pilot-Private missing or not Private' -Observed $Snap.switches -Command 'Get-VMSwitch'))
         } elseif ($externalSwitches.Count -gt 0) {
             $checks.Add((New-CheckResult -Id 'virtual_switches' -Name 'Virtual switch types' -Status 'FAIL' `
                 -Summary 'Unexpected External virtual switch present' -Observed $Snap.switches -Command 'Get-VMSwitch'))
+        } elseif ($extraSwitches.Count -gt 0) {
+            $checks.Add((New-CheckResult -Id 'virtual_switches' -Name 'Virtual switch types' -Status 'FAIL' `
+                -Summary ("Unexpected virtual switch(es): {0}" -f (($extraSwitches | ForEach-Object { $_.name }) -join ',')) `
+                -Observed $Snap.switches -Command 'Get-VMSwitch'))
         } else {
             $checks.Add((New-CheckResult -Id 'virtual_switches' -Name 'Virtual switch types' -Status 'PASS' `
-                -Summary 'DORY-Pilot-Private is Private; no External switch attached' -Observed $Snap.switches -Command 'Get-VMSwitch'))
+                -Summary 'DORY-Pilot-Private is Private; no External or unexpected switches' -Observed $Snap.switches -Command 'Get-VMSwitch'))
         }
     }
 
     # 4. Network adapter inventory & MAC addresses
-    if ($Snap.vm_adapters_error -or $null -eq $Snap.vm_adapters) {
+    if ($Snap.vm_adapters_error -or $null -eq $Snap.vm_adapters -or $Snap.host_adapters_error) {
+        $errParts = @($Snap.vm_adapters_error, $Snap.host_adapters_error) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
         $checks.Add((New-CheckResult -Id 'network_adapters' -Name 'VM & host network adapter inventory and MACs' -Status 'UNKNOWN' `
-            -Summary 'Unable to query VM network adapters' -Command 'Get-VMNetworkAdapter' `
-            -ErrorDetail ([string]$Snap.vm_adapters_error)))
+            -Summary 'Unable to query VM or host network adapters' -Command 'Get-VMNetworkAdapter -VMName *; Get-NetAdapter' `
+            -ErrorDetail ($errParts -join '; ')))
     } else {
         $gwNic = @($Snap.vm_adapters | Where-Object { $_.vm_name -eq 'DORY-Pilot-Gateway' })
         $wkNic = @($Snap.vm_adapters | Where-Object { $_.vm_name -eq 'DORY-Pilot-Worker' })
         $stNic = @($Snap.vm_adapters | Where-Object { $_.vm_name -eq 'DORY-Pilot-Staging' })
         $rcNic = @($Snap.vm_adapters | Where-Object { $_.vm_name -eq 'DORY-Recovery-Test' })
+        $otherNic = @($Snap.vm_adapters | Where-Object { $requiredVms -notcontains $_.vm_name })
+        $hostPrivateBridge = @($Snap.host_adapters | Where-Object { $_.name -like '*DORY-Pilot-Private*' -or $_.description -like '*DORY-Pilot-Private*' })
 
         $reasons = New-Object System.Collections.Generic.List[string]
         if ($gwNic.Count -ne 1 -or $gwNic[0].switch_name -ne 'DORY-Pilot-Private' -or (Normalize-Mac $gwNic[0].mac_address) -ne '00155D013402') {
@@ -344,40 +396,60 @@ function Evaluate-PreflightSnapshot {
         if ($rcNic.Count -ne 0) {
             $reasons.Add('DORY-Recovery-Test must have 0 network adapters')
         }
+        if ($otherNic.Count -gt 0) {
+            $reasons.Add("Unexpected adapter(s) on additional VM(s): $($otherNic.Count)")
+        }
+        if ($hostPrivateBridge.Count -gt 0) {
+            $reasons.Add('Unexpected host adapter bridged to DORY-Pilot-Private')
+        }
 
         $obs = [ordered]@{ vm_adapters = $Snap.vm_adapters; host_adapters = $Snap.host_adapters }
         if ($reasons.Count -gt 0) {
             $checks.Add((New-CheckResult -Id 'network_adapters' -Name 'VM & host network adapter inventory and MACs' -Status 'FAIL' `
-                -Summary ($reasons -join '; ') -Observed $obs -Command 'Get-VMNetworkAdapter; Get-NetAdapter'))
+                -Summary ($reasons -join '; ') -Observed $obs -Command 'Get-VMNetworkAdapter -VMName *; Get-NetAdapter'))
         } else {
             $checks.Add((New-CheckResult -Id 'network_adapters' -Name 'VM & host network adapter inventory and MACs' -Status 'PASS' `
-                -Summary 'All VM NICs, switches, and MACs match isolated pilot inventory' -Observed $obs -Command 'Get-VMNetworkAdapter; Get-NetAdapter'))
+                -Summary 'All VM NICs, switches, and MACs match isolated pilot inventory' -Observed $obs -Command 'Get-VMNetworkAdapter -VMName *; Get-NetAdapter'))
         }
     }
 
-    # 5. Gateway DVD state (must be empty prior to explicit C.3.4 window)
-    if ($Snap.gateway_dvd_error -or $null -eq $Snap.gateway_dvd) {
-        $checks.Add((New-CheckResult -Id 'gateway_dvd' -Name 'DORY-Pilot-Gateway DVD empty' -Status 'UNKNOWN' `
-            -Summary 'Unable to query Gateway DVD drive' -Command 'Get-VMDvdDrive -VMName DORY-Pilot-Gateway' `
-            -ErrorDetail ([string]$Snap.gateway_dvd_error)))
+    # 5. Gateway DVD controller/location and emptiness across all VMs
+    $allDvds = Get-OptionalProp -Obj $Snap -Name 'all_dvds'
+    $allDvdsErr = Get-OptionalProp -Obj $Snap -Name 'all_dvds_error'
+    if ($Snap.gateway_dvd_error -or $allDvdsErr -or $null -eq $Snap.gateway_dvd) {
+        $errParts = @($Snap.gateway_dvd_error, $allDvdsErr) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+        $checks.Add((New-CheckResult -Id 'gateway_dvd' -Name 'DORY-Pilot-Gateway DVD empty at SCSI 0:1' -Status 'UNKNOWN' `
+            -Summary 'Unable to query VM DVD drives' -Command 'Get-VMDvdDrive -VMName *' `
+            -ErrorDetail ($errParts -join '; ')))
     } else {
-        $nonEmpty = @($Snap.gateway_dvd | Where-Object { -not [string]::IsNullOrWhiteSpace($_.path) })
-        if ($Snap.gateway_dvd.Count -eq 0) {
-            $checks.Add((New-CheckResult -Id 'gateway_dvd' -Name 'DORY-Pilot-Gateway DVD empty' -Status 'FAIL' `
-                -Summary 'No DVD drive configured on DORY-Pilot-Gateway' -Observed $Snap.gateway_dvd))
-        } elseif ($nonEmpty.Count -gt 0) {
-            $checks.Add((New-CheckResult -Id 'gateway_dvd' -Name 'DORY-Pilot-Gateway DVD empty' -Status 'FAIL' `
-                -Summary "Gateway DVD is not empty: $($nonEmpty[0].path)" -Observed $Snap.gateway_dvd))
+        $nonEmptyGw = @($Snap.gateway_dvd | Where-Object { -not [string]::IsNullOrWhiteSpace($_.path) })
+        $badLocGw = @($Snap.gateway_dvd | Where-Object {
+            $_.controller_type -ne 'SCSI' -or $_.controller_number -ne 0 -or $_.controller_location -ne 1
+        })
+        $nonEmptyOther = @()
+        if ($null -ne $allDvds) {
+            $nonEmptyOther = @($allDvds | Where-Object { -not [string]::IsNullOrWhiteSpace($_.path) })
+        }
+        if ($Snap.gateway_dvd.Count -ne 1) {
+            $checks.Add((New-CheckResult -Id 'gateway_dvd' -Name 'DORY-Pilot-Gateway DVD empty at SCSI 0:1' -Status 'FAIL' `
+                -Summary "Expected exactly 1 DVD drive on DORY-Pilot-Gateway, found $($Snap.gateway_dvd.Count)" -Observed $Snap.gateway_dvd))
+        } elseif ($badLocGw.Count -gt 0) {
+            $checks.Add((New-CheckResult -Id 'gateway_dvd' -Name 'DORY-Pilot-Gateway DVD empty at SCSI 0:1' -Status 'FAIL' `
+                -Summary "Gateway DVD controller/location invalid: $($badLocGw[0].controller_type) $($badLocGw[0].controller_number):$($badLocGw[0].controller_location) (expected SCSI 0:1)" `
+                -Observed $Snap.gateway_dvd))
+        } elseif ($nonEmptyGw.Count -gt 0 -or $nonEmptyOther.Count -gt 0) {
+            $checks.Add((New-CheckResult -Id 'gateway_dvd' -Name 'DORY-Pilot-Gateway DVD empty at SCSI 0:1' -Status 'FAIL' `
+                -Summary 'One or more VM DVD drives are non-empty prior to explicit R2 window' -Observed (@{ gateway_dvd = $Snap.gateway_dvd; all_dvds = $allDvds })))
         } else {
-            $checks.Add((New-CheckResult -Id 'gateway_dvd' -Name 'DORY-Pilot-Gateway DVD empty' -Status 'PASS' `
-                -Summary 'Gateway DVD drive is present and empty' -Observed $Snap.gateway_dvd))
+            $checks.Add((New-CheckResult -Id 'gateway_dvd' -Name 'DORY-Pilot-Gateway DVD empty at SCSI 0:1' -Status 'PASS' `
+                -Summary 'Gateway DVD drive is present at SCSI 0:1 and all VM DVDs are empty' -Observed $Snap.gateway_dvd))
         }
     }
 
-    # 6. VHDX attachments
+    # 6. VHDX attachments (exact 5 attachments, controller/location verified)
     if ($Snap.vhdx_error -or $null -eq $Snap.vhdx) {
         $checks.Add((New-CheckResult -Id 'vhdx_attachments' -Name 'VM VHDX attachments' -Status 'UNKNOWN' `
-            -Summary 'Unable to query VM hard disk drives' -Command 'Get-VMHardDiskDrive' `
+            -Summary 'Unable to query VM hard disk drives' -Command 'Get-VMHardDiskDrive -VMName *' `
             -ErrorDetail ([string]$Snap.vhdx_error)))
     } else {
         $gwDisks = @($Snap.vhdx | Where-Object { $_.vm_name -eq 'DORY-Pilot-Gateway' })
@@ -385,19 +457,20 @@ function Evaluate-PreflightSnapshot {
         $stDisks = @($Snap.vhdx | Where-Object { $_.vm_name -eq 'DORY-Pilot-Staging' })
         $rcDisks = @($Snap.vhdx | Where-Object { $_.vm_name -eq 'DORY-Recovery-Test' })
 
-        $gwHasRoot = @($gwDisks | Where-Object { $_.path -like '*\DORY-Pilot-Gateway.vhdx' }).Count -eq 1
-        $gwHasTransfer = @($gwDisks | Where-Object { $_.path -like '*\DORY-Pilot-Transfer-V1.vhdx' }).Count -eq 1
-        $wkOk = $wkDisks.Count -eq 1 -and $wkDisks[0].path -like '*\DORY-Pilot-Worker.vhdx'
-        $stOk = $stDisks.Count -eq 1 -and $stDisks[0].path -like '*DORY-Pilot-Package-Staging-V1*'
-        $rcOk = $rcDisks.Count -eq 1 -and $rcDisks[0].path -like '*\DORY-Recovery-System.vhdx'
+        $gwHasRoot = @($gwDisks | Where-Object { $_.controller_type -eq 'SCSI' -and $_.controller_number -eq 0 -and $_.controller_location -eq 0 -and $_.path -like '*\DORY-Pilot-Gateway.vhdx' }).Count -eq 1
+        $gwHasTransfer = @($gwDisks | Where-Object { $_.controller_type -eq 'SCSI' -and $_.controller_number -eq 0 -and $_.controller_location -eq 2 -and $_.path -like '*\DORY-Pilot-Transfer-V1.vhdx' }).Count -eq 1
+        $wkOk = $wkDisks.Count -eq 1 -and $wkDisks[0].controller_type -eq 'SCSI' -and $wkDisks[0].controller_number -eq 0 -and $wkDisks[0].controller_location -eq 0 -and $wkDisks[0].path -like '*\DORY-Pilot-Worker.vhdx'
+        $stOk = $stDisks.Count -eq 1 -and $stDisks[0].controller_type -eq 'SCSI' -and $stDisks[0].controller_number -eq 0 -and $stDisks[0].controller_location -eq 0 -and $stDisks[0].path -like '*DORY-Pilot-Package-Staging-V1*'
+        $rcOk = $rcDisks.Count -eq 1 -and $rcDisks[0].controller_type -eq 'SCSI' -and $rcDisks[0].controller_number -eq 0 -and $rcDisks[0].controller_location -eq 0 -and $rcDisks[0].path -like '*\DORY-Recovery-System.vhdx'
+        $totalCountOk = @($Snap.vhdx).Count -eq 5
 
-        if ($gwDisks.Count -eq 2 -and $gwHasRoot -and $gwHasTransfer -and $wkOk -and $stOk -and $rcOk) {
+        if ($totalCountOk -and $gwDisks.Count -eq 2 -and $gwHasRoot -and $gwHasTransfer -and $wkOk -and $stOk -and $rcOk) {
             $checks.Add((New-CheckResult -Id 'vhdx_attachments' -Name 'VM VHDX attachments' -Status 'PASS' `
-                -Summary 'All 5 expected VHDX/AVHDX attachments match recorded pilot and recovery layout' `
-                -Observed $Snap.vhdx -Command 'Get-VMHardDiskDrive'))
+                -Summary 'Exact 5 expected VHDX/AVHDX attachments match recorded pilot and recovery layout' `
+                -Observed $Snap.vhdx -Command 'Get-VMHardDiskDrive -VMName *'))
         } else {
             $checks.Add((New-CheckResult -Id 'vhdx_attachments' -Name 'VM VHDX attachments' -Status 'FAIL' `
-                -Summary 'Unexpected or missing VHDX attachment layout' -Observed $Snap.vhdx -Command 'Get-VMHardDiskDrive'))
+                -Summary 'Unexpected, missing, or mis-located VHDX attachment layout' -Observed $Snap.vhdx -Command 'Get-VMHardDiskDrive -VMName *'))
         }
     }
 
@@ -418,8 +491,11 @@ function Evaluate-PreflightSnapshot {
 
     # 8. Local and published DORY v2/STOP
     $ctrl = $Snap.control
-    if ($ctrl.local_stop_error -or $ctrl.published_stop_err -or $null -eq $ctrl.local_stop -or $null -eq $ctrl.published_stop) {
-        $errParts = @($ctrl.local_stop_error, $ctrl.published_stop_err) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+    if ($null -eq $ctrl -or $ctrl.local_stop_error -or $ctrl.published_stop_err -or $null -eq $ctrl.local_stop -or $null -eq $ctrl.published_stop -or $null -eq $ctrl.ready_present -or $null -eq $ctrl.sync_stop_present -or $null -eq $ctrl.auto_ready_present) {
+        $errParts = @()
+        if ($null -ne $ctrl) {
+            $errParts = @($ctrl.local_stop_error, $ctrl.published_stop_err) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+        }
         $checks.Add((New-CheckResult -Id 'dory_stop_state' -Name 'Local and published v2/STOP asserted' -Status 'UNKNOWN' `
             -Summary 'Unable to verify both local and published v2/STOP' -Observed $ctrl `
             -Command 'Get-Content v2/STOP; git show origin/main:v2/STOP' -ErrorDetail ($errParts -join '; ')))
@@ -432,22 +508,58 @@ function Evaluate-PreflightSnapshot {
             -Summary 'Both local and published v2/STOP are STOP; READY/SYNC_STOP/AUTO-READY absent' -Observed $ctrl))
     }
 
-    # 9. External Seagate attachment state
+    # 9. External Seagate and unknown physical disk attachment state
     if ($Snap.disks_error -or $Snap.volumes_error -or $null -eq $Snap.disks -or $null -eq $Snap.volumes) {
         $errParts = @($Snap.disks_error, $Snap.volumes_error) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
-        $checks.Add((New-CheckResult -Id 'seagate_disconnected' -Name 'External Seagate disconnected' -Status 'UNKNOWN' `
+        $checks.Add((New-CheckResult -Id 'seagate_disconnected' -Name 'External Seagate & unknown disks disconnected' -Status 'UNKNOWN' `
             -Summary 'Unable to query physical disks/volumes' -Command 'Get-Disk; Get-Volume' `
             -ErrorDetail ($errParts -join '; ')))
     } else {
         $usbOrSeagateDisks = @($Snap.disks | Where-Object { $_.bus_type -eq 'USB' -or $_.friendly_name -like '*Seagate*' })
+        $unknownDisks = @($Snap.disks | Where-Object { $_.number -ne 0 -or $_.bus_type -ne 'NVMe' })
         $seagateVols = @($Snap.volumes | Where-Object { $_.label -like '*Seagate*' -or $_.drive_type -eq 'Removable' })
         $obs = [ordered]@{ disks = $Snap.disks; volumes = $Snap.volumes }
-        if ($usbOrSeagateDisks.Count -gt 0 -or $seagateVols.Count -gt 0) {
-            $checks.Add((New-CheckResult -Id 'seagate_disconnected' -Name 'External Seagate disconnected' -Status 'FAIL' `
-                -Summary 'External USB or Seagate drive/volume detected' -Observed $obs -Command 'Get-Disk; Get-Volume'))
+        if ($usbOrSeagateDisks.Count -gt 0 -or $seagateVols.Count -gt 0 -or $unknownDisks.Count -gt 0) {
+            $checks.Add((New-CheckResult -Id 'seagate_disconnected' -Name 'External Seagate & unknown disks disconnected' -Status 'FAIL' `
+                -Summary 'External USB, Seagate, removable volume, or unknown non-NVMe/extra disk detected' -Observed $obs -Command 'Get-Disk; Get-Volume'))
         } else {
-            $checks.Add((New-CheckResult -Id 'seagate_disconnected' -Name 'External Seagate disconnected' -Status 'PASS' `
-                -Summary 'No USB or Seagate drive/volume attached' -Observed $obs -Command 'Get-Disk; Get-Volume'))
+            $checks.Add((New-CheckResult -Id 'seagate_disconnected' -Name 'External Seagate & unknown disks disconnected' -Status 'PASS' `
+                -Summary 'Only baseline Disk 0 NVMe attached; no USB, Seagate, or unknown disk present' -Observed $obs -Command 'Get-Disk; Get-Volume'))
+        }
+    }
+
+    # 10. Unexpected additional infrastructure (fail-closed across VMs, switches, NICs, DVDs, disks)
+    if ($Snap.vms_error -or $Snap.switches_error -or $Snap.vm_adapters_error -or $Snap.vhdx_error -or $Snap.disks_error -or $null -eq $Snap.vms -or $null -eq $Snap.switches -or $null -eq $Snap.vm_adapters -or $null -eq $Snap.vhdx -or $null -eq $Snap.disks) {
+        $errParts = @($Snap.vms_error, $Snap.switches_error, $Snap.vm_adapters_error, $Snap.vhdx_error, $Snap.disks_error) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+        $checks.Add((New-CheckResult -Id 'extra_infrastructure' -Name 'No unexpected additional infrastructure' -Status 'UNKNOWN' `
+            -Summary 'Incomplete infrastructure inventory prevents certifying absence of unexpected resources' `
+            -Command 'Get-VM; Get-VMSwitch; Get-VMNetworkAdapter -VMName *; Get-VMHardDiskDrive -VMName *; Get-Disk' `
+            -ErrorDetail ($errParts -join '; ')))
+    } else {
+        $extraVms = @($Snap.vms | Where-Object { $requiredVms -notcontains $_.name })
+        $extraSwitches = @($Snap.switches | Where-Object { $allowedSwitches -notcontains $_.name })
+        $extraNics = @($Snap.vm_adapters | Where-Object { $requiredVms -notcontains $_.vm_name })
+        $extraDisks = @($Snap.disks | Where-Object { $_.number -ne 0 })
+        $extraVhdx = @($Snap.vhdx | Where-Object { $requiredVms -notcontains $_.vm_name })
+        $extraReasons = New-Object System.Collections.Generic.List[string]
+        if ($extraVms.Count -gt 0) { $extraReasons.Add("Extra VMs: $((@($extraVms | ForEach-Object { $_.name })) -join ',')") }
+        if ($extraSwitches.Count -gt 0) { $extraReasons.Add("Extra switches: $((@($extraSwitches | ForEach-Object { $_.name })) -join ',')") }
+        if ($extraNics.Count -gt 0) { $extraReasons.Add("Extra VM NICs: $($extraNics.Count)") }
+        if ($extraVhdx.Count -gt 0) { $extraReasons.Add("Extra VM VHDXs: $($extraVhdx.Count)") }
+        if ($extraDisks.Count -gt 0) { $extraReasons.Add("Extra physical disks: $($extraDisks.Count)") }
+        $extraObs = [ordered]@{
+            vm_count       = @($Snap.vms).Count
+            switch_count   = @($Snap.switches).Count
+            vm_nic_count   = @($Snap.vm_adapters).Count
+            vhdx_count     = @($Snap.vhdx).Count
+            disk_count     = @($Snap.disks).Count
+        }
+        if ($extraReasons.Count -gt 0) {
+            $checks.Add((New-CheckResult -Id 'extra_infrastructure' -Name 'No unexpected additional infrastructure' -Status 'FAIL' `
+                -Summary ($extraReasons -join '; ') -Observed $extraObs))
+        } else {
+            $checks.Add((New-CheckResult -Id 'extra_infrastructure' -Name 'No unexpected additional infrastructure' -Status 'PASS' `
+                -Summary 'Exact baseline inventory (4 VMs, 2 switches, 3 VM NICs, 5 VHDXs, 1 physical disk)' -Observed $extraObs))
         }
     }
 

@@ -1,25 +1,29 @@
 # Current checkpoint
 
-## December 1, 2026 Pacific — acceleration campaign
+## December 1, 2026 Pacific — Campaign 02 gap closure & Campaign 03 qualification preparation (`cursor/dory-campaign-03-review-ffe1`)
 
-Campaign `DORY-DECEMBER-ACCELERATION-CAMPAIGN-01-V1` reconciled local November 30 continuity with the published November 26 planning tip. The durable record is [DORY-DECEMBER-ACCELERATION-CAMPAIGN-01](../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md). This file is evidence. It cannot authorize READY, AUTO-READY, publication, or product execution. It also cannot authorize STOP release or a guest session.
+Campaign `DORY-DECEMBER-ACCELERATION-CAMPAIGN-01-V1` reconciled local November 30 continuity with the published November 26 planning tip ([DORY-DECEMBER-ACCELERATION-CAMPAIGN-01](../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md)). Campaign 02 gap closure (`20eae71773d9f3a969227e04a976ed918ac15d1a`, [DORY-CAMPAIGN-02-GAP-CLOSURE-REPORT](../reports/engineering-continuity/2026-12-01/DORY-CAMPAIGN-02-GAP-CLOSURE-REPORT.md)) and Campaign 03 qualification preparation (`cursor/dory-campaign-03-review-ffe1`) added consolidated read-only host preflight hardening, adversarial R2 containment preparation, DR recovery reconciliation candidate, R2 execution-window runbook, and technical publication-boundary verification. This file is evidence. It cannot authorize READY, AUTO-READY, publication, or product execution. It also cannot authorize STOP release or a guest session.
 
-**Next task, not authorized by this file:** Founder-operated Gate C.3.4 R2 guest validation of the already reviewed artifacts. Do not modify R2. Stop before containment application.
+**Next task, not authorized by this file:** Founder-operated Gate C.3.4 R2 guest validation of the already reviewed artifacts (`sudo sh -c 'mkdir -p /mnt/c34r2 && mount -o ro /dev/sr0 /mnt/c34r2 && python3 -IB /mnt/c34r2/stage.py; rc=$?; umount /mnt/c34r2; exit $rc'`). Do not modify R2. Stop before containment application.
 
 **Handshake retrieval:** `Atlas, Handshake` reads the canonical handshake, the newest decision-register entry, this top section, `reports/session-handoffs/LATEST.md`, and fresh DORY control plus `atlas/manual-results`. Fresh control evidence outranks this checkpoint.
 
 | Field | State | Value |
 | --- | --- | --- |
-| Manual provider | VERIFIED as a Founder decision in this campaign | Cursor preferred. Codex secondary. Production DORY worker remains Cursor |
+| Manual / execution provider | VERIFIED 2026-12-01 | `CURSOR / AUTO` (Cursor preferred manual provider; Codex secondary; production DORY worker remains Cursor) |
 | Approved roadmap version | VERIFIED | `NONE` |
 | Planning targets | VERIFIED as targets only | December 5–7 automated loop if qualification permits; December 14 secondary; Donum development before December 31 |
-| DORY control | VERIFIED 2026-12-01 | `main` `9f4d63025fd32d82eee08ac04fa438a26c0e5c73` matches GitHub. Sequence 636, turn DORY, status COMPLETE, qualification YELLOW. STOP file contains `STOP`. READY, SYNC_STOP, and AUTO-READY absent. `publish_enabled` false |
-| Manual results | VERIFIED 2026-12-01 | `atlas/manual-results` `f97616781ac3cdd95cc63d1dac7c31d2288b4e52`. `LATEST.md` is still the November 25 recovery BLOCKED record. It is not current pilot evidence |
+| DORY control | VERIFIED 2026-12-01 | `main` `9f4d63025fd32d82eee08ac04fa438a26c0e5c73` matches GitHub. Sequence 636, turn DORY, status COMPLETE, qualification YELLOW. `v2/STOP` is `STOP` locally and on `origin/main`. READY, SYNC_STOP, and AUTO-READY absent. `publish_enabled` false |
+| Manual results | VERIFIED 2026-12-01 | `atlas/manual-results` `f97616781ac3cdd95cc63d1dac7c31d2288b4e52`. `LATEST.md` is still the November 24 PST / November 25 UTC recovery BLOCKED record. It is not current pilot evidence |
+| Live automated host preflight | VERIFIED `2026-12-01T08:18:47-08:00 (PST)` | `preparation/DORY-C34-HOST-PREFLIGHT-R1/Invoke-DoryC34HostPreflight.ps1` returned `PASS` (exit `0`, 10/10 checks, `authority_grant: none`): all 4 Gen-2 VMs `Off` with expected GUIDs, `DORY-Pilot-Private` Private, no External/unexpected switches/NICs/VHDXs/extra VMs, Gateway DVD empty at SCSI `0:1`, R2 ISO `71,680` bytes / `CC0260EE...` intact, `v2/STOP=STOP`, Disk 0 NVMe only (no Seagate/USB) |
+| Current privilege limitation | VERIFIED 2026-12-01 | Read-only process-tree audit shows parent GUI `Cursor.exe` (`PID 22448`) launched at `High` Mandatory Integrity Level (`S-1-16-12288`, `BUILTIN\Administrators`), inherited through `--service-sandbox-type=none` -> `cursor-agent` -> `powershell.exe` despite UAC `EnableLUA=1`. `Hyper-V Administrators` has 0 members. Smallest constrained target: Medium-IL non-elevated Cursor + `Hyper-V Administrators` or constrained read-only JEA PowerShell endpoint |
+| Containment R2 qualification | MOCKED vs VERIFIED split | `preparation/DORY-C35-CONTAINMENT-R2/containment_r2.py` hardened with locking, symlink/schema/ownership checks, and 12/12 adversarial tests passing against real `VERIFIED` R2 payload files (`C:\Users\eejon\DonumDei-Atlas\artifacts\DORY-C3\C34-R2\payload`) using a `MOCKED` `FakeGatewayRunner`. Installed Ubuntu (`netplan`/`nft`/`squid`/`apparmor_parser`) execution inside `DORY-Pilot-Gateway` remains `UNVERIFIED` |
+| Minimum Founder intervention (R2) | VERIFIED runbook (`PREPARED`) | `preparation/DORY-C34-EXECUTION-WINDOW-R1/README.md`: 0 Windows clicks (if Cursor pre-stages ISO/VM/`vmconnect` under explicit window authorization) + 1 `vmconnect` login + 1 single-line `stage.py` guest command + `sudo poweroff`. PowerShell Direct does not support Linux guests; `Guest Service Interface`/`KVP`/SSH are absent |
+| Publication governance & technical boundary | VERIFIED 2026-12-01 | Precedence: stricter/later `DENY_PUBLICATION` overrides earlier `ALLOW_CANDIDATE_PR` and system PR defaults unless explicitly re-authorized (`tests/test_publication_governance_precedence.py`). Technical audit found NO `pre-push` or branch-guard hook in `core.hookspath` and active `credential.helper=manager` + Cursor OAuth: therefore `CURSOR / AUTO` is classified as **INCOMPATIBLE** with strict local-only campaigns requiring hard technical no-publication enforcement |
 | R2 artifacts | VERIFIED local hashes and size | ISO `cc0260ee04856ae73210559e4b971fa6a11f12d437914f7072b7951032da2b0d`, 71680 bytes. Launcher, archive, and manifest pins match the campaign. Not installed-parser qualification |
-| Immediate gate | REPORTED by the November 30 Founder observations, not re-run | Gate C.3.4 R2 guest validation remains the next guest task. Original nftables parser failure stands until that session |
-| VMs and Seagate | REPORTED at November 30 closeout | All four VMs last confirmed Off. Gateway DVD restored to empty. Seagate disconnected. Current power state was not re-read on December 1 |
+| Immediate gate | REPORTED by November 30 Founder observations; preflight `VERIFIED` | Gate C.3.4 R2 guest validation remains the next guest task. Original nftables parser failure stands until that session |
+| Protected product WIP | VERIFIED 2026-12-01 | `C:\Users\eejon\DonumDei-Atlas` (`atlas/planning` at `ac676ce9`, dirty protected WIP) and `DORY_LOOP_CONTROL` untracked WIP preserved untouched |
 | Runner liveness | UNKNOWN | Not enumerated |
-| Protected product WIP | UNKNOWN this session | DORY control has extensive untracked local files. Do not commit them. Donum and Family worktrees were not re-inventoried |
 | Active Focus | VERIFIED | NO ACTIVE APPROVED FOCUS. The December campaign is manual and bounded. AUTO-READY remains NO |
 
 ## Historical November 26 banner

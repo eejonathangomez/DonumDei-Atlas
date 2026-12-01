@@ -59,6 +59,21 @@ def resolve_publication_authority(
     return allowed, reason
 
 
+def classify_execution_mode_compatibility(
+    *,
+    campaign_mode: str,
+    has_technical_pre_push_guard: bool,
+    has_active_remote_credentials: bool,
+) -> tuple[bool, str]:
+    """Classify whether an execution mode can enforce a strict local-only campaign technically."""
+    if campaign_mode == "STRICT_LOCAL_ONLY":
+        if not has_technical_pre_push_guard and has_active_remote_credentials:
+            return False, "INCOMPATIBLE_NO_TECHNICAL_PRE_PUSH_ENFORCEMENT"
+        if not has_technical_pre_push_guard:
+            return False, "INCOMPATIBLE_MISSING_PRE_PUSH_GUARD"
+    return True, "COMPATIBLE"
+
+
 class PublicationGovernancePrecedenceTests(unittest.TestCase):
     def test_later_stricter_non_publication_overrides_earlier_grant_and_system_default(self) -> None:
         directives = [
@@ -132,6 +147,23 @@ class PublicationGovernancePrecedenceTests(unittest.TestCase):
         )
         self.assertFalse(dory_allowed)
         self.assertEqual(dory_reason, "DENIED_DORY_CONTROL_BOUNDARY")
+
+    def test_strict_local_only_incompatible_without_technical_pre_push_guard(self) -> None:
+        compatible, reason = classify_execution_mode_compatibility(
+            campaign_mode="STRICT_LOCAL_ONLY",
+            has_technical_pre_push_guard=False,
+            has_active_remote_credentials=True,
+        )
+        self.assertFalse(compatible)
+        self.assertEqual(reason, "INCOMPATIBLE_NO_TECHNICAL_PRE_PUSH_ENFORCEMENT")
+
+        guarded_ok, guarded_reason = classify_execution_mode_compatibility(
+            campaign_mode="STRICT_LOCAL_ONLY",
+            has_technical_pre_push_guard=True,
+            has_active_remote_credentials=True,
+        )
+        self.assertTrue(guarded_ok)
+        self.assertEqual(guarded_reason, "COMPATIBLE")
 
 
 if __name__ == "__main__":

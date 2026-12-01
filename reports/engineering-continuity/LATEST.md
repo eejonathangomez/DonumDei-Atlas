@@ -2,7 +2,9 @@
 
 ## December 1, 2026 Pacific
 
-[DORY-DECEMBER-ACCELERATION-CAMPAIGN-01](2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md) is the current continuity record. It reconciles the November 30 parser remediation with the published November 26 planning branch and names Gate C.3.4 R2 guest validation as the next task. This index cannot authorize READY or AUTO-READY.
+- [DORY-DECEMBER-ACCELERATION-CAMPAIGN-01](2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md) is the Campaign 01 continuity reconciliation record.
+- [DORY-CAMPAIGN-02-GAP-CLOSURE-REPORT](2026-12-01/DORY-CAMPAIGN-02-GAP-CLOSURE-REPORT.md) records Campaign 02 gap closure (read-only host preflight R1, containment R2 integration, DR recovery reconciliation candidate, and publication-precedence tests). Campaign 03 review (`cursor/dory-campaign-03-review-ffe1`) hardens host preflight to 10/10 fail-closed scenarios, containment R2 to 12/12 adversarial regression tests, documents the minimal single-invocation Gate C.3.4 R2 execution window (`preparation/DORY-C34-EXECUTION-WINDOW-R1/README.md`), and records the privilege and technical non-enforcement incompatibility findings.
+- This index cannot authorize READY or AUTO-READY. Gate C.3.4 R2 guest validation remains the next guest task.
 
 The November 25 recovery closeout remains the last scoped technical recovery disposition. It is not a reason to repeat that restore. The November 15 archive below is historical.
 
