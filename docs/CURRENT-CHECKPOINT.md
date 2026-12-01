@@ -2,7 +2,7 @@
 
 ## December 1, 2026 Pacific — acceleration campaign
 
-Campaign `DORY-DECEMBER-ACCELERATION-CAMPAIGN-01-V1` reconciled local November 30 continuity with the published November 26 planning tip. The durable record is [DORY-DECEMBER-ACCELERATION-CAMPAIGN-01](../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md). This file is evidence. It cannot authorize READY, AUTO-READY, publication, product execution, STOP release, or a guest session.
+Campaign `DORY-DECEMBER-ACCELERATION-CAMPAIGN-01-V1` reconciled local November 30 continuity with the published November 26 planning tip. The durable record is [DORY-DECEMBER-ACCELERATION-CAMPAIGN-01](../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md). This file is evidence. It cannot authorize READY, AUTO-READY, publication, or product execution. It also cannot authorize STOP release or a guest session.
 
 **Next task, not authorized by this file:** Founder-operated Gate C.3.4 R2 guest validation of the already reviewed artifacts. Do not modify R2. Stop before containment application.
 
