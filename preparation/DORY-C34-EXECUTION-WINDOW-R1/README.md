@@ -16,7 +16,7 @@ Authority Grant: `NONE` (read-only host verification + runbook preparation only;
      - `PAYLOAD.ZIP`: `21,068` bytes, SHA-256 `CC50D3991FC106E7AC7C65FA330FA8B40FAB954AB1CC832F9DA2046E7D735C56`
      - `STAGE.PY`: `5,864` bytes, SHA-256 `809C9098AFCAF6A29A0A3F9B725D507F3444A4E251C95155DA5833FA5EE4EAC7`
    - Manifest Pin inside `PAYLOAD.ZIP`: `MANIFEST_PIN=5e29c836aaaa5a2be00ad9c26b51468207cc2fe719212b6e30a684d41911b1bf`
-   - Launcher behavior: requires `os.geteuid() == 0` and zero arguments (`len(sys.argv) == 1`), verifies prior R1 evidence at `/root/dory-c34-evidence.xgET7gRq`, validates archive/manifest/ASCII integrity, stages into `/root/dory-c34-*`, writes `/root/dory-c34-r2-evidence-*`, executes `c3.py preflight` + `c3.py validate` ONLY, and stops before `apply`.
+   - Launcher behavior (unchanged approved R2): requires `os.geteuid() == 0` and zero arguments (`len(sys.argv) == 1`), verifies prior R1 evidence at `/root/dory-c34-evidence.xgET7gRq`, validates archive/manifest/ASCII integrity, stages into `/root/dory-c34-*`, creates a new `/root/dory-c34-r2-evidence-*` directory for this invocation, writes `provenance.txt` as `<staged_path>\n<ARCHIVE_PIN>\n<MANIFEST_PIN>\n`, executes `c3.py preflight` + `c3.py validate` ONLY, prints `Staged at <staged>; evidence at <evidence>`, and stops before `apply`.
 3. **Gateway Firmware & EFI Boot Order (`Get-VMFirmware -VMName DORY-Pilot-Gateway`):**
    - `SecureBoot`: `On` (`MicrosoftUEFICertificateAuthority`)
    - `BootOrder[0]`: `File` (`Ubuntu`, `...\EFI\ubuntu\shimx64.efi`) — boots installed Ubuntu OS first, ahead of `BootOrder[1]` (`Drive`, `Scsi(0,1)` DVD).
@@ -45,7 +45,7 @@ Authority Grant: `NONE` (read-only host verification + runbook preparation only;
    Confirmed by preflight check `gateway_firmware`: `SecureBoot=On` (`MicrosoftUEFICertificateAuthority`), `BootOrder[0]` = `Ubuntu` (`\EFI\ubuntu\shimx64.efi`) ahead of `BootOrder[1]` = `Scsi(0,1)` DVD.
 6. **Safeguard 6 — Exact approved R2 ISO fingerprint:**
    Confirmed by preflight check `r2_iso_integrity`: `C:\Users\eejon\DonumDei-Atlas\artifacts\DORY-C3\C34-R2\DORY-C34-R2.iso`, `71,680` bytes, SHA-256 `CC0260EE04856AE73210559E4B971FA6A11F12D437914F7072B7951032DA2B0D`.
-7. **Attach ISO, start VM & open console (ONLY inside an explicitly Founder-authorized window):**
+7. **Attach ISO, start VM & open console (ONLY inside an explicitly Founder-authorized window; Cursor executes these host mutations after Founder authorization — Founder does not run routine Windows commands):**
    ```powershell
    Set-VMDvdDrive -VMName DORY-Pilot-Gateway -ControllerNumber 0 -ControllerLocation 1 -Path 'C:\Users\eejon\DonumDei-Atlas\artifacts\DORY-C3\C34-R2\DORY-C34-R2.iso'
    Start-VM -Name DORY-Pilot-Gateway
@@ -56,30 +56,77 @@ Authority Grant: `NONE` (read-only host verification + runbook preparation only;
    - **Safeguard 7:** Secure optical mount (`mount -o ro,nosuid,nodev,noexec /dev/sr0 /mnt/c34r2`)
    - **Safeguard 8:** Verify optical label (`blkid -s LABEL -o value /dev/sr0` == `DORYC34R2`) and exact 2-file inventory in `/mnt/c34r2` (`payload.zip`, `stage.py`, case-insensitive)
    - **Safeguard 9:** Independently verify pinned `STAGE.PY` SHA-256 (`809c9098afcaf6a29a0a3f9b725d507f3444a4e251c95155da5833fa5ee4eac7`) BEFORE executing `python3 -IB`
-   - **Safeguard 10:** Confirm guest interface isolation BEFORE launcher execution (`ip -br link`, `eth0` DOWN with no IP addresses, `nft list tables` empty)
-   - **Safeguard 11:** Validate-only execution (`python3 -IB /mnt/c34r2/stage.py`, which runs `c3.py preflight` + `c3.py validate` ONLY and stops before `apply`)
-   - **Safeguard 12:** Persistent evidence retention (`sync`, verify `/root/dory-c34-r2-evidence-*/provenance.txt`, `preflight.log`, `preflight.exit`, `validate.log`, `validate.exit` non-empty and record SHA-256s before shutdown)
-   - **Safeguard 13:** Confirm guest isolation AFTER execution (`ip -br link` still `eth0` DOWN, `nft list tables` still empty)
-   - **Safeguard 14:** Safe unmount and shutdown (`umount /mnt/c34r2` then `sudo poweroff`)
+   - **Safeguard 10:** Enforce guest interface isolation BEFORE launcher execution (fail closed): only `lo` + one physical NIC (`eth0`), `eth0` DOWN with no addresses, and `nft list tables` succeeds with empty output. Display-only `ip`/`nft` output is not sufficient; a failed `ip`/`nft` command must abort.
+   - **Safeguard 11:** Validate-only execution (`python3 -IB` on the verified optical `stage.py`; runs `c3.py preflight` + `c3.py validate` ONLY and stops before `apply`)
+   - **Safeguard 12:** Bind and verify evidence to **this exact launcher invocation** (never accept the newest `dory-c34-r2-evidence-*` directory by mtime alone). Capture the evidence path printed as `Staged at <staged>; evidence at <evidence>`, then verify `provenance.txt` matches `<staged>\ncc50d3991fc106e7ac7c65fa330fa8b40fab954ab1cc832f9da2046e7d735c56\n5e29c836aaaa5a2be00ad9c26b51468207cc2fe719212b6e30a684d41911b1bf\n`, required files exist and are non-empty, `preflight.exit`/`validate.exit` are `0` for a PASS run, and record SHA-256 fingerprints before shutdown.
+   - **Safeguard 13:** Confirm guest isolation AFTER execution on **both success and failure paths** (still only `lo` + `eth0`, `eth0` DOWN, `nft list tables` succeeds empty)
+   - **Safeguard 14:** Safe unmount and shutdown — confirm `umount /mnt/c34r2` succeeds (no mount remaining at `/mnt/c34r2`) before `sudo poweroff`
 
-   Single copy-pasteable Founder guest command:
+   Single copy-pasteable Founder guest command (fail-closed; preserves post-execution isolation + successful unmount even when validation fails):
    ```bash
    sudo sh -c 'set -eu
-   ip -br link; [ -z "$(nft list tables)" ]
+   assert_isolated() {
+     ip -br link >/dev/null
+     LINES="$(ip -br link)"
+     printf "%s\n" "$LINES" | grep -Eq "^lo[[:space:]]"
+     PHYS="$(printf "%s\n" "$LINES" | awk "\$1!=\"lo\" {print \$1}")"
+     [ "$(printf "%s\n" "$PHYS" | wc -l)" -eq 1 ]
+     [ "$PHYS" = "eth0" ]
+     printf "%s\n" "$LINES" | grep -Eq "^eth0[[:space:]]+DOWN([[:space:]]|$)"
+     ADDR="$(ip -br addr show eth0)"
+     case "$ADDR" in *inet*|*inet6*) echo "eth0 still addressed: $ADDR" >&2; return 1 ;; esac
+     NFT_OUT="$(nft list tables)"
+     [ -z "$NFT_OUT" ]
+   }
+   assert_isolated
    [ "$(blkid -s LABEL -o value /dev/sr0)" = "DORYC34R2" ]
    mkdir -p /mnt/c34r2
    mount -o ro,nosuid,nodev,noexec /dev/sr0 /mnt/c34r2
-   trap "umount /mnt/c34r2 || true" EXIT
+   MOUNTED=1
+   cleanup() {
+     set +e
+     assert_isolated
+     if [ "${MOUNTED:-0}" -eq 1 ]; then
+       umount /mnt/c34r2 || { echo "umount /mnt/c34r2 failed" >&2; exit 2; }
+       mountpoint -q /mnt/c34r2 && { echo "/mnt/c34r2 still mounted" >&2; exit 2; }
+       MOUNTED=0
+     fi
+   }
+   trap cleanup EXIT
    [ "$(ls -1A /mnt/c34r2 | tr A-Z a-z | sort | tr "\n" " ")" = "payload.zip stage.py " ]
-   STAGE_PATH="$(find /mnt/c34r2 -maxdepth 1 -iname stage.py)"
+   STAGE_PATH="$(find /mnt/c34r2 -maxdepth 1 -iname stage.py -print)"
+   [ -n "$STAGE_PATH" ]
    echo "809c9098afcaf6a29a0a3f9b725d507f3444a4e251c95155da5833fa5ee4eac7  $STAGE_PATH" | sha256sum -c -
-   python3 -IB "$STAGE_PATH"
-   EVDIR="$(ls -1dt /root/dory-c34-r2-evidence-* | head -n 1)"
+   OUT="$(mktemp)"
+   set +e
+   python3 -IB "$STAGE_PATH" >"$OUT" 2>&1
+   RC=$?
+   set -e
+   cat "$OUT"
+   STAGE_LINE="$(grep -E "^Staged at .*evidence at " "$OUT" | tail -n 1)"
+   [ -n "$STAGE_LINE" ]
+   EVDIR="${STAGE_LINE##*evidence at }"
+   STAGED="${STAGE_LINE#Staged at }"
+   STAGED="${STAGED%%; evidence at *}"
+   [ -d "$EVDIR" ]
+   [ -d "$STAGED" ]
+   printf "%s\n" "$STAGED" "cc50d3991fc106e7ac7c65fa330fa8b40fab954ab1cc832f9da2046e7d735c56" "5e29c836aaaa5a2be00ad9c26b51468207cc2fe719212b6e30a684d41911b1bf" | cmp -s - "$EVDIR/provenance.txt"
+   for f in provenance.txt preflight.log preflight.exit validate.log validate.exit; do
+     [ -f "$EVDIR/$f" ]
+     [ -s "$EVDIR/$f" ]
+   done
+   [ "$(tr -d "[:space:]" <"$EVDIR/preflight.exit")" = "0" ]
+   if [ "$RC" -eq 0 ]; then
+     [ "$(tr -d "[:space:]" <"$EVDIR/validate.exit")" = "0" ]
+   else
+     [ "$(tr -d "[:space:]" <"$EVDIR/validate.exit")" != "0" ]
+   fi
    sync
-   ls -la "$EVDIR" && sha256sum "$EVDIR"/*
-   ip -br link; [ -z "$(nft list tables)" ]'
+   ls -la "$EVDIR"
+   sha256sum "$EVDIR"/provenance.txt "$EVDIR"/preflight.log "$EVDIR"/preflight.exit "$EVDIR"/validate.log "$EVDIR"/validate.exit
+   exit "$RC"'
    ```
-   After recording console output/hashes, shut down cleanly:
+   After recording console output/hashes (and confirming the EXIT trap completed successful unmount + post-execution isolation), shut down cleanly:
    ```bash
    sudo poweroff
    ```
@@ -89,9 +136,10 @@ Authority Grant: `NONE` (read-only host verification + runbook preparation only;
    Set-VMDvdDrive -VMName DORY-Pilot-Gateway -ControllerNumber 0 -ControllerLocation 1 -Path $null
    powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\eejon\DonumDei-Atlas-continuity-2026-12-01\preparation\DORY-C34-HOST-PREFLIGHT-R1\Invoke-DoryC34HostPreflight.ps1
    ```
-   Confirm exit code `0` (`PASS`, 11/11 checks) and record evidence into `dory-loop-control` (`atlas/manual-results`).
+   Confirm exit code `0` (`PASS`, 11/11 checks). Retain console/host evidence in the Founder session transcript / Atlas continuity reports only. Do **not** write evidence into `DORY_LOOP_CONTROL` or `atlas/manual-results` under this authorization.
 
 ## 4. Minimum Founder Intervention Metrics
 
-- **Host clicks / commands required from Founder (if Cursor pre-stages ISO/VM/eject under explicit window authorization):** `0`.
+- **Host clicks / commands required from Founder (if Cursor pre-stages ISO/VM/`vmconnect`/eject under explicit window authorization):** `0`.
 - **Guest console interactions required from Founder:** `1` login + `1` single compound verification/validation command + `sudo poweroff`.
+- **Evidence publication:** Not authorized into DORY control / `atlas/manual-results` for this Gate C.3.4 R2 window.
