@@ -1,8 +1,10 @@
 """Regression checks for Gate C.3.4 R2 execution-window runbook corrections.
 
 Validates that preparation/DORY-C34-EXECUTION-WINDOW-R1/README.md enforces the
-final readiness defects closed by DORY-C34-FINAL-EXECUTION-READINESS-V1 without
-modifying approved R2 artifacts.
+final-guard isolation RC propagation closed by DORY-C34-EXECUTION-FINAL-GUARD-V1
+without modifying approved R2 artifacts. Behavioral shell coverage lives in
+test_guest_r2_validate_behavior.py — these checks keep the published runbook
+aligned with that mechanism.
 """
 
 from __future__ import annotations
@@ -19,6 +21,13 @@ PREFLIGHT = (
     / "DORY-C34-HOST-PREFLIGHT-R1"
     / "Invoke-DoryC34HostPreflight.ps1"
 )
+GUEST_SH = ROOT / "preparation" / "DORY-C34-EXECUTION-WINDOW-R1" / "guest_r2_validate.sh"
+BEHAVIOR = (
+    ROOT
+    / "preparation"
+    / "DORY-C34-EXECUTION-WINDOW-R1"
+    / "test_guest_r2_validate_behavior.py"
+)
 
 
 class ExecutionWindowReadinessTests(unittest.TestCase):
@@ -26,6 +35,7 @@ class ExecutionWindowReadinessTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.text = README.read_text(encoding="utf-8")
         cls.lower = cls.text.lower()
+        cls.guest = GUEST_SH.read_text(encoding="utf-8")
 
     def test_readme_and_preflight_paths_are_isolated_worktree(self) -> None:
         self.assertTrue(README.is_file())
@@ -44,14 +54,33 @@ class ExecutionWindowReadinessTests(unittest.TestCase):
             ("Display-only" in self.text) or ("display-only" in self.lower),
             "Runbook must reject display-only isolation checks",
         )
-        # Empty nftables output must follow a successful nft invocation.
-        self.assertIn('NFT_OUT="$(nft list tables)"', self.text)
+        # Empty nftables output must follow an explicit successful nft RC check.
+        self.assertIn('NFT_OUT="$(nft list tables', self.text)
+        self.assertIn("NFT_RC=$?", self.text)
         self.assertIn('[ -z "$NFT_OUT" ]', self.text)
-        # Must not treat bare display of ip/nft as sufficient isolation evidence.
+        self.assertIn("administratively DOWN", self.text)
         self.assertNotRegex(
             self.text,
             re.compile(r'ip -br link;\s*\[\s*-z\s*"\$\(nft list tables\)"\s*\]'),
         )
+
+    def test_cleanup_propagates_isolation_failures_explicitly(self) -> None:
+        # Defect under guard: set +e before assert_isolated can swallow failures.
+        cleanup_idx = self.text.find("cleanup() {")
+        self.assertGreater(cleanup_idx, 0)
+        cleanup_block = self.text[cleanup_idx : cleanup_idx + 1200]
+        self.assertNotIn("set +e", cleanup_block)
+        self.assertIn("CLEANUP_ISO_RC=$?", cleanup_block)
+        self.assertIn("CLEANUP_UMOUNT_RC", cleanup_block)
+        self.assertIn("preserving validation_rc", cleanup_block)
+        self.assertIn("cleanup: FAIL", cleanup_block)
+        self.assertIn("umount /mnt/c34r2", cleanup_block)
+        self.assertIn("mountpoint -q /mnt/c34r2", cleanup_block)
+        self.assertIn("both success and failure paths", self.lower)
+        self.assertNotIn("umount /mnt/c34r2 || true", self.text)
+        # Never depend exclusively on errexit for isolation/cleanup.
+        self.assertIn("never depend exclusively", self.lower)
+        self.assertIn("explicit", self.lower)
 
     def test_evidence_bound_to_current_launcher_invocation(self) -> None:
         self.assertIn("Staged at", self.text)
@@ -66,19 +95,21 @@ class ExecutionWindowReadinessTests(unittest.TestCase):
             self.text,
         )
         self.assertIn("never accept", self.lower)
-        self.assertNotIn('ls -1dt /root/dory-c34-r2-evidence-*', self.text)
-        self.assertIn('preflight.exit', self.text)
-        self.assertIn('validate.exit', self.text)
+        self.assertNotIn("ls -1dt /root/dory-c34-r2-evidence-*", self.text)
+        self.assertIn("preflight.exit", self.text)
+        self.assertIn("validate.exit", self.text)
         self.assertIn("sha256sum", self.text)
 
-    def test_post_execution_isolation_and_umount_on_failure_paths(self) -> None:
-        self.assertIn("trap cleanup EXIT", self.text)
-        self.assertIn("assert_isolated", self.text)
-        self.assertIn("umount /mnt/c34r2", self.text)
-        self.assertIn("mountpoint -q /mnt/c34r2", self.text)
-        self.assertIn("both success and failure paths", self.lower)
-        # Soft unmount that ignores failure is forbidden for restoration complete.
-        self.assertNotIn("umount /mnt/c34r2 || true", self.text)
+    def test_canonical_shell_and_behavioral_suite_present(self) -> None:
+        self.assertTrue(GUEST_SH.is_file())
+        self.assertTrue(BEHAVIOR.is_file())
+        self.assertIn("guest_r2_validate.sh", self.text)
+        self.assertIn("test_guest_r2_validate_behavior.py", self.text)
+        self.assertIn("cleanup_iso_rc=$?", self.guest)
+        self.assertIn("cleanup_umount_rc", self.guest)
+        self.assertNotIn("set +e", self.guest)
+        self.assertIn("preserving validation_rc", self.guest)
+        self.assertIn("eth0 is not administratively DOWN", self.guest)
 
     def test_no_dory_control_or_manual_results_write_instructions(self) -> None:
         self.assertNotIn("record evidence into `dory-loop-control`", self.lower)
@@ -86,7 +117,6 @@ class ExecutionWindowReadinessTests(unittest.TestCase):
         self.assertIn("do **not** write evidence into", self.lower)
         self.assertIn("atlas/manual-results", self.lower)
         self.assertIn("not authorized into dory control", self.lower)
-        # Positive authorization to publish into control/manual-results is forbidden.
         self.assertNotRegex(
             self.lower,
             re.compile(r"record evidence into .*atlas/manual-results"),

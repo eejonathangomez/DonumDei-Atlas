@@ -2,7 +2,8 @@
 
 ## December 1, 2026 Pacific
 
-- [DORY-C34-FINAL-EXECUTION-READINESS](2026-12-01/DORY-C34-FINAL-EXECUTION-READINESS.md) closes residual Gate C.3.4 R2 execution-window defects (`cursor/dory-c34-final-readiness-ffe1`): fail-closed guest isolation, successful `nft`/`ip` before empty-output acceptance, invocation-bound evidence (`Staged at`/`provenance.txt`), required files/exits/hashes, post-failure isolation + confirmed unmount, and removal of DORY-control/`atlas/manual-results` write instructions. Fresh live host preflight `PASS` (`11/11`) at `2026-12-01 19:57:50 PST`.
+- [DORY-C34-EXECUTION-FINAL-GUARD](2026-12-01/DORY-C34-EXECUTION-FINAL-GUARD.md) closes the confirmed cleanup/`assert_isolated` RC-propagation defect (`cursor/dory-c34-execution-final-guard-ffe1`): explicit RCs for every isolation assertion, admin link-down + no IPs, umount attempted even if isolation fails, cleanup FAIL never PASS, original validation RC preserved only on cleanup PASS, and behavioral shell fixtures `9/9`. Fresh live host preflight `PASS` (`11/11`) at `2026-12-01 20:10:42 PST`.
+- [DORY-C34-FINAL-EXECUTION-READINESS](2026-12-01/DORY-C34-FINAL-EXECUTION-READINESS.md) remains the prior fail-closed runbook tip (`d31d40b`).
 - [DORY-DECEMBER-ACCELERATION-CAMPAIGN-04](2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-04.md) remains the Campaign 01–04 consolidation record (`a244f7db`).
 - [DORY-DECEMBER-ACCELERATION-CAMPAIGN-01](2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md) and [DORY-CAMPAIGN-02-GAP-CLOSURE-REPORT](2026-12-01/DORY-CAMPAIGN-02-GAP-CLOSURE-REPORT.md) remain ancestral continuity evidence.
 - This index cannot authorize READY or AUTO-READY. Gate C.3.4 R2 guest validation remains the next guest task.

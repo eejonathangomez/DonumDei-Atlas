@@ -1,10 +1,10 @@
 # Current checkpoint
 
-## December 1, 2026 Pacific — Gate C.3.4 Final Execution Readiness (`cursor/dory-c34-final-readiness-ffe1`)
+## December 1, 2026 Pacific — Gate C.3.4 Execution Final Guard (`cursor/dory-c34-execution-final-guard-ffe1`)
 
-Campaigns 01–04 continuity remains adopted. This tip closes residual Gate C.3.4 R2 execution-window defects only ([DORY-C34-FINAL-EXECUTION-READINESS](../reports/engineering-continuity/2026-12-01/DORY-C34-FINAL-EXECUTION-READINESS.md); Campaign 04 consolidation: [DORY-DECEMBER-ACCELERATION-CAMPAIGN-04](../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-04.md)). This file is evidence. It cannot authorize READY, AUTO-READY, publication, or product execution. It also cannot authorize STOP release or a guest session.
+Campaigns 01–04 + final execution readiness remain ancestral. This tip closes the confirmed cleanup/`assert_isolated` RC-propagation defect only ([DORY-C34-EXECUTION-FINAL-GUARD](../reports/engineering-continuity/2026-12-01/DORY-C34-EXECUTION-FINAL-GUARD.md); prior tip: [DORY-C34-FINAL-EXECUTION-READINESS](../reports/engineering-continuity/2026-12-01/DORY-C34-FINAL-EXECUTION-READINESS.md); Campaign 04: [DORY-DECEMBER-ACCELERATION-CAMPAIGN-04](../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-04.md)). This file is evidence. It cannot authorize READY, AUTO-READY, publication, or product execution. It also cannot authorize STOP release or a guest session.
 
-**Next task, not authorized by this file:** Founder-operated Gate C.3.4 R2 guest validation following the corrected fail-closed single-invocation procedure in `preparation/DORY-C34-EXECUTION-WINDOW-R1/README.md` (isolation enforced, evidence bound to current `STAGE.PY` invocation/`provenance.txt`, post-failure isolation + successful unmount required, no DORY control / `atlas/manual-results` write under this authorization). Do not modify R2. Stop before containment application.
+**Next task, not authorized by this file:** Founder-operated Gate C.3.4 R2 guest validation following the corrected explicit-RC fail-closed procedure in `preparation/DORY-C34-EXECUTION-WINDOW-R1/README.md` (every isolation assertion propagates explicitly; admin link-down + no addresses; cleanup attempts unmount even if isolation fails; cleanup FAIL never PASS; original validation RC preserved only when cleanup PASS; no DORY control / `atlas/manual-results` write under this authorization). Do not modify R2. Stop before containment application.
 
 **Handshake retrieval:** `Atlas, Handshake` reads the canonical handshake, the newest decision-register entry, this top section, `reports/session-handoffs/LATEST.md`, and fresh DORY control plus `atlas/manual-results`. Fresh control evidence outranks this checkpoint.
 
@@ -13,20 +13,24 @@ Campaigns 01–04 continuity remains adopted. This tip closes residual Gate C.3.
 | Manual / execution provider | VERIFIED 2026-12-01 | `CURSOR / AUTO` (Cursor preferred manual provider; Codex secondary; production DORY worker remains Cursor) |
 | Approved roadmap version | VERIFIED | `NONE` |
 | Planning targets | VERIFIED as targets only | December 5–7 automated loop if qualification permits; December 14 secondary; Donum development before December 31 |
-| DORY control | VERIFIED `2026-12-01 19:57 PST` | `main` `9f4d63025fd32d82eee08ac04fa438a26c0e5c73` verified live via `git ls-remote` + `git fetch`. Sequence 636, turn DORY, status COMPLETE, qualification YELLOW. `v2/STOP` is `STOP` locally and on `origin/main`. READY, SYNC_STOP, and AUTO-READY absent |
-| Manual results | VERIFIED `2026-12-01 19:57 PST` | `atlas/manual-results` `f97616781ac3cdd95cc63d1dac7c31d2288b4e52`. `LATEST.md` is still the November 24 PST / November 25 UTC recovery BLOCKED record. It is not current pilot evidence |
-| Live automated host preflight | VERIFIED `2026-12-01T19:57:50-08:00 (PST)` | Isolated worktree `Invoke-DoryC34HostPreflight.ps1` returned `PASS` (exit `0`, 11/11 checks, `authority_grant: none`) |
-| Least-privilege & privilege limitation | VERIFIED `2026-12-01 19:57 PST` | Parent `Cursor.exe` (`PID 22448`) still `High` IL (`BUILTIN\Administrators`). **Hard rule:** do **NOT** grant `Hyper-V Administrators` merely for read-only checks. Prefer constrained read-only JEA PowerShell endpoint + separately authorized mutation controller |
-| R2 execution-window readiness | VERIFIED runbook correction | Fail-closed isolation, successful `nft`/`ip` before empty-output acceptance, invocation-bound evidence (`Staged at`/`evidence at` + `provenance.txt`), required files/exits/hashes, post-failure isolation + confirmed unmount, no DORY-control write instructions. Approved R2 ISO unchanged |
+| DORY control | VERIFIED `2026-12-01 20:10 PST` | `main` `9f4d63025fd32d82eee08ac04fa438a26c0e5c73` verified live via `git ls-remote` + `git fetch`. Sequence 636, turn DORY, status COMPLETE, qualification YELLOW. `v2/STOP` is `STOP` locally and on `origin/main`. READY, SYNC_STOP, and AUTO-READY absent |
+| Manual results | VERIFIED path refresh `2026-12-01 20:10 PST` | Control tree `atlas/manual-results` currently holds only `Publish-ManualResult.ps1` (no `LATEST.md` at this refresh). Prior recovery BLOCKED tip `f9761678` is not current pilot evidence |
+| Live automated host preflight | VERIFIED `2026-12-01T20:10:42-08:00 (PST)` | Isolated worktree `Invoke-DoryC34HostPreflight.ps1` returned `PASS` (exit `0`, 11/11 checks, `authority_grant: none`) |
+| Least-privilege & privilege limitation | VERIFIED `2026-12-01 20:10 PST` | Cursor still `High` IL (`BUILTIN\Administrators`). **Hard rule:** do **NOT** grant `Hyper-V Administrators` merely for read-only checks. Prefer constrained read-only JEA PowerShell endpoint + separately authorized mutation controller |
+| R2 execution-window readiness | VERIFIED final-guard correction | Explicit RC propagation for isolation/cleanup; admin DOWN + no IPs; umount attempted even if isolation fails; cleanup FAIL → nonzero; validation RC preserved only on cleanup PASS; behavioral fixtures `9/9`. Approved R2 ISO unchanged |
 | Containment R2 qualification | MOCKED vs VERIFIED split | Campaign 04 `14/14` adversarial containment tests remain the acceptance baseline (`MOCKED` runner). Live Ubuntu guest containment remains `UNVERIFIED` |
 | Immediate gate | REPORTED; host preflight `VERIFIED` | Gate C.3.4 R2 guest validation remains the next guest task. Original nftables parser failure stands until that session |
 | Protected product WIP | VERIFIED `2026-12-01` | `C:\Users\eejon\DonumDei-Atlas` (`ac676ce9`) and `DORY_LOOP_CONTROL` untracked WIP preserved untouched |
 | Runner liveness | UNKNOWN | Not enumerated |
 | Active Focus | VERIFIED | NO ACTIVE APPROVED FOCUS. AUTO-READY remains NO |
 
+## Historical Final Execution Readiness banner
+
+Final readiness (`d31d40b`, `cursor/dory-c34-final-readiness-ffe1`) closed display-only isolation / evidence-binding defects. That tip remains ancestral to this final-guard RC-propagation correction.
+
 ## Historical Campaign 04 consolidation banner
 
-Campaign 04 (`a244f7db`, `cursor/dory-campaign-04-review-ffe1`) consolidated Campaigns 01–04 qualification readiness (11/11 preflight with firmware + live STOP, 15 safeguards, 7 containment areas, least-privilege JEA policy, PR #1 reconciliation). That tip remains ancestral to this final-readiness correction. Use this December 1 evening checkpoint for current Gate C.3.4 execution prep.
+Campaign 04 (`a244f7db`, `cursor/dory-campaign-04-review-ffe1`) consolidated Campaigns 01–04 qualification readiness. Use this December 1 evening final-guard checkpoint for current Gate C.3.4 execution prep.
 
 ## Historical November 26 banner
 
@@ -53,6 +57,7 @@ The rows below were the checkpoint table before the pilot. They are `HISTORICAL`
 
 ## Evidence references
 
+- `reports/engineering-continuity/2026-12-01/DORY-C34-EXECUTION-FINAL-GUARD.md`
 - `reports/engineering-continuity/2026-12-01/DORY-C34-FINAL-EXECUTION-READINESS.md`
 - `reports/engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-04.md`
 - `reports/engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-01.md`
@@ -63,4 +68,4 @@ The rows below were the checkpoint table before the pilot. They are `HISTORICAL`
 
 ## Next action
 
-Proposed, not authorized by this file: one Gateway-only R2 validation window following the corrected `preparation/DORY-C34-EXECUTION-WINDOW-R1/README.md`. Cursor may execute host preflight, ISO attach, Gateway start, `vmconnect`, DVD restore, and final preflight only after explicit Founder authorization. Founder performs guest login + one fail-closed compound command + `sudo poweroff`. Stop before containment application. Do not write evidence into DORY control.
+Proposed, not authorized by this file: one Gateway-only R2 validation window following the corrected `preparation/DORY-C34-EXECUTION-WINDOW-R1/README.md` (explicit-RC cleanup). Cursor may execute host preflight, ISO attach, Gateway start, `vmconnect`, DVD restore, and final preflight only after explicit Founder authorization. Founder performs guest login + one fail-closed compound command + `sudo poweroff`. Stop before containment application. Do not write evidence into DORY control.

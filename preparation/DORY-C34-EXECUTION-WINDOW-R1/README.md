@@ -56,77 +56,114 @@ Authority Grant: `NONE` (read-only host verification + runbook preparation only;
    - **Safeguard 7:** Secure optical mount (`mount -o ro,nosuid,nodev,noexec /dev/sr0 /mnt/c34r2`)
    - **Safeguard 8:** Verify optical label (`blkid -s LABEL -o value /dev/sr0` == `DORYC34R2`) and exact 2-file inventory in `/mnt/c34r2` (`payload.zip`, `stage.py`, case-insensitive)
    - **Safeguard 9:** Independently verify pinned `STAGE.PY` SHA-256 (`809c9098afcaf6a29a0a3f9b725d507f3444a4e251c95155da5833fa5ee4eac7`) BEFORE executing `python3 -IB`
-   - **Safeguard 10:** Enforce guest interface isolation BEFORE launcher execution (fail closed): only `lo` + one physical NIC (`eth0`), `eth0` DOWN with no addresses, and `nft list tables` succeeds with empty output. Display-only `ip`/`nft` output is not sufficient; a failed `ip`/`nft` command must abort.
+   - **Safeguard 10:** Enforce guest interface isolation BEFORE launcher execution (fail closed; **explicit RCs — never depend exclusively on `set -e`/`set +e`**): only `lo` + one physical NIC (`eth0`), `eth0` administratively DOWN with no IPv4/IPv6 addresses, and `nft list tables` succeeds with empty output. Display-only `ip`/`nft` output is not sufficient; a failed `ip`/`nft` command must abort.
    - **Safeguard 11:** Validate-only execution (`python3 -IB` on the verified optical `stage.py`; runs `c3.py preflight` + `c3.py validate` ONLY and stops before `apply`)
    - **Safeguard 12:** Bind and verify evidence to **this exact launcher invocation** (never accept the newest `dory-c34-r2-evidence-*` directory by mtime alone). Capture the evidence path printed as `Staged at <staged>; evidence at <evidence>`, then verify `provenance.txt` matches `<staged>\ncc50d3991fc106e7ac7c65fa330fa8b40fab954ab1cc832f9da2046e7d735c56\n5e29c836aaaa5a2be00ad9c26b51468207cc2fe719212b6e30a684d41911b1bf\n`, required files exist and are non-empty, `preflight.exit`/`validate.exit` are `0` for a PASS run, and record SHA-256 fingerprints before shutdown.
-   - **Safeguard 13:** Confirm guest isolation AFTER execution on **both success and failure paths** (still only `lo` + `eth0`, `eth0` DOWN, `nft list tables` succeeds empty)
-   - **Safeguard 14:** Safe unmount and shutdown — confirm `umount /mnt/c34r2` succeeds (no mount remaining at `/mnt/c34r2`) before `sudo poweroff`
+   - **Safeguard 13:** Confirm guest isolation AFTER execution on **both success and failure paths** with explicit RC capture from every isolation assertion (still only `lo` + `eth0`, `eth0` DOWN, no addresses, `nft list tables` succeeds empty). Isolation failure after validation must never be classified PASS.
+   - **Safeguard 14:** Safe unmount and shutdown — always attempt `umount /mnt/c34r2` even when isolation verification fails; confirm unmount (no mount remaining) before `sudo poweroff`. Unmount failure must never be classified PASS. Cleanup failure yields nonzero final RC (`3` isolation / `2` unmount) while a successful cleanup preserves the original validation RC.
 
-   Single copy-pasteable Founder guest command (fail-closed; preserves post-execution isolation + successful unmount even when validation fails):
+   Canonical testable implementation: `preparation/DORY-C34-EXECUTION-WINDOW-R1/guest_r2_validate.sh` (behavioral fixtures in `test_guest_r2_validate_behavior.py`). Approved R2 ISO/launcher remain unmodified.
+
+   Single copy-pasteable Founder guest command (fail-closed; explicit RCs; preserves original validation RC only when cleanup PASS; attempts unmount even if isolation fails):
    ```bash
-   sudo sh -c 'set -eu
+   sudo bash -c '
    assert_isolated() {
      ip -br link >/dev/null
+     IP_RC=$?
+     [ "$IP_RC" -eq 0 ] || { echo "assert_isolated: ip -br link failed (rc=$IP_RC)" >&2; return 1; }
      LINES="$(ip -br link)"
-     printf "%s\n" "$LINES" | grep -Eq "^lo[[:space:]]"
+     IP_RC=$?
+     [ "$IP_RC" -eq 0 ] || { echo "assert_isolated: ip -br link capture failed (rc=$IP_RC)" >&2; return 1; }
+     printf "%s\n" "$LINES" | grep -Eq "^lo[[:space:]]" || { echo "assert_isolated: lo missing" >&2; return 1; }
      PHYS="$(printf "%s\n" "$LINES" | awk "\$1!=\"lo\" {print \$1}")"
-     [ "$(printf "%s\n" "$PHYS" | wc -l)" -eq 1 ]
-     [ "$PHYS" = "eth0" ]
-     printf "%s\n" "$LINES" | grep -Eq "^eth0[[:space:]]+DOWN([[:space:]]|$)"
+     COUNT="$(printf "%s\n" "$PHYS" | sed "/^$/d" | wc -l | tr -d "[:space:]")"
+     [ "$COUNT" = "1" ] || { echo "assert_isolated: unexpected NIC inventory: [$PHYS]" >&2; return 1; }
+     [ "$PHYS" = "eth0" ] || { echo "assert_isolated: expected eth0, got [$PHYS]" >&2; return 1; }
+     printf "%s\n" "$LINES" | grep -Eq "^eth0[[:space:]]+DOWN([[:space:]]|$)" || { echo "assert_isolated: eth0 is not administratively DOWN" >&2; return 1; }
      ADDR="$(ip -br addr show eth0)"
-     case "$ADDR" in *inet*|*inet6*) echo "eth0 still addressed: $ADDR" >&2; return 1 ;; esac
-     NFT_OUT="$(nft list tables)"
-     [ -z "$NFT_OUT" ]
-   }
-   assert_isolated
-   [ "$(blkid -s LABEL -o value /dev/sr0)" = "DORYC34R2" ]
-   mkdir -p /mnt/c34r2
-   mount -o ro,nosuid,nodev,noexec /dev/sr0 /mnt/c34r2
-   MOUNTED=1
-   cleanup() {
-     set +e
-     assert_isolated
-     if [ "${MOUNTED:-0}" -eq 1 ]; then
-       umount /mnt/c34r2 || { echo "umount /mnt/c34r2 failed" >&2; exit 2; }
-       mountpoint -q /mnt/c34r2 && { echo "/mnt/c34r2 still mounted" >&2; exit 2; }
-       MOUNTED=0
+     IP_RC=$?
+     [ "$IP_RC" -eq 0 ] || { echo "assert_isolated: ip -br addr show eth0 failed (rc=$IP_RC)" >&2; return 1; }
+     if printf "%s\n" "$ADDR" | grep -Eq "[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+"; then
+       echo "assert_isolated: eth0 still addressed: $ADDR" >&2; return 1
      fi
+     if printf "%s\n" "$ADDR" | awk "{for (i=3;i<=NF;i++) if (\$i ~ /::/ || (gsub(/:/,\"&\",\$i)>5)) found=1} END {exit found?0:1}"; then
+       echo "assert_isolated: eth0 still addressed: $ADDR" >&2; return 1
+     fi
+     NFT_OUT="$(nft list tables 2>/dev/null)"
+     NFT_RC=$?
+     [ "$NFT_RC" -eq 0 ] || { echo "assert_isolated: nft list tables failed (rc=$NFT_RC)" >&2; return 1; }
+     [ -z "$NFT_OUT" ] || { echo "assert_isolated: unexpected nftables tables: [$NFT_OUT]" >&2; return 1; }
+     return 0
    }
-   trap cleanup EXIT
-   [ "$(ls -1A /mnt/c34r2 | tr A-Z a-z | sort | tr "\n" " ")" = "payload.zip stage.py " ]
+   MOUNTED=0
+   RC=1
+   CLEANUP_ISO_RC=0
+   CLEANUP_UMOUNT_RC=0
+   FINAL_RC=0
+   cleanup() {
+     assert_isolated
+     CLEANUP_ISO_RC=$?
+     if [ "$MOUNTED" -eq 1 ]; then
+       if umount /mnt/c34r2; then
+         if mountpoint -q /mnt/c34r2; then
+           echo "cleanup: /mnt/c34r2 still mounted after umount" >&2
+           CLEANUP_UMOUNT_RC=2
+         else
+           MOUNTED=0
+           CLEANUP_UMOUNT_RC=0
+         fi
+       else
+         echo "cleanup: umount /mnt/c34r2 failed" >&2
+         CLEANUP_UMOUNT_RC=2
+       fi
+     else
+       CLEANUP_UMOUNT_RC=0
+     fi
+     if [ "$CLEANUP_ISO_RC" -ne 0 ] || [ "$CLEANUP_UMOUNT_RC" -ne 0 ]; then
+       if [ "$CLEANUP_ISO_RC" -ne 0 ]; then FINAL_RC=3; else FINAL_RC="$CLEANUP_UMOUNT_RC"; fi
+       echo "cleanup: FAIL isolation_rc=$CLEANUP_ISO_RC umount_rc=$CLEANUP_UMOUNT_RC final=$FINAL_RC (validation_rc=$RC)" >&2
+       return "$FINAL_RC"
+     fi
+     FINAL_RC="$RC"
+     echo "cleanup: PASS isolation+umount; preserving validation_rc=$FINAL_RC" >&2
+     return "$FINAL_RC"
+   }
+   assert_isolated || exit 1
+   [ "$(blkid -s LABEL -o value /dev/sr0)" = "DORYC34R2" ] || exit 1
+   mkdir -p /mnt/c34r2 || exit 1
+   mount -o ro,nosuid,nodev,noexec /dev/sr0 /mnt/c34r2 || exit 1
+   MOUNTED=1
+   [ "$(ls -1A /mnt/c34r2 | tr A-Z a-z | sort | tr "\n" " ")" = "payload.zip stage.py " ] || { RC=1; cleanup; exit $?; }
    STAGE_PATH="$(find /mnt/c34r2 -maxdepth 1 -iname stage.py -print)"
-   [ -n "$STAGE_PATH" ]
-   echo "809c9098afcaf6a29a0a3f9b725d507f3444a4e251c95155da5833fa5ee4eac7  $STAGE_PATH" | sha256sum -c -
+   [ -n "$STAGE_PATH" ] || { RC=1; cleanup; exit $?; }
+   echo "809c9098afcaf6a29a0a3f9b725d507f3444a4e251c95155da5833fa5ee4eac7  $STAGE_PATH" | sha256sum -c - || { RC=1; cleanup; exit $?; }
    OUT="$(mktemp)"
-   set +e
    python3 -IB "$STAGE_PATH" >"$OUT" 2>&1
    RC=$?
-   set -e
    cat "$OUT"
-   STAGE_LINE="$(grep -E "^Staged at .*evidence at " "$OUT" | tail -n 1)"
-   [ -n "$STAGE_LINE" ]
+   STAGE_LINE="$(grep -E "^Staged at .*evidence at " "$OUT" | tail -n 1 || true)"
+   [ -n "$STAGE_LINE" ] || { RC=1; cleanup; exit $?; }
    EVDIR="${STAGE_LINE##*evidence at }"
    STAGED="${STAGE_LINE#Staged at }"
    STAGED="${STAGED%%; evidence at *}"
-   [ -d "$EVDIR" ]
-   [ -d "$STAGED" ]
-   printf "%s\n" "$STAGED" "cc50d3991fc106e7ac7c65fa330fa8b40fab954ab1cc832f9da2046e7d735c56" "5e29c836aaaa5a2be00ad9c26b51468207cc2fe719212b6e30a684d41911b1bf" | cmp -s - "$EVDIR/provenance.txt"
+   [ -d "$EVDIR" ] && [ -d "$STAGED" ] || { RC=1; cleanup; exit $?; }
+   printf "%s\n" "$STAGED" "cc50d3991fc106e7ac7c65fa330fa8b40fab954ab1cc832f9da2046e7d735c56" "5e29c836aaaa5a2be00ad9c26b51468207cc2fe719212b6e30a684d41911b1bf" | cmp -s - "$EVDIR/provenance.txt" || { echo "provenance.txt does not match this invocation" >&2; RC=1; cleanup; exit $?; }
    for f in provenance.txt preflight.log preflight.exit validate.log validate.exit; do
-     [ -f "$EVDIR/$f" ]
-     [ -s "$EVDIR/$f" ]
+     [ -f "$EVDIR/$f" ] && [ -s "$EVDIR/$f" ] || { echo "missing or empty evidence file: $f" >&2; RC=1; cleanup; exit $?; }
    done
-   [ "$(tr -d "[:space:]" <"$EVDIR/preflight.exit")" = "0" ]
+   [ "$(tr -d "[:space:]" <"$EVDIR/preflight.exit")" = "0" ] || { RC=1; cleanup; exit $?; }
    if [ "$RC" -eq 0 ]; then
-     [ "$(tr -d "[:space:]" <"$EVDIR/validate.exit")" = "0" ]
+     [ "$(tr -d "[:space:]" <"$EVDIR/validate.exit")" = "0" ] || { RC=1; cleanup; exit $?; }
    else
-     [ "$(tr -d "[:space:]" <"$EVDIR/validate.exit")" != "0" ]
+     [ "$(tr -d "[:space:]" <"$EVDIR/validate.exit")" != "0" ] || { echo "validate.exit must be nonzero when launcher rc!=0" >&2; cleanup; exit $?; }
    fi
    sync
    ls -la "$EVDIR"
    sha256sum "$EVDIR"/provenance.txt "$EVDIR"/preflight.log "$EVDIR"/preflight.exit "$EVDIR"/validate.log "$EVDIR"/validate.exit
-   exit "$RC"'
+   cleanup
+   exit $?'
    ```
-   After recording console output/hashes (and confirming the EXIT trap completed successful unmount + post-execution isolation), shut down cleanly:
+   After recording console output/hashes (and confirming cleanup reported `PASS` with successful unmount + post-execution isolation — never treat isolation/unmount FAIL as PASS), shut down cleanly:
    ```bash
    sudo poweroff
    ```
