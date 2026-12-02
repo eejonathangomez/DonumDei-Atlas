@@ -13,6 +13,7 @@
 **RECORDED AS PERMANENT ARCHITECTURAL AND OPERATING DIRECTION (`DORY-HOST-OPERABILITY-AND-REMOTE-EXECUTION-V1`). IMPLEMENTATION REMAINS PROPOSED — NOT EXECUTION AUTHORITY.** Under the Breadmaker operating principle (Campaign 02 Workstreams 7–9), the Founder established permanent requirements for Atlas, DORY, and Cursor workflows:
 
 1. Require minimum necessary Founder intervention (single-invocation, verified workflows over nested manual reconstruction).
+1a. Eliminate lengthy manual guest command entry: Founder must never be required to manually type lengthy guest validation commands; console paste / host SendKeys into the existing Hyper-V console after Founder authentication, or an offline ISO-delivered one-liner (distinct companion media; never mutate approved R2 ISO bytes), is mandatory under Breadmaker. Guest passwords remain Founder-only.
 2. Eliminate repetitive copy-paste between agents by preferring connected GitHub task submission (`v2/atlas-publication-request.json` → `Publish-DoryAtomicReadyMailbox`) and `atlas/manual-results` evidence retrieval whenever eligible.
 3. Automate routine host and infrastructure inspection via unprivileged or constrained read-only preflight, separating read-only diagnosis from explicitly authorized, identity-pinned, STOP-gated mutations.
 4. Automate task delivery and evidence retrieval; prefer existing qualified automation over manual operations.
