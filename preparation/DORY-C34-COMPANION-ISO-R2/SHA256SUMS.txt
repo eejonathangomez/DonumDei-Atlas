@@ -1,0 +1,24 @@
+# DORY-C34-C2 companion ISO fingerprints
+# Generated 2026-12-01 America/Los_Angeles. Distinct from approved DORY-C34-R2.iso and C1.
+# DO NOT attach/deploy until Founder authorizes after Atlas review.
+
+3798a7ba09240178c31c8da4432fbb641331e7aa1f08971eef46ce5c57a61c2c  DORY-C34-C2-COMPANION.iso
+c826e1d9aefc48834fe89e10c0aa28d38a12028ee95b6cb0385ebd9568693b5e  payload/RUN.SH
+b6418334480e171021134617562cf901b9ab957104288525b7eb4c49c6e6c3ba  payload/WRAPPER.SHA256
+809c9098afcaf6a29a0a3f9b725d507f3444a4e251c95155da5833fa5ee4eac7  payload/stage.py
+cc50d3991fc106e7ac7c65fa330fa8b40fab954ab1cc832f9da2046e7d735c56  payload/payload.zip
+
+# Volume label
+DORYC34C2
+
+# ISO size
+94208
+
+# WRAPPER.SHA256 file content (pin verified before launcher exec) equals RUN.SH hash:
+# c826e1d9aefc48834fe89e10c0aa28d38a12028ee95b6cb0385ebd9568693b5e
+
+# Approved R2 originals verified unchanged at build time
+cc0260ee04856ae73210559e4b971fa6a11f12d437914f7072b7951032da2b0d  artifacts/DORY-C3/C34-R2/DORY-C34-R2.iso (71680 bytes)
+
+# Founder one-liner (after sudo -i; ONLY after authorized attach of THIS companion ISO):
+# mkdir -p /mnt/c34c2 && mount -o ro,nosuid,nodev,noexec /dev/sr0 /mnt/c34c2 && bash /mnt/c34c2/RUN.SH
