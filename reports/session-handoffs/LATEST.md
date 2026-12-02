@@ -1,12 +1,10 @@
 # Atlas latest session checkpoint
 
-**Latest handoff:** [December 1 acceleration campaign](2026-12-01/ATLAS-DORY-DECEMBER-ACCELERATION-HANDOFF.md)
-**Date:** 2026-12-01 Pacific
-**Result:** PASS WITH CONDITIONS for Gate C.3.4 execution final guard (`cursor/dory-c34-execution-final-guard-ffe1`) atop final readiness + Campaigns 01–04. Gate C.3.4 R2 guest validation and installed Ubuntu containment qualification remain open. No production authority.
-**Campaign reports:** [C.3.4 Execution Final Guard](../engineering-continuity/2026-12-01/DORY-C34-EXECUTION-FINAL-GUARD.md) | [C.3.4 Final Execution Readiness](../engineering-continuity/2026-12-01/DORY-C34-FINAL-EXECUTION-READINESS.md) | [Campaign 04 Consolidated](../engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-04.md) | [Campaign 02 Gap Closure](../engineering-continuity/2026-12-01/DORY-CAMPAIGN-02-GAP-CLOSURE-REPORT.md)
+**Latest handoff:** [December 2 final qualification readiness](2026-12-02/ATLAS-DORY-DECEMBER-FINAL-QUALIFICATION-HANDOFF.md)
+**Date:** 2026-12-02 Pacific
+**Result:** PASS WITH CONDITIONS — qualification-ready boundary. Infrastructure restored (Gateway Off, empty DVD, preflight 11/11, STOP). Companion C3 prepared (`DORYC34C3`, sha256 `13759b77…`, MOCKED 23/23). Live companion deploy and Ubuntu guest qualification not executed. No production authority.
+**Campaign reports:** [December Final Qualification Readiness](../engineering-continuity/2026-12-01/DORY-DECEMBER-FINAL-QUALIFICATION-READINESS.md) | [Companion Integration Correction C2](../engineering-continuity/2026-12-01/DORY-C34-COMPANION-INTEGRATION-CORRECTION.md) | [C.3.4 Execution Final Guard](../engineering-continuity/2026-12-01/DORY-C34-EXECUTION-FINAL-GUARD.md)
 
-Execution provider is `CURSOR / AUTO`. Fresh live host preflight (`Invoke-DoryC34HostPreflight.ps1` in isolated worktree) verified `PASS` (11/11) at `2026-12-01 20:10:42 PST`. Control `main` `9f4d6302` remains sequence 636 COMPLETE YELLOW with local+published `v2/STOP=STOP`. Manual-results path currently lacks `LATEST.md` at this refresh (not current pilot evidence). Final-guard runbook now propagates every isolation/cleanup RC explicitly, never classifies isolation/unmount FAIL as PASS, preserves validation RC only when cleanup PASS, and forbids DORY-control/`atlas/manual-results` writes under this authorization. Refresh live state on the next handshake. This pointer is not runtime truth and does not grant READY.
+Execution provider is `CURSOR / AUTO`. Fresh host preflight verified `PASS` (11/11) at `2026-12-02T00:50:05-08:00`. Control `main` `9f4d6302` remains sequence 636 COMPLETE YELLOW with local+published `v2/STOP=STOP`. Manual-results path is not current pilot evidence. STOP stays STOP. This pointer is not runtime truth and does not grant READY.
 
-Prior pilot handoff: [C.3.4 parser remediation](2026-11-30/ATLAS-DORY-C34-PARSER-REMEDIATION-CLOSEOUT.md).
-Prior recovery handoff: [Seagate recovery checkpoint closeout](2026-11-25/ATLAS-DORY-RECOVERY-CHECKPOINT-CLOSEOUT-V1.md).
-Earlier published handoff: [offline installation closeout](2026-11-26/ATLAS-SESSION-DORY-OFFLINE-INSTALLATION-CLOSEOUT.md).
+Prior handoff: [December 1 acceleration campaign](2026-12-01/ATLAS-DORY-DECEMBER-ACCELERATION-HANDOFF.md).

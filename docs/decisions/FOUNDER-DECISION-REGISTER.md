@@ -1,5 +1,16 @@
 # Founder decision register
 
+### Atlas candidate tip — December final qualification readiness (2026-12-02)
+
+**RECORDED AS CANDIDATE CONTINUITY TIP ONLY (`DORY-DECEMBER-FINAL-QUALIFICATION-READINESS-CAMPAIGN-V1`). NOT CANONICAL MERGE AUTHORITY. NOT LIVE-DEPLOY AUTHORITY.**
+
+1. Infrastructure restored to Off / empty DVD / preflight 11/11 / STOP asserted after outstanding live window.
+2. Companion delivery candidate advanced to separately versioned **C3** (`DORYC34C3`); C1/C2/R2 bytes must remain unmodified.
+3. Exact next proposed task is Founder-authorized `DORY-C34-C3-LIVE-VALIDATION-WINDOW-V1` only; no further prep campaign at the qualification-ready boundary.
+4. Canonical adoption of this tip into `atlas/planning` / `main` requires separate Founder authorization. Draft PR review is allowed; merge is not.
+
+Durable record: [December final qualification readiness](../../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-FINAL-QUALIFICATION-READINESS.md).
+
 ### Governance & Execution-Boundary Finding — Publication Precedence, Least-Privilege Constraint, and Strict Local-Only Incompatibility (2026-12-01)
 
 **RECORDED AS VERIFIED EVIDENCE AND ARCHITECTURAL CONSTRAINT (`DORY-DECEMBER-ACCELERATION-CAMPAIGN-03-V1` / `DORY-DECEMBER-CAMPAIGN-04-QUALIFICATION-READINESS-V1`). NOT EXECUTION AUTHORITY.**

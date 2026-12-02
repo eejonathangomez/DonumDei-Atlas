@@ -1,10 +1,18 @@
 # Current checkpoint
 
-## December 1, 2026 Pacific — Gate C.3.4 Execution Final Guard (`cursor/dory-c34-execution-final-guard-ffe1`)
+## December 2, 2026 Pacific — December Final Qualification Readiness (`cursor/dory-c34-companion-integration-correction-ffe1` + C3)
 
-Campaigns 01–04 + final execution readiness remain ancestral. This tip closes the confirmed cleanup/`assert_isolated` RC-propagation defect only ([DORY-C34-EXECUTION-FINAL-GUARD](../reports/engineering-continuity/2026-12-01/DORY-C34-EXECUTION-FINAL-GUARD.md); prior tip: [DORY-C34-FINAL-EXECUTION-READINESS](../reports/engineering-continuity/2026-12-01/DORY-C34-FINAL-EXECUTION-READINESS.md); Campaign 04: [DORY-DECEMBER-ACCELERATION-CAMPAIGN-04](../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-ACCELERATION-CAMPAIGN-04.md)). This file is evidence. It cannot authorize READY, AUTO-READY, publication, or product execution. It also cannot authorize STOP release or a guest session.
+Campaign tip: [DORY-DECEMBER-FINAL-QUALIFICATION-READINESS](../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-FINAL-QUALIFICATION-READINESS.md). Ancestral: companion C2 `ebe02fb6`, final guard, Campaigns 01–04. This file is evidence. It cannot authorize READY, AUTO-READY, live companion deploy, STOP release, or product execution.
 
-**Next task, not authorized by this file:** Founder-operated Gate C.3.4 R2 guest validation following the corrected explicit-RC fail-closed procedure in `preparation/DORY-C34-EXECUTION-WINDOW-R1/README.md` (every isolation assertion propagates explicitly; admin link-down + no addresses; cleanup attempts unmount even if isolation fails; cleanup FAIL never PASS; original validation RC preserved only when cleanup PASS; no DORY control / `atlas/manual-results` write under this authorization). Do not modify R2. Stop before containment application.
+**Infrastructure:** Gateway orderly Off; DVD empty SCSI 0:1; host preflight **PASS 11/11** at `2026-12-02T00:50:05-08:00`; local+published STOP. Prior live-window guest validation remains **UNKNOWN**.
+
+**Companion C3:** `preparation/DORY-C34-COMPANION-ISO-R3/DORY-C34-C3-COMPANION.iso` label `DORYC34C3` sha256 `13759b77017760cabaa2a215814f34c22f68464e9a18d655b782d2955005e5be` (100352). MOCKED behavioral tests **23/23**. C1/C2/R2 preserved. Runbook docs-only in project store.
+
+**Next task, not authorized by this file:** `DORY-C34-C3-LIVE-VALIDATION-WINDOW-V1` per C3 next-window runbook. No further prep campaign at the qualification-ready boundary.
+
+## Historical — December 1 Gate C.3.4 Execution Final Guard
+
+Campaigns 01–04 + final execution readiness remain ancestral. Final-guard tip closed cleanup/`assert_isolated` RC-propagation ([DORY-C34-EXECUTION-FINAL-GUARD](../reports/engineering-continuity/2026-12-01/DORY-C34-EXECUTION-FINAL-GUARD.md)).
 
 **Handshake retrieval:** `Atlas, Handshake` reads the canonical handshake, the newest decision-register entry, this top section, `reports/session-handoffs/LATEST.md`, and fresh DORY control plus `atlas/manual-results`. Fresh control evidence outranks this checkpoint.
 
