@@ -171,10 +171,24 @@ next: <smallest safe step or "await Founder/DORY">
 
 ---
 
+## Candidate: Linux guest execution (non-authorizing, 2026-12-02)
+
+**Architecture pointer:** [`docs/architecture/DORY-LINUX-GUEST-EXEC-TRANSFER-VHDX-V1.md`](architecture/DORY-LINUX-GUEST-EXEC-TRANSFER-VHDX-V1.md)
+
+Recover this on handshake when Gateway guest automation is in scope:
+
+1. **Reuse** Seagate/GuestDelivery transfer-VHDX job packaging (marker + manifest + SHA-256 + opId + evidence + cleanup). PowerShell Direct does **not** port to Ubuntu Gateway.
+2. **Primary proposed exec gap-fill:** guest-resident pinned runner after transfer delivery (file drop ≠ exec).
+3. **Secondary / alternate (Founder picks):** Virtual COM named-pipe, or GSI+Copy-VMFile only after explicit isolation-policy revise.
+4. **Reject for routine use:** VGA SendKeys/clipboard/basic-session remoting; SSH/new listeners; reinventing PSD for Linux.
+5. **Role split:** Founder authenticates once; Cursor performs routine ops; Atlas architects/reviews.
+6. This section grants **no** READY, no GSI/COM enablement, no Start-VM, and no C.3.5 apply.
+
 ## Related pointers (reference only)
 
 - Founder/Architect bootstrap: `docs/founder-architect/START-HERE.md`
 - DORY simple architecture (control repo): `DORY_LOOP_CONTROL/docs/DORY_V2_SIMPLE_ARCHITECTURE.md`
 - Dual-Atlas clarification (control repo): `DORY_LOOP_CONTROL/docs/ATLAS_WHAT_IS_AND_IS_NOT.md`
+- Linux guest-exec architecture (candidate): `docs/architecture/DORY-LINUX-GUEST-EXEC-TRANSFER-VHDX-V1.md`
 
 *Knowledge and recovery protocol only. Not execution authority. Ad Majorem Dei Gloriam.*
