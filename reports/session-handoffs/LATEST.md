@@ -1,6 +1,7 @@
 # Atlas latest session checkpoint
 
-**Latest tip docs:** [C35 live application Phase 1 — await Founder auth of C35-R4](../engineering-continuity/2026-12-01/DORY-C35-CONTAINMENT-R2-LIVE-APPLICATION-PHASE1.md)
+**Latest tip docs:** [C35 live application — delivery blocker](../engineering-continuity/2026-12-01/DORY-C35-CONTAINMENT-R2-LIVE-APPLICATION-PHASE1.md)
 **Date:** 2026-12-02 Pacific
-**Result:** Phase 0+1 complete. C35-R4 ISO ready. Awaiting Founder authorization of `98115cbc…` / 159744 / `DORYC35R4` before Phase 2 attach. STOP stays STOP.
-**Exact next:** Founder auth in chat → Phase 2 live window with C35-R4 only.
+**Result:** C35-R4 attached; Gateway Running; Founder root auth done. Harmless console probe **FAIL** (garbled injection). Approved one-liner not auto-delivered. Clipboard preloaded. STOP.
+**Exact next:** Founder one paste of preloaded command (or separately authorized reliable channel) → evidence → Phase 3 restore.
+**Role split:** The Founder authenticates. Cursor executes. Atlas architects and reviews.
