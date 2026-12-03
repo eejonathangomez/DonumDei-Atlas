@@ -1,17 +1,16 @@
 # Current checkpoint
 
-## December 2, 2026 Pacific — C4 live validation PASS (`cursor/dory-c34-companion-integration-correction-ffe1`)
+## December 2, 2026 Pacific — C35-R2 delivery final qualification (`cursor/dory-c34-companion-integration-correction-ffe1`)
 
-Campaign tip: [DORY-C34-C4-LIVE-VALIDATION](../reports/engineering-continuity/2026-12-01/DORY-C34-C4-LIVE-VALIDATION.md). Ancestral: C4 umount-busy correction, C3 live FAIL WITH CONDITIONS (historical), December final readiness. This file is evidence. It cannot authorize READY, AUTO-READY, STOP release, C.3.5, or product execution.
+Campaign tip: [DORY-C35-CONTAINMENT-DELIVERY-R2-FINAL-QUALIFICATION](../reports/engineering-continuity/2026-12-01/DORY-C35-CONTAINMENT-DELIVERY-R2-FINAL-QUALIFICATION.md). Ancestral: C35-R1 review stop `8a2e9ca`, C4 live PASS. This file is evidence. It cannot authorize READY, AUTO-READY, STOP release, live C.3.5, or product execution.
 
-**Infrastructure:** Gateway orderly Off (`Stop-VM` no Force `2026-12-02T17:16:05-08:00`); DVD empty SCSI 0:1; host preflight **PASS 11/11** at `2026-12-02T17:16:23-08:00`; local+published STOP.
+**Infrastructure:** all four VMs Off; DVD empty; host preflight **PASS 11/11** at `2026-12-02T17:37:55-08:00`; local+published STOP.
 
-**Live C4:** **PASS** — off-optical staging `/root/dory-c34-c4-run.xG5JjL`; preflight 0; validate 0; cleanup PASS `validation_rc=0`. Screenshot in project store `media/dory-c34-c4-live-console.png`.
+**C35-R2 delivery:** `preparation/DORY-C35-CONTAINMENT-DELIVERY-R2/DORY-C35-R2-CONTAINMENT-DELIVERY.iso` label `DORYC35R2` sha256 `202315576dff0d5b2192d56b4aa29ab3a984b4a267f71842869187277c9f37ca` (147456). MOCKED delivery 10/10 + adversarial 14/14. C35-R1 / C4 / R2 preserved. Live apply **not** executed.
 
-**Companion C4:** `preparation/DORY-C34-COMPANION-ISO-R4/DORY-C34-C4-COMPANION.iso` label `DORYC34C4` sha256 `b85f987fe95405f7414fa96f5dcbcabcaf4215ff691be11a7309a2f400543ff7` (102400). C1/C2/C3/R2 preserved.
+**Live C4 (preserved):** PASS. Gate C.3.4 companion validate-only closed on tip `9f09b3a`.
 
-**Recommend:** Gate C.3.4 companion validate-only closed on tip `9f09b3a`.  
-**Next task, not authorized by this file:** `DORY-C35-CONTAINMENT-R2-LIVE-APPLICATION-WINDOW-V1`. Do **not** execute C.3.5 from this checkpoint.
+**Next task, not authorized by this file:** `DORY-C35-CONTAINMENT-R2-LIVE-APPLICATION-WINDOW-V1` with **C35-R2** ISO only.
 
 ## Historical — C4 umount-busy correction / C3 live FAIL
 

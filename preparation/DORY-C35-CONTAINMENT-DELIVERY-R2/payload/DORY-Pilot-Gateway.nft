@@ -1,0 +1,17 @@
+# Apply only inside DORY-Pilot-Gateway. The uplink stays disconnected.
+# Verify the private interface is named pilot0 before applying.
+table inet dory_pilot {
+    chain input {
+        type filter hook input priority 0; policy drop;
+        iifname "lo" accept
+        iifname "pilot0" ip saddr 172.31.253.2 ip daddr 172.31.253.1 tcp dport 3128 ct state { new, established } accept
+    }
+    chain output {
+        type filter hook output priority 0; policy drop;
+        oifname "lo" accept
+        oifname "pilot0" ip saddr 172.31.253.1 ip daddr 172.31.253.2 tcp sport 3128 ct state established accept
+    }
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+    }
+}
