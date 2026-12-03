@@ -1,0 +1,30 @@
+# DORY-C35-R1 containment delivery candidate fingerprints
+# Generated 2026-12-02 America/Los_Angeles. NOT live-qualified.
+# HOST: verify before any DVD attach. STOP FOR ATLAS REVIEW.
+
+c98f08b40af722acd14cc0baa05da22646189a7a876b772e25cc265865c324e1  DORY-C35-R1-CONTAINMENT-DELIVERY.iso
+1bd8b1653a5663e36352abc1c88ad5abc8a3d069ad2982be7b7b7630bec8f264  payload/RUN.SH
+b3d643b0586aa92e54477687b68b4902fd965b4021ae16c860292cc58e8fb727  payload/WRAPPER.SHA256
+c816a3e81755f57ae835338415f460e44f802ce37e1960483f31d1276f5b0904  payload/guest_r2_cli.py
+c33f49446cb6079d8134916c344c45f1bdaea1a74981ba1a21510010e90026e9  payload/containment_r2.py
+674014f22307a39ba7325369c032321228095745e459c66aa5bba1b9d7f0c38b  payload/c3.py
+9d0ff6161710e85e1716410c15829df3e845dd0a4da412bd2fe2fea78dea48d7  payload/c3_accept.py
+be5fcc39f844f194d6af0b1dc4a2c3f3388f2adfc91a798e0c9c104b5490101b  payload/DORY-Pilot-Gateway.nft
+5c7aa089dff6f392b3ef409612370eb76b0887afaab7a0b6a267fa074a258d41  payload/DORY-Pilot-Gateway.squid.conf
+6d425f9396f81dd84659103b2229e7bffd53eb1063db47e7b1bb18b9a81d2764  payload/90-dory-c3.yaml
+5e29c836aaaa5a2be00ad9c26b51468207cc2fe719212b6e30a684d41911b1bf  payload/SHA256SUMS
+
+# Volume label
+DORYC35R1
+
+# ISO size
+139264
+
+# WRAPPER.SHA256 content equals RUN.SH hash:
+# 1bd8b1653a5663e36352abc1c88ad5abc8a3d069ad2982be7b7b7630bec8f264
+
+# Approved R2 unchanged
+cc0260ee04856ae73210559e4b971fa6a11f12d437914f7072b7951032da2b0d  artifacts/DORY-C3/C34-R2/DORY-C34-R2.iso (71680)
+
+# Founder one-liner (AFTER review only):
+# mkdir -p /mnt/c35r1 && mount -o ro,nosuid,nodev,noexec /dev/sr0 /mnt/c35r1 && bash /mnt/c35r1/RUN.SH

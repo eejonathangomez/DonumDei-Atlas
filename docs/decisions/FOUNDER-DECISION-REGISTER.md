@@ -1,5 +1,40 @@
 # Founder decision register
 
+### Atlas candidate tip — December final qualification readiness (2026-12-02)
+
+**RECORDED AS CANDIDATE CONTINUITY TIP ONLY (`DORY-DECEMBER-FINAL-QUALIFICATION-READINESS-CAMPAIGN-V1`). NOT CANONICAL MERGE AUTHORITY. NOT LIVE-DEPLOY AUTHORITY.**
+
+1. Infrastructure restored to Off / empty DVD / preflight 11/11 / STOP asserted after outstanding live window.
+2. Companion delivery candidate advanced to separately versioned **C3** (`DORYC34C3`); C1/C2/R2 bytes must remain unmodified.
+3. Exact next proposed task is Founder-authorized `DORY-C34-C3-LIVE-VALIDATION-WINDOW-V1` only; no further prep campaign at the qualification-ready boundary.
+4. Canonical adoption of this tip into `atlas/planning` / `main` requires separate Founder authorization. Draft PR review is allowed; merge is not.
+
+Durable record: [December final qualification readiness](../../reports/engineering-continuity/2026-12-01/DORY-DECEMBER-FINAL-QUALIFICATION-READINESS.md).
+
+### Governance & Execution-Boundary Finding — Publication Precedence, Least-Privilege Constraint, and Strict Local-Only Incompatibility (2026-12-01)
+
+**RECORDED AS VERIFIED EVIDENCE AND ARCHITECTURAL CONSTRAINT (`DORY-DECEMBER-ACCELERATION-CAMPAIGN-03-V1` / `DORY-DECEMBER-CAMPAIGN-04-QUALIFICATION-READINESS-V1`). NOT EXECUTION AUTHORITY.**
+
+1. **Publication-Authority Precedence:** Later or stricter `DENY_PUBLICATION` directives supersede earlier `ALLOW_CANDIDATE_PR` grants and default cloud-agent PR workflow instructions unless explicitly re-authorized by the Founder for a named scope (`tests/test_publication_governance_precedence.py`). Protected dirty/behind checkouts and DORY control boundaries stay unconditionally denied.
+2. **Technical Boundary Verification & Mode Incompatibility:** Read-only inspection of `PGOMEZGONZALEZ` confirmed `core.hookspath` contains only `commit-msg`/`prepare-commit-msg` hooks and **no `pre-push` or branch-guard hook**, while `credential.helper=manager` and Cursor OAuth remain active. Because non-publication in `CURSOR / AUTO` relies on prompt instruction compliance rather than technical boundary enforcement, **`CURSOR / AUTO` is classified as `INCOMPATIBLE` with strict local-only campaigns requiring hard technical no-publication enforcement**.
+3. **Host Privilege Limitation & Least-Privilege Policy:** The live `CURSOR / AUTO` worker inherits `High` Mandatory Integrity Level (`S-1-16-12288`) and `BUILTIN\Administrators` from elevated parent GUI `Cursor.exe` (`PID 22448`) through `--service-sandbox-type=none` despite UAC `EnableLUA=1`. `Hyper-V Administrators` has `0` members. **Hard rule:** Do **NOT** grant `BUILTIN\Hyper-V Administrators` membership merely for read-only preflight checks (that group conveys full Hyper-V VM mutation authority). **Target transition:** launch Cursor/worker at non-elevated `Medium` IL, expose a constrained read-only JEA PowerShell endpoint (`Get-VM*`, `Get-Disk`, `Get-Volume`, `Get-NetAdapter`, `Get-FileHash`) for host preflight, and keep VM mutations behind a separately authorized mutation controller.
+
+### Founder direction — Host operability, remote execution, and Breadmaker operating requirements (2026-12-01)
+
+**RECORDED AS PERMANENT ARCHITECTURAL AND OPERATING DIRECTION (`DORY-HOST-OPERABILITY-AND-REMOTE-EXECUTION-V1`). IMPLEMENTATION REMAINS PROPOSED — NOT EXECUTION AUTHORITY.** Under the Breadmaker operating principle (Campaign 02 Workstreams 7–9), the Founder established permanent requirements for Atlas, DORY, and Cursor workflows:
+
+1. Require minimum necessary Founder intervention (single-invocation, verified workflows over nested manual reconstruction).
+1a. Role split: **The Founder authenticates. Cursor executes. Atlas architects and reviews.** Count Founder interventions per live window.
+1b. Eliminate lengthy manual guest command entry: Founder must never be required to manually type lengthy guest validation commands; after Founder authentication, Cursor delivers the approved guest procedure via a **probe-qualified** console channel or offline ISO one-liner (distinct companion media; never mutate approved R2 ISO bytes). Unqualified Hyper-V basic-session SendKeys/PostMessage must not be reused after a failed probe. Guest passwords remain Founder-only.
+2. Eliminate repetitive copy-paste between agents by preferring connected GitHub task submission (`v2/atlas-publication-request.json` → `Publish-DoryAtomicReadyMailbox`) and `atlas/manual-results` evidence retrieval whenever eligible.
+3. Automate routine host and infrastructure inspection via unprivileged or constrained read-only preflight, separating read-only diagnosis from explicitly authorized, identity-pinned, STOP-gated mutations.
+4. Automate task delivery and evidence retrieval; prefer existing qualified automation over manual operations.
+5. Support remotely operable engineering workflows so the Founder is not required to be physically present at home for routine infrastructure inspection and, once separately qualified and authorized, bounded pilot qualification operations.
+6. Reserve Founder intervention strictly for strategic decisions, explicit authorization gates, exceptional authentication (vault/2FA/broker), and unavoidable physical operations (such as external Seagate drive connection).
+7. Preserve quality, security, isolation, and recoverability: never grant unrestricted Administrator access to Cursor, do not equate Cursor Cloud Agent with the local execution environment, and do not introduce any new remote access service or host connectivity pathway without separate Atlas architectural review and explicit Founder authorization.
+
+This entry authorizes documentation alignment only. It does not authorize privilege changes, new remote access pathways, VM execution, STOP release, READY publication, or roadmap ratification (`NONE`).
+
 ### Founder campaign — Cursor restored; December planning targets (2026-12-01)
 
 **APPROVED AS MANUAL PROVIDER SELECTION AND PLANNING TARGETS. NOT PRODUCTION AUTHORITY.** Campaign `DORY-DECEMBER-ACCELERATION-CAMPAIGN-01-V1` restores Cursor as the preferred primary manual engineering provider. Codex remains the secondary manual provider and is not a qualified DORY worker. The production path remains Founder → Atlas → DORY → Cursor → DORY → Atlas/Founder, including the existing `CURSOR/READY` contract.

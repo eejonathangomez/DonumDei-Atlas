@@ -1,0 +1,28 @@
+# DORY-C34-C3 companion ISO fingerprints
+# Generated 2026-12-02 America/Los_Angeles. Distinct from R2 / C1 / C2.
+# HOST: verify this ISO SHA-256 independently BEFORE any DVD attach.
+
+13759b77017760cabaa2a215814f34c22f68464e9a18d655b782d2955005e5be  DORY-C34-C3-COMPANION.iso
+19d84c353a6a353dc11434ce6cd675f203266f4ceceda4c8521c74e1c281aea6  payload/RUN.SH
+1f9ce3ca0fcc2003d74d3248d3350a3a680fb165cba287db91f7a74cb5e865aa  payload/WRAPPER.SHA256
+809c9098afcaf6a29a0a3f9b725d507f3444a4e251c95155da5833fa5ee4eac7  payload/stage.py
+cc50d3991fc106e7ac7c65fa330fa8b40fab954ab1cc832f9da2046e7d735c56  payload/payload.zip
+
+# Volume label
+DORYC34C3
+
+# ISO size
+100352
+
+# WRAPPER.SHA256 content equals RUN.SH hash:
+# 19d84c353a6a353dc11434ce6cd675f203266f4ceceda4c8521c74e1c281aea6
+
+# Prior companions preserved (do not overwrite)
+7203b09953ce0184df920894a42bf80b18aedac44bfdbb99b9241e3caf61e10b  ../DORY-C34-COMPANION-ISO-R1/DORY-C34-C1-COMPANION.iso
+3798a7ba09240178c31c8da4432fbb641331e7aa1f08971eef46ce5c57a61c2c  ../DORY-C34-COMPANION-ISO-R2/DORY-C34-C2-COMPANION.iso
+
+# Approved R2 unchanged
+cc0260ee04856ae73210559e4b971fa6a11f12d437914f7072b7951032da2b0d  artifacts/DORY-C3/C34-R2/DORY-C34-R2.iso (71680 bytes)
+
+# Founder one-liner:
+# mkdir -p /mnt/c34c3 && mount -o ro,nosuid,nodev,noexec /dev/sr0 /mnt/c34c3 && bash /mnt/c34c3/RUN.SH

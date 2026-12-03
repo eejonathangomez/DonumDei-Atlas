@@ -1,0 +1,14 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    dory-c3-private:
+      match:
+        macaddress: "00:15:5d:01:34:02"
+      set-name: pilot0
+      addresses:
+        - 172.31.253.1/30
+      dhcp4: false
+      dhcp6: false
+      accept-ra: false
+      link-local: []

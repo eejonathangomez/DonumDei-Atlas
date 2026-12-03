@@ -90,10 +90,10 @@
     "Read docs/EFFICIENCY-LOOP-HANDSHAKE.md and this manifest as stable authority contract",
     "Inspect available GitHub read/write/branch actions and DORY request transport; recover status and send-it behaviors without treating the handshake as authorization",
     "Read engineering environment / branches registry, Cursor skills catalog and latest-session pointer; refresh dynamic branches only when relevant",
-    "Recover Founder-selected manual Codex workflow, adoption case/runbook, reporting format, and distinct production DORY Cursor worker; do not equate manual availability with adapter qualification",
+    "Recover current manual engineering provider (newest decision-register entry: Cursor primary, Codex secondary as-of 2026-12-01; historical Codex adoption case/runbook), reporting format, and distinct production DORY Cursor worker; do not equate manual availability with adapter qualification",
     "Recover latest Founder planning and decision direction plus prompt knowledge and strategy; don't treat a proposed Focus as approved",
     "Verify formal master roadmap approval separately (NONE does not undo later approved strategic direction)",
-    "Reconcile fresh dory-loop-control main STATE/RESULT/TASK/STOP/READY/campaign policy and manual-results branch; read SYNC_STOP/AUTO-READY/runner/product WIP if accessible",
+    "Verify live runtime/runner/STOP/SYNC_STOP/AUTO-READY/product WIP where accessible and reconcile fresh dory-loop-control main STATE/RESULT/TASK/STOP/READY/campaign policy and atlas/manual-results; report UNKNOWN when inaccessible",
     "Read docs/CURRENT-CHECKPOINT.md and reports/engineering-continuity/LATEST.md as historical evidence, never priority over fresh observed truth",
     "Emit compact Focus/mission/live evidence/authority/proposed vs approved next action; mark unknowns",
     "Never mutate or grant READY, clear STOP, enable campaigns or brokers during handshake"
@@ -421,18 +421,48 @@
     "execution_authority": false
   },
   "engineering_provider_adoption": {
-    "founder_direction_date": "2026-11-24",
-    "manual_worker": "Codex in Visual Studio Code (selected manual engineering tool; onboarding read-only Codex-reported)",
+    "current_selection_date": "2026-12-01",
+    "current_manual_provider": "Cursor (preferred primary manual engineering provider as-of 2026-12-01); Codex secondary; see newest entry in docs/decisions/FOUNDER-DECISION-REGISTER.md",
+    "historical_founder_direction_date": "2026-11-24",
+    "historical_manual_worker": "Codex in Visual Studio Code (prior manual preference while Cursor usage was constrained; onboarding read-only Codex-reported)",
     "dory_production_worker": "Cursor (existing worker path, Codex NOT qualified for DORY)",
-    "distinction": "Manual Codex adoption does not change the CURSOR/READY canonical mailbox, production runner, worker acceptance, or authority",
+    "distinction": "Manual provider selection does not change the CURSOR/READY canonical mailbox, production runner, worker acceptance, or authority",
     "adoption_case_path": "docs/provider-adoption/CODEX-ADOPTION-EXPERIENCE-2026-11-24.md",
     "onboarding_runbook_path": "docs/provider-adoption/AI-PROVIDER-ONBOARDING-RUNBOOK-V1.md",
     "architecture_path": "docs/architecture/AI-ORGANIZATION-AND-PROVIDER-CONTRACTS-V1.md",
     "default_worker_report": "One complete copy-ready fenced Markdown report with eight evidence sections",
     "codex_global_instructions": "C:\\Users\\eejon\\.codex\\AGENTS.md (creation reported by Codex, fresh-session test not verified)",
     "commissioning_review": "2026-11-24 Codex-reported one-shot readiness review PASS WITH CONDITIONS; disposable qualification required before seq637 production",
-    "critical_path": "Prove one fully automated read-only DORY round-trip through existing Cursor path with distinct authorization and safety qualifications",
+    "critical_path": "Current pilot task named at the top of docs/CURRENT-CHECKPOINT.md (Gate C.3.4 R2 guest validation); reconcile with fresh dory-loop-control main and atlas/manual-results",
     "fresh_check": "On every handshake check latest Founder provider selection, adoption-case evidence, DORY main and local runtime separately; current assignments are not timeless",
+    "execution_authority": false
+  },
+  "host_operability_requirement": {
+    "recorded_date": "2026-12-01",
+    "requirement_id": "DORY-HOST-OPERABILITY-AND-REMOTE-EXECUTION-V1",
+    "principle": "Breadmaker",
+    "summary": "The Founder must not be required to be physically present at home for routine infrastructure inspection and, once separately qualified and authorized, bounded pilot qualification operations.",
+    "workstreams": [
+      "WS7: Read-only host and infrastructure preflight under least-privilege separation",
+      "WS8: Automated task delivery, evidence retrieval, and zero copy-paste loop",
+      "WS9: Remotely operable engineering and bounded pilot workflows after separate architectural review"
+    ],
+    "permanent_founder_requirements": [
+      "Minimum necessary Founder intervention (Breadmaker single-invocation verified workflows)",
+      "Eliminate repetitive copy-paste between agents",
+      "Automate routine host and infrastructure checks",
+      "Automate task delivery and evidence retrieval",
+      "Support remotely operable engineering workflows",
+      "Prefer existing qualified automation over manual operations",
+      "Reserve Founder strictly for strategic decisions, explicit authorization gates, exceptional authentication, and unavoidable physical operations",
+      "Preserve quality, security, isolation, and recoverability"
+    ],
+    "invariants": [
+      "Never grant unrestricted Administrator access to Cursor",
+      "Separate unprivileged/constrained read-only host preflight from explicitly authorized, identity-pinned, STOP-gated host mutations",
+      "Do not equate Cursor Cloud Agent with the local execution environment",
+      "Do not add a new cloud worker, remote access service, or host connectivity pathway without separate architectural review and authorization"
+    ],
     "execution_authority": false
   },
   "atlas_reporting_convention": {

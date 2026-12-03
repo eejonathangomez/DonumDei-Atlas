@@ -1,0 +1,143 @@
+--- C:/Users/eejon/AppData/Local/DORY_DR_Preparation/docs/RECOVERY.md
++++ preparation/DORY-DR-RECOVERY-RECONCILIATION-R1/RECOVERY.candidate.md
+@@ -6,7 +6,7 @@
+ 
+ Scripts live in `scripts\`. Restic is invoked by the user-scoped command `restic`, which launches the winget-managed executable without replacing it. The installed version must remain `restic 0.19.1`.
+ 
+-Documentation updated: 2026-11-19.
++Documentation reconciled: 2026-12-01 (candidate documentation reconciliation only; NOT a fresh recovery checkpoint or backup execution; latest qualified Seagate checkpoint remains `3598c305` from 2026-11-25 PST).
+ 
+ ## Current recovery checkpoint
+ 
+@@ -14,27 +14,37 @@
+ |---|---|
+ | Repository | `<letter>:\DORY_Disaster_Recovery\restic-repo-seagate` |
+ | Last observed letter | `E:` |
+-| Repository ID prefix | `5a9a2a1a` |
+-| Current snapshot | `06f47f81` |
+-| Snapshot time | 2026-11-19 23:13:49 PST |
+-| Previous snapshot | `8c63b6ee` (2026-11-15) |
+-| Files processed | 108,499 |
+-| Source data | 22.219 GiB |
+-| New files / changed files | 847 / 367 |
+-| New data | 4.338 GiB processed, 854.924 MiB stored |
+-
+-Covered by the manifest and this snapshot: DORY control, historical DORY tools, Donum Dei foundation and active worktree, Family Kanban source, Atlas, Donum Dei Academy, Cursor settings and skills, these recovery scripts and docs, and `founder-exports\family-kanban-backup.json`.
++| Repository ID | `5a9a2a1a8c5356e42218f1376c1d430e79a60fd63fafd78cc1110add92e0186e` (prefix `5a9a2a1a`) |
++| Current qualified snapshot | `3598c305` (`3598c305ec7c0a28e648130ca57e58de0d8d8269e203808aa9d2546f62e8f42a`) |
++| Snapshot completion time | 2026-11-25 PST (2026-11-26T06:54:14.2386345Z; start 2026-11-26T04:12:10.6706984Z) |
++| Retained historical snapshots | `06f47f81` (2026-11-19 23:13:49 PST), `0b6d5f6d` (2026-11-15 comparison baseline), `8c63b6ee` (2026-11-15) |
++| Files processed | 109,581 |
++| Source data | 23.367 GiB |
++| Exclusions verified | 17/17 |
++| Targeted same-machine restore verification | PASS — 13/13 isolated restored file SHA-256 hashes matched (bundle `369B61F7...`, publisher `E38D4FDC...`, candidate `e1c553e8...`) |
++
++Covered by the manifest and snapshot `3598c305`: DORY control, historical DORY tools, Donum Dei foundation and active worktree, Family Kanban source, Atlas, Donum Dei Academy, Cursor settings and skills, these recovery scripts and docs, and `founder-exports\family-kanban-backup.json` (archived export; live refresh waived for checkpoint).
+ 
+ Verified results:
+ 
+-- B1 data check passed for the repository as it was before this snapshot: 287/287 packs, no errors.
+-- B2 restored and hash-checked 3 files on this computer. That test did not restore snapshot `06f47f81`.
+-- B3 readiness passed with conditions. The family file was the missing piece at that time.
+-- B4 saved snapshot `06f47f81`. The family file was found in that snapshot. A later consistency check passed for 3/3 snapshots, with no errors.
+-- A full data reread after `06f47f81` was not run.
+-- A replacement computer has not restored this snapshot.
+-
+-Next engineering phase: resume Donum Dei development. Do not start DORY from this document.
++- Seagate checkpoint structural `restic check` PASS for repository `5a9a2a1a` (all retained historical snapshots preserved; no new backup mutation during restore-only reconciliation).
++- Targeted same-machine isolated restore against snapshot `3598c305` PASS: manifest roots matched, required entries found, 17/17 exclusions verified, and 13/13 rehashed restored files matched the saved execution record (evidence SHA-256 `FF5F883684D75F4C6056A17CDEE755F539D188303C2399734EF320D435B02D63`).
++- Historical baseline before `3598c305`: B1 data check passed (`287/287` packs) prior to `06f47f81`; snapshot `0b6d5f6d` matched `production-restore-0b6d5f6d-r3` (`108,103` files, `108,036` byte-identical, `67` authorized Git/remote edits, `23` historical registrations).
++- A full `--read-data` reread after `3598c305` has NOT been run.
++- Independent replacement-machine recovery against `3598c305` has NOT been verified (`UNVERIFIED`).
++- Latest offsite Backblaze B2 checkpoint coverage has NOT been verified (`UNVERIFIED`).
++- Documentation reconciliation (`2026-12-01`) updates the procedure record only and does NOT qualify a new backup or Gate D pilot coverage checkpoint.
++
++### Pending pre-Gate-D pilot coverage expansion (required before Gate D)
++
++Before Gate D supervised automated roundtrip, the backup manifest and a separately authorized incremental Seagate checkpoint + targeted restore must be expanded and verified to cover:
++
++1. Isolated pilot VM assets and ownership metadata: `C:\DORY-Pilot-Isolation-V1\DORY-Pilot-Gateway.vhdx`, `C:\DORY-Pilot-Isolation-V1\DORY-Pilot-Worker.vhdx`, `C:\DORY-Pilot-Isolation-V1\ownership.jsonl`, and `C:\DORY-Pilot-Package-Staging-V1\DORY-Pilot-Transfer-V1.vhdx` (temporary staging VM disk `staging*.avhdx` may be excluded only after reproducibility and package bundle retention are proven).
++2. Verified installation media and offline package closure: `C:\Users\eejon\AppData\Local\DORY-Pilot-Staging-49a96b1b0954452ca2904119a28f2f43\ubuntu-24.04.5-live-server-amd64.iso` (`97F3D7FF...`) and the offline package closure bundle.
++3. Approved Gate C.3.4 R2 payload and ISO (`C:\Users\eejon\DonumDei-Atlas\artifacts\DORY-C3\C34-R2\DORY-C34-R2.iso`, SHA-256 `CC0260EE04856AE73210559E4B971FA6A11F12D437914F7072B7951032DA2B0D`) plus reconciled protected WIP.
++4. Seagate capacity, credential hygiene, and recovery VM `DORY-Recovery-Test` (`fc9d6546-2baf-4d00-9f11-d4520a86c41d`, `C:\ProgramData\Microsoft\Windows\Virtual Hard Disks\DORY-Recovery-System.vhdx`) preservation checks prior to execution.
++
++Next engineering phase: Gate C.3.4 R2 / Gate C.3.5 pilot isolation completion (under separate Founder authorization), followed by manifest expansion and a separately authorized pre-Gate-D Seagate checkpoint. Do not start DORY or connect the Seagate drive from this document.
+ 
+ ## Replacement computer
+ 
+@@ -70,10 +80,10 @@
+ restic -r '<letter>:\DORY_Disaster_Recovery\restic-repo-seagate' snapshots
+ ```
+ 
+-5. Create an empty folder that is not inside a project directory. Restore only snapshot `06f47f81` there:
+-
+-```powershell
+-.\Restore-Isolated.ps1 -Repository '<letter>:\DORY_Disaster_Recovery\restic-repo-seagate' -Snapshot '06f47f81' -Target '<empty directory>' -ConfirmRestore -ConfirmProduction
++5. Create an empty folder that is not inside a project directory. Restore only the current qualified snapshot `3598c305` there:
++
++```powershell
++.\Restore-Isolated.ps1 -Repository '<letter>:\DORY_Disaster_Recovery\restic-repo-seagate' -Snapshot '3598c305' -Target '<empty directory>' -ConfirmRestore -ConfirmProduction
+ ```
+ 
+ 6. Read `<empty directory>.completion.json`. `verified` is true only when every expected root is present, no unexpected root is present, and the long-path count reports no errors. Restic exit 0 by itself is not that record.
+@@ -108,12 +118,14 @@
+ 
+ ### Known limitations
+ 
+-- No one has restored snapshot `06f47f81` on a replacement computer.
++- No one has restored snapshot `3598c305` (or earlier `06f47f81`) on an independent replacement computer (`UNVERIFIED`).
+ - No one has run the full Donum, DORY, or Family Kanban applications from a restored copy and called that test complete.
+-- The full pack reread was done before this snapshot. It was not repeated afterward. The later check was a consistency check of 3 snapshots, not `--read-data`.
++- The full `--read-data` pack reread has not been repeated since before `06f47f81`; `3598c305` passed structural `restic check` and targeted same-machine SHA-256 restore (13/13 files).
++- Latest offsite Backblaze B2 checkpoint coverage is `UNVERIFIED` against `3598c305`.
++- Dedicated pilot Hyper-V VM disks, package bundle, and Gate C.3.4 R2 ISO are not yet covered by `3598c305` and require manifest expansion + a separately authorized checkpoint prior to Gate D.
+ - Installed programs, `node_modules`, `.next`, Python virtual environments, and IBKR program files must be installed again.
+-- Browser profiles are excluded. Family records come only from `family-kanban-backup.json`, and only if the app accepts that file.
+-- GitHub and snapshot `06f47f81` can hold different revisions. The snapshot is the local state at 23:13 PST on 2026-11-19.
++- Browser profiles are excluded. Family records come from `family-kanban-backup.json` inside `3598c305` (archived export; live export freshness `UNKNOWN`, refresh waived at checkpoint), and only if the app accepts that file.
++- GitHub and snapshot `3598c305` can hold different revisions. The snapshot reflects local state at completion on 2026-11-25 PST.
+ 
+ ## Passwords and cloud credentials
+ 
+@@ -136,7 +148,7 @@
+ 
+ ## Authorized production sequence
+ 
+-The Seagate repository and snapshot `06f47f81` already exist. Do not run either initialize script again unless the Founder is creating a new repository on purpose.
++The Seagate repository and snapshots (`3598c305`, `06f47f81`, `0b6d5f6d`, `8c63b6ee`) already exist. Do not run either initialize script again unless the Founder is creating a new repository on purpose.
+ 
+ Run a later backup only after a new authorization, from a normal shell where `DORY_DR_QUALIFICATION` is unset. The DORY runner must not be running.
+ 
+@@ -163,7 +175,7 @@
+ Create an empty directory outside every protected project workspace. Restore into that directory:
+ 
+ ```powershell
+-.\Restore-Isolated.ps1 -Repository '<repository>' -Target '<empty directory>' -ConfirmRestore -ConfirmProduction
++.\Restore-Isolated.ps1 -Repository '<repository>' -Snapshot '<snapshot id>' -Target '<empty directory>' -ConfirmRestore -ConfirmProduction
+ ```
+ 
+ The script refuses a target path that contains a protected project name, and it refuses a target that is not empty. A directory root is restored into its own folder under the target. A file root, such as `C:\Jts\jts.ini`, is restored as a file of that name. Restic's `snapshot:subfolder` form accepts only directories, so a file is restored from its parent directory with an include anchored at that parent (`/file-name`). A bare file name would also select another file of the same name in a subdirectory. This avoids recreating the `C:\Users` directory and the Windows access list that ordinary users cannot modify. A whole-snapshot restore is not used. After every root returns exit 0, the script counts the restored tree through `\\?\` extended paths, because PowerShell 5.1 `Get-ChildItem` and `Test-Path` report paths of 260 characters or more as missing when long paths are disabled. It writes `<target>.completion.json` beside the restore directory. `verified` is true only when every expected root is present, no unexpected root is present, and the extended enumeration reports no errors. Restic exit 0 by itself is not that record.
+@@ -184,7 +196,7 @@
+ 
+ A replacement computer also needs Git, Node.js 24, Python 3, and the restic 0.19.1 package. Reinstall dependencies with the project installers. `node_modules` and `.next` are excluded from the backup.
+ 
+-Family Kanban source in this snapshot is the tree at backup time. The published source is GitHub `eejonathangomez/kanban` branch `main`. Family records are not in Git. They are in `founder-exports\family-kanban-backup.json` inside snapshot `06f47f81`. Restore that file through **Check backup** and **Restore backup**, as described in `BROWSER-KANBAN-RECOVERY.md`. The browser profile itself is not in the backup.
++Family Kanban source in this snapshot is the tree at backup time. The published source is GitHub `eejonathangomez/kanban` branch `main`. Family records are not in Git. They are in `founder-exports\family-kanban-backup.json` inside snapshot `3598c305` (with prior copy retained in `06f47f81`). Restore that file through **Check backup** and **Restore backup**, as described in `BROWSER-KANBAN-RECOVERY.md`. The browser profile itself is not in the backup.
+ 
+ IBKR binaries are not in the backup. Reinstall Trader Workstation or IB Gateway, then restore `C:\Jts\jts.ini`, `xmlopt.dat`, `tws.vmoptions`, and `C:\Jts\ibgateway` only if those files were included by the authorized backup.
+ 
+@@ -219,7 +231,7 @@
+ .\Invoke-DoryCheckpoint.ps1 -Repository '<letter>:\DORY_Disaster_Recovery\restic-repo-seagate' -ManifestPath '<preparation>\manifest\backup-manifest.json' -ReportPath '<preparation>\reports\checkpoint.json' -ConfirmCheckpoint -ConfirmProduction
+ ```
+ 
+-Run it only after a separate Founder authorization, from a normal shell where `DORY_DR_QUALIFICATION` is unset, with `DORY_RESTIC_PASSWORD_SEAGATE` set in that process. Do not initialize Backblaze as part of a Seagate checkpoint. The current recovery checkpoint is snapshot `06f47f81`, recorded above. Snapshot `0b6d5f6d` remains the earlier snapshot that was compared file by file. Do not delete either snapshot.
++Run it only after a separate Founder authorization, from a normal shell where `DORY_DR_QUALIFICATION` is unset, with `DORY_RESTIC_PASSWORD_SEAGATE` set in that process. Do not initialize Backblaze as part of a Seagate checkpoint. The current qualified recovery checkpoint is snapshot `3598c305` (2026-11-25 PST). Earlier snapshots `06f47f81`, `0b6d5f6d`, and `8c63b6ee` remain retained in the repository. Do not delete any retained snapshot.
+ 
+ ## Snapshot comparison
+ 
+@@ -230,5 +242,3 @@
+ ```
+ 
+ `-Prompt` asks for the Seagate password in a local window. The password is not written to the report.
+-
+-

@@ -1,0 +1,33 @@
+# DORY-C35-R2 containment delivery fingerprints
+# Generated 2026-12-02 America/Los_Angeles. Distinct from C35-R1 / C34-C4 / R2.
+# HOST: verify independently BEFORE any DVD attach.
+
+202315576dff0d5b2192d56b4aa29ab3a984b4a267f71842869187277c9f37ca  DORY-C35-R2-CONTAINMENT-DELIVERY.iso
+8d0789ba82afb40ea858a051124f39c895557e7034a1bd70f6ce801e1e6e970b  payload/RUN.SH
+9c005e4523e481abc58134a75d8290784044f793e17fa26c1210f44162639aec  payload/WRAPPER.SHA256
+6408d0ebb3dd725a932bd4a4b28f7ac71664125e2e6e673b8e3703acf79bf089  payload/guest_coordinator.py
+c33f49446cb6079d8134916c344c45f1bdaea1a74981ba1a21510010e90026e9  payload/containment_r2.py
+f03091d8c61624b803a91485b9e779eebc1c243ce9ec9ddd91e09e0eb9f97cd7  payload/DELIVERY.SHA256SUMS
+674014f22307a39ba7325369c032321228095745e459c66aa5bba1b9d7f0c38b  payload/c3.py
+9d0ff6161710e85e1716410c15829df3e845dd0a4da412bd2fe2fea78dea48d7  payload/c3_accept.py
+be5fcc39f844f194d6af0b1dc4a2c3f3388f2adfc91a798e0c9c104b5490101b  payload/DORY-Pilot-Gateway.nft
+5c7aa089dff6f392b3ef409612370eb76b0887afaab7a0b6a267fa074a258d41  payload/DORY-Pilot-Gateway.squid.conf
+6d425f9396f81dd84659103b2229e7bffd53eb1063db47e7b1bb18b9a81d2764  payload/90-dory-c3.yaml
+5e29c836aaaa5a2be00ad9c26b51468207cc2fe719212b6e30a684d41911b1bf  payload/SHA256SUMS
+
+# Volume label
+DORYC35R2
+
+# ISO size
+147456
+
+# WRAPPER.SHA256 content equals RUN.SH hash:
+# 8d0789ba82afb40ea858a051124f39c895557e7034a1bd70f6ce801e1e6e970b
+
+# Preserved (do not overwrite)
+c98f08b40af722acd14cc0baa05da22646189a7a876b772e25cc265865c324e1  ../DORY-C35-CONTAINMENT-DELIVERY-R1/DORY-C35-R1-CONTAINMENT-DELIVERY.iso
+b85f987fe95405f7414fa96f5dcbcabcaf4215ff691be11a7309a2f400543ff7  ../DORY-C34-COMPANION-ISO-R4/DORY-C34-C4-COMPANION.iso
+cc0260ee04856ae73210559e4b971fa6a11f12d437914f7072b7951032da2b0d  artifacts/DORY-C3/C34-R2/DORY-C34-R2.iso (71680)
+
+# Founder one-liner (after authorized attach):
+# mkdir -p /mnt/c35r2 && mount -o ro,nosuid,nodev,noexec /dev/sr0 /mnt/c35r2 && DORY_C35_LIVE_APPLY=1 bash /mnt/c35r2/RUN.SH
