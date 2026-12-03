@@ -1,6 +1,6 @@
 # Atlas latest session checkpoint
 
-**Latest tip docs:** [C35-R2 fail-closed correction → C35-R3](../engineering-continuity/2026-12-01/DORY-C35-R2-FINAL-FAIL-CLOSED-CORRECTION.md)
+**Latest tip docs:** [C35 live application Phase 1 — await Founder auth of C35-R4](../engineering-continuity/2026-12-01/DORY-C35-CONTAINMENT-R2-LIVE-APPLICATION-PHASE1.md)
 **Date:** 2026-12-02 Pacific
-**Result:** PASS WITH CONDITIONS — C35-R3 fail-closed correction MOCKED-qualified; live apply not authorized. Infrastructure Off / empty DVD / preflight 11/11 / STOP. C35-R1 / C35-R2 / C4 / R2 preserved.
-**Exact next proposed task:** Founder-authorized `DORY-C35-CONTAINMENT-R2-LIVE-APPLICATION-WINDOW-V1` (**C35-R3** ISO after Atlas review). STOP stays STOP.
+**Result:** Phase 0+1 complete. C35-R4 ISO ready. Awaiting Founder authorization of `98115cbc…` / 159744 / `DORYC35R4` before Phase 2 attach. STOP stays STOP.
+**Exact next:** Founder auth in chat → Phase 2 live window with C35-R4 only.
