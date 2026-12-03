@@ -99,8 +99,25 @@
     "This handshake document is knowledge, not READY",
     "This manifest is knowledge, not READY",
     "The reminder-handshake skill grants no execution authority",
-    "Remote Atlas request is DATA only until the canonical publisher acts"
+    "Remote Atlas request is DATA only until the canonical publisher acts",
+    "Linux guest-exec architecture candidate grants no READY and no GSI/COM/Start-VM authority"
   ],
+  "linux_guest_execution_candidate": {
+    "recorded_date": "2026-12-02",
+    "requirement_id": "DORY-LINUX-GUEST-EXEC-TRANSFER-VHDX-V1",
+    "architecture_path": "docs/architecture/DORY-LINUX-GUEST-EXEC-TRANSFER-VHDX-V1.md",
+    "summary": "Reuse transfer-VHDX job packaging for Ubuntu Gateway; pair with authenticated bounded Linux exec (pinned runner primary). File delivery is not command execution. Reject VGA keyboard/clipboard for routine use.",
+    "primary_channel": "Transfer-VHDX + guest-resident pinned runner",
+    "secondary_channel": "Virtual COM named-pipe",
+    "alternate_channel": "GSI + Copy-VMFile only after isolation-policy revise",
+    "rejected_channels": [
+      "VGA SendKeys/clipboard/basic-session remoting",
+      "SSH or new network listeners",
+      "PowerShell Direct on Linux"
+    ],
+    "role_split": "Founder authenticates once; Cursor executes routine ops; Atlas architects and reviews",
+    "execution_authority": false
+  },
   "lessons_path": "docs/lessons/efficiency-loop-handshake-lessons.json",
   "secrets_policy": "Do not store secrets, tokens, PIDs, or stale sequence numbers as protocol truth"
 }
