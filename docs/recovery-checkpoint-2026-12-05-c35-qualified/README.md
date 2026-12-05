@@ -9,6 +9,7 @@ Candidate publication after Gate C.3.5 CLOSED on R6.1.4 LIVE PASS.
 | Protected WIP | `ac676ce9501cd843f2e7eb3a0a944ca1fab1fafa` |
 | Prior Seagate snapshot (preserve) | `613fc63b713063e7494a9981f577e25cb82e831f3b0a1c9ce53d5a1d4b0ab34c` |
 | Branch | `cursor/dory-c35-qualified-milestone-recovery-checkpoint-b86d` |
+| Commit (remote-verified) | `846f011ae57415d7b06e34923b9f030c6923c98e` |
 | Canonical merge | None |
 | Prune / forget | Forbidden |
 

@@ -13,6 +13,7 @@ Gate **C.3.5 CLOSED** on R6.1.4 LIVE PASS. This handoff preserves the qualified 
 | Field | Value |
 | --- | --- |
 | Branch | `cursor/dory-c35-qualified-milestone-recovery-checkpoint-b86d` |
+| Commit (remote-verified) | `846f011ae57415d7b06e34923b9f030c6923c98e` |
 | Base | `7f0d95b49a94f8ac5063423533878bc59a3854af` |
 | Protected WIP | `ac676ce9501cd843f2e7eb3a0a944ca1fab1fafa` (preserved) |
 | Merge | Forbidden |
