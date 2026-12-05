@@ -27,6 +27,7 @@ do not invent or bypass its prerequisites.
 | `engineering-continuity-audit` | QUICK/CHECKPOINT/FULL read-only continuity auditing and evidence recovery |
 | `reminder-handshake` | Recovers canonical Atlas/DORY operating rules, strategy, latest evidence and capabilities |
 | `atlas-end-session` | New Atlas end-session handoff skill (to be created): commit durable session context, decisions and latest-session pointer |
+| `dory-backup` | Qualified Seagate + Backblaze B2 Restic checkpoint workflow; reuse DORY_DR_Preparation only; no DR rewrite |
 
 ## `eejonathangomez/dory-loop-control` · `main`
 
@@ -75,6 +76,7 @@ do not invent or bypass its prerequisites.
 ## Retrieval choices / keywords
 
 - Session continuity: `reminder-handshake`; end-of-session preservation: `atlas-end-session`; deep reconciliation: `engineering-continuity-audit`.
+- Disaster recovery checkpoints: `dory-backup` (Seagate + Backblaze B2; reuse DORY_DR_Preparation only).
 - DORY execution/recovery: `dory-loop-governed-execution`, `dory-loop-runtime-recovery-diagnostics`, `dory-loop-governed-runtime-recovery`, `dory-known-good-basepoint-setup`; task transport: `dory-request-publication`.
 - Architecture and quality: `dev-audit`, `dev-watchdog`, `architecture-decision-record`, `engineering-review-cycle`, `engineering-design-note`, `strategic-sync`, `prompt-craft`.
 - Workflow startup: `project-navigator`, `mission-control`, `start-system` (requires authorization), `manual-auto`.

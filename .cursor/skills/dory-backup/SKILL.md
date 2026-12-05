@@ -1,0 +1,64 @@
+---
+name: dory-backup
+description: >-
+  Execute Donum Dei disaster-recovery checkpoints using the qualified
+  DORY_DR_Preparation Restic workflow (Seagate local + Backblaze B2 offsite).
+  Use when the Founder says dory-backup, recovery checkpoint, Seagate backup,
+  B2 offsite backup, or restic checkpoint — never to invent new backup frameworks.
+---
+
+# DORY Backup
+
+## Invariants
+
+- Reuse `C:\Users\eejon\AppData\Local\DORY_DR_Preparation` scripts. Do **not** rewrite backup infrastructure.
+- `FOUNDER_MANUAL_COMMAND_COUNT=0` unless a newer auth says otherwise.
+- Never paste, log, commit, or chat secret values. Secure dialog / process env only; clear after use.
+- No `prune` / `forget` unless Founder explicitly authorizes destruction.
+- No canonical merge, production control writes, STOP release, or AUTO-READY from a backup task.
+- Preserve historical snapshots (Seagate and B2).
+
+## Qualified mechanisms
+
+| Path | Script / artifact |
+| --- | --- |
+| Common helpers / credential clear | `scripts\DoryRecovery.Common.ps1` |
+| Seagate backup | `Backup-Seagate.ps1` / `Invoke-DoryCheckpoint.ps1` |
+| B2 offsite | `Backup-Cloud.ps1` / `Invoke-DoryCheckpoint.ps1` with cloud repo |
+| Manifest | `manifest\backup-manifest.json` + authorized deltas only |
+| Procedure | `docs\RECOVERY.md` |
+| Secure Seagate orchestrator (Dec 4/5 pattern) | `Temp\Invoke-DoryRecoveryCheckpointSecure*.ps1` |
+| Secure B2 orchestrator (Dec 5 extension) | `Temp\Invoke-DoryB2OffsiteCheckpointSecure-2026-12-05.ps1` |
+
+## Repository identities
+
+- Seagate: disk serial `NA8T1PYC`, repo `E:\DORY_Disaster_Recovery\restic-repo-seagate` (letter may vary; resolve by serial).
+- B2: `s3:s3.us-east-005.backblazeb2.com/dory-recovery-b2-2026-a7k9` with `-o s3.region=us-east-005`.
+- B2 repository id (historical verified): `2809c2d29a734edfab80550d0c4c3a17648e658f8a797fc01164d493a609fe36`.
+
+## Credential model (names only in docs)
+
+Process env only:
+
+- `DORY_RESTIC_PASSWORD_SEAGATE`
+- `DORY_RESTIC_PASSWORD_CLOUD` (must differ from Seagate)
+- `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` / `AWS_DEFAULT_REGION=us-east-005`
+
+Record **Bitwarden entry names** when verified in a checkpoint dialog; never record values. Env bindings above are the injection targets.
+
+## Standard checkpoint sequence
+
+1. Confirm Founder auth bound (Seagate and/or B2).
+2. Host quiescence: pilot VMs Off; no duplicate restic workers for the same destination.
+3. Build/reuse combined manifest (base + authorized deltas; skip missing paths).
+4. Seagate (if authorized): enable PnP if previously disabled → online disk → secure password dialog → `Invoke-DoryCheckpoint` → targeted SHA-256 restore → clear creds → safe dismount / Founder unplug when preflight requires.
+5. B2 (if authorized): verify prior snapshot present → one dialog (Bitwarden entry names + secret values) → `Invoke-DoryCheckpoint` cloud repo → targeted restore including current qualified artifacts → clear creds.
+6. Consolidate GitHub commit identity + Seagate snapshot + B2 snapshot into one report.
+7. Final host preflight when Seagate disconnect is in scope.
+
+## Anti-patterns
+
+- Do not start a second Seagate or B2 worker while one is already backing up that destination.
+- Do not run full DR drills when the task is a routine checkpoint.
+- Do not initialize a new cloud/Seagate repository unless auth explicitly requires init.
+- Do not request redundant authorization when a campaign extension already covers the destination.
