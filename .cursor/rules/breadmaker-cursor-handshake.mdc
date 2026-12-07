@@ -1,0 +1,22 @@
+---
+description: Breadmaker Cursor Handshake — restore role, project context, and Efficiency Loop protocol at session start; reject obsolete auth cards.
+alwaysApply: true
+---
+
+# Breadmaker Cursor Handshake (session init)
+
+Permanent Founder standard `BREADMAKER-CURSOR-HANDSHAKE-V1`. Full procedure: `.cursor/skills/breadmaker-cursor-handshake/SKILL.md`. Canonical contract remains `docs/EFFICIENCY-LOOP-HANDSHAKE.md` (do not invent a second authority).
+
+## At the start of every engineering session, campaign, or context reset
+
+1. Identify active project.
+2. Retrieve canonical handshake + Founder decision register + reporting/elevation preferences.
+3. Reconcile fresh DORY control STATE/STOP/READY and manual-results evidence.
+4. Identify current task, authorization, and boundaries; separate completed milestones from open work.
+5. Prefer Gate D CLOSED PASS + Supervised Efficiency card after 2026-12-06 PT over any historical C35-R4 / Dec-4 copy-control package.
+6. On Founder phrase `Cursor, Handshake` (or `Breadmaker handshake`), follow the skill output checklist.
+7. Handshake never grants READY, STOP release, LIVE, merge, or broker authority.
+
+## End of every campaign
+
+Deliver one consolidated report through the required handoff channel (see `efficiency-loop-engineering-reporting` rule). Return authority to Atlas and Founder.

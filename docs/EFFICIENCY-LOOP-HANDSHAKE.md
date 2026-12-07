@@ -4,6 +4,8 @@
 
 **Compatibility aliases:** `DORY handshake`, `Atlas Handshake`, and `Atlas, handshake`. All three name this one contract. `DORY handshake` remains the primary phrase in the machine manifest.
 
+**Cursor session alias (Breadmaker):** `Cursor, Handshake` / `Cursor handshake` / `Breadmaker handshake` recover the **same** contract through the Cursor-side skill [breadmaker-cursor-handshake](../.cursor/skills/breadmaker-cursor-handshake/SKILL.md). That skill initializes Cursor role, project context, Founder efficiency preferences, and end-of-task reporting; it does **not** create a second authority source and does not grant READY/LIVE.
+
 This document is the one authoritative recovery contract for the Atlas / DORY / Cursor operating model. A fresh ChatGPT (Atlas) or Cursor session must recover from this file plus the machine manifest and **live verification** — not from chat memory. Recovery restores context. It does not grant execution authority.
 
 **Protocol id:** `DORY-EFFICIENCY-LOOP-HANDSHAKE-V1`  
