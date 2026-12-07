@@ -1,0 +1,25 @@
+---
+description: Efficiency Loop engineering reporting — consolidated final reports, exact next auth card, authority return to Atlas/Founder.
+alwaysApply: true
+---
+
+# Efficiency Loop — Engineering Reporting Rule
+
+Permanent Founder operating preference (`DORY-EFFICIENCY-LOOP-HANDOFF-STANDARD-RESTORATION-V1`). Canonical detail: `docs/founder-architect/EFFICIENCY-LOOP-ENGINEERING-REPORTING-STANDARD-V1.md` and `docs/EFFICIENCY-LOOP-HANDSHAKE.md`.
+
+## After every completed engineering campaign
+
+1. Produce **one** consolidated engineering execution report (PASS / FAIL / BLOCKED).
+2. Deliver it through the required handoff channel:
+   - MANUAL: full copy-ready report in the **final visible chat response**
+   - Qualified Efficiency Loop: canonical DORY RESULT / mailbox path under publication rules
+3. Include exact task ID, STOP/AUTO-READY, offline vs mocked vs LIVE (distinct), evidence fingerprints, host restore, Founder intervention count, blockers, recommended next task, and exact next authorization card when applicable.
+4. Return authority to Atlas and the Founder. Do not advance beyond the authorized boundary.
+5. A report file alone, without the required handoff delivery, is **not** task completion.
+
+## Continuity
+
+- Never present obsolete / superseded authorization cards as current (including historical C35-R4 packages).
+- Verify latest authoritative checkpoint and live control state before acting.
+- Distinguish historical evidence from current execution authority.
+- Do not substitute progress chatter or artifact links for the final report.

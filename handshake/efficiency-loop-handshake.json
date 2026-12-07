@@ -5,10 +5,15 @@
   "recovery_phrase_aliases": [
     "DORY handshake",
     "Atlas Handshake",
-    "Atlas, handshake"
+    "Atlas, handshake",
+    "Cursor, Handshake",
+    "Cursor handshake",
+    "Breadmaker handshake"
   ],
   "authoritative_document": "docs/EFFICIENCY-LOOP-HANDSHAKE.md",
   "cursor_skill": ".cursor/skills/reminder-handshake/SKILL.md",
+  "breadmaker_cursor_skill": ".cursor/skills/breadmaker-cursor-handshake/SKILL.md",
+  "breadmaker_protocol": "BREADMAKER-CURSOR-HANDSHAKE-V1",
   "roles": {
     "Founder": "Jonathan — vision, priorities, boundaries, authorization",
     "Atlas": "Architect / Partner in Execution — knowledge and objectives; not the mailbox publisher",
@@ -179,7 +184,10 @@
     "trigger_aliases": [
       "DORY handshake",
       "Atlas Handshake",
-      "Atlas, handshake"
+      "Atlas, handshake",
+      "Cursor, Handshake",
+      "Cursor handshake",
+      "Breadmaker handshake"
     ],
     "planning_branch": "atlas/planning",
     "current_plan": "planning/ATLAS-DORY-EVIDENCE-FIRST-ENGINEERING-CONTINUITY-2026-11-22.md",
