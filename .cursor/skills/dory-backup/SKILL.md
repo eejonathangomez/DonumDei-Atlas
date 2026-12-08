@@ -56,6 +56,20 @@ Record **Bitwarden entry names** when verified in a checkpoint dialog; never rec
 - Dump/restore verify: use `ConvertTo-DoryResticTreePath` (`/C/...`), short dump filenames under `%TEMP%` (avoid MAX_PATH), and tolerate Windows timestamp ACL noise without relaunching dialogs.
 - Detail: Project store `docs/dory-credential-efficiency-standard-addendum-2026-12-07.md`.
 
+### Canonical Bitwarden Credential Register V1 (2026-12-07)
+
+Exact titles + qualified mappings (never invent/abbreviate/swap lookalikes):
+
+| Env | Bitwarden item | Field |
+| --- | --- | --- |
+| `DORY_RESTIC_PASSWORD_SEAGATE` | `DORY Recovery - Restic Seagate Encryption` | Password |
+| `DORY_RESTIC_PASSWORD_CLOUD` | `DORY Recovery - Restic Cloud Encryption` | Password |
+| `AWS_ACCESS_KEY_ID` | `DORY - B2 Restic Application Key` | Username / key ID |
+| `AWS_SECRET_ACCESS_KEY` | `DORY - B2 Restic Application Key` | Password / key secret |
+| `CURSOR_API_KEY` | `DORY - Cursor Agent API Key` | Password |
+
+Dialogs must show the **exact full title** beside each field and state Username vs Password. Full register: Project `docs/dory-canonical-bitwarden-credential-register-v1-2026-12-07.md`.
+
 ## Standard checkpoint sequence
 
 1. Confirm Founder auth bound (Seagate and/or B2).

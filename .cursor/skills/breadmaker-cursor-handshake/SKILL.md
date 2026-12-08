@@ -52,7 +52,7 @@ Never assume historical chat or old handoff pointers represent current machine s
 ## Founder efficiency preferences (Breadmaker)
 
 - Minimize Founder intervention; Cursor owns routine host/guest ops after auth.
-- Request necessary credentials together at campaign start (**Founder Credential Efficiency Standard**: once per distinct credential per campaign; combined Seagate+B2 dialog when both authorized; session SecureString/env held until campaign end; clear only at boundary; re-prompt only on genuine auth failure with reason). See `dory-backup` skill + Project `docs/dory-credential-efficiency-standard-addendum-2026-12-07.md`.
+- Request necessary credentials together at campaign start (**Founder Credential Efficiency Standard** + **Canonical Bitwarden Credential Register V1**: exact Bitwarden titles beside fields; once per distinct credential per campaign; combined Seagate+B2 dialog when both authorized; session SecureString/env until campaign end; clear only at boundary; re-prompt only on genuine auth failure with reason). See `dory-backup` skill + Project `docs/dory-canonical-bitwarden-credential-register-v1-2026-12-07.md` and `docs/dory-credential-efficiency-standard-addendum-2026-12-07.md`.
 - Use reviewed **session-scoped elevation** where supported; never disable UAC.
 - Non-interactive execution with explicit parameters and bounded timeouts.
 - Parallelize independent authorized work; avoid redundant auth requests.
