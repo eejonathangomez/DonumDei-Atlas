@@ -23,6 +23,7 @@ Use the **one** canonical contract at `docs/EFFICIENCY-LOOP-HANDSHAKE.md` and it
 2. **Formal roadmap approval separately:** `docs/CURRENT-OPERATING-ROADMAP.md`. Master roadmap version `NONE` can coexist with a later Founder-approved target architecture. Neither document grants execution.
 3. **Fresh state:** DORY control `main` `v2/STATE.json`, `RESULT.md`, `TASK.md`, `STOP`, `READY`, campaign policy; separately `atlas/manual-results/LATEST.md` from `atlas/manual-results`. Check SYNC_STOP/AUTO-READY, runner, worker and product WIP where access allows; explicitly report missing local runtime access.
 4. **Historical supporting continuity second:** `docs/CURRENT-CHECKPOINT.md`, `reports/engineering-continuity/LATEST.md`, and the indexed historical report. Do not let their old sequence, STOP or priority values outrank fresh evidence. No full continuity audit every invocation.
+5. **Permanent handshake pack (2026-12-07 PT):** recover execution visibility V1, credential efficiency + Canonical BW V1, MANUAL=0 intervention, recovery-by-default, qualification labels (MOCKED / VERIFIED LIVE / REPORTED / HISTORICAL / UNKNOWN), Founder→Atlas→DORY→Cursor primary / Codex secondary, and mandatory consolidated ATLAS ENGINEERING EXECUTION REPORT. Cursor-side twin: `.cursor/skills/breadmaker-cursor-handshake/SKILL.md`.
 
 ## Engineering inventory, skills and latest-session handoff (required)
 
