@@ -82,6 +82,17 @@ Dialogs must show the **exact full title** beside each field and state Username 
 8. Consolidate GitHub commit identity + Seagate snapshot + B2 snapshot into one report.
 9. Final host preflight when Seagate disconnect is in scope.
 
+## Campaign Execution Visibility Standard V1 (2026-12-07)
+
+Long-running Seagate/B2 checkpoints must give the Founder a **local, close-safe progress view**:
+
+- Prefer a **separate observer process** (safe to attach mid-run) reading orchestrator/restic PIDs + redirected logs + phase artifacts.
+- Progress bar only if measurable from real restic/process output; otherwise **indeterminate** + verified heartbeat.
+- Show campaign name, task, phase indicators, current op, elapsed, ETA only if reliable, process health, STOP/AUTO-READY, Founder intervention YES/NO, final PASS/FAIL/BLOCKED.
+- Closing the window must **not** kill the campaign; no extra UAC/creds; **no secrets**; **never fabricate %**.
+- Do **not** interrupt, restart, or duplicate an in-flight restic/orchestrator merely to attach UI.
+- Detail: Project `docs/dory-campaign-execution-visibility-standard-v1-2026-12-07.md`. Substantial dashboard deferred post-milestone.
+
 ## Anti-patterns
 
 - Do not start a second Seagate or B2 worker while one is already backing up that destination.
@@ -90,3 +101,4 @@ Dialogs must show the **exact full title** beside each field and state Username 
 - Do not request redundant authorization when a campaign extension already covers the destination.
 - Do not clear session credentials between dependent phases of the same campaign.
 - Do not relaunch credential dialogs to recover from parser/ACL/path/MAX_PATH verify bugs — fix verify, rebind from vault.
+- Do not kill or restart LIVE backup to show progress.

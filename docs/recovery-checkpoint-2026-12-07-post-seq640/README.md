@@ -32,3 +32,9 @@ This checkpoint branch documents post-640 recovery; consolidation/merge is Found
 ## Secrets policy
 
 Never commit restic passwords, AWS keys, or `CURSOR_API_KEY`. Bitwarden **entry names** only in reports.
+
+## Permanent handshake pack included in this milestone (2026-12-07 PT)
+
+Candidate docs/skills update (docs-only; no unauthorized merge): Campaign Execution Visibility V1 · Credential Efficiency + Canonical BW V1 · MANUAL=0 · recovery by default · qualification labels · Founder/Atlas/DORY/Cursor (+ Codex secondary) · mandatory consolidated ATLAS ENGINEERING EXECUTION REPORT.  
+Project summary: Agent Store `docs/dory-permanent-engineering-handshake-update-candidate-2026-12-07.md`.  
+Atlas pointers: `docs/EFFICIENCY-LOOP-HANDSHAKE.md` §4b; `docs/decisions/FOUNDER-DECISION-REGISTER.md`; skills `breadmaker-cursor-handshake`, `reminder-handshake`, `dory-backup`.

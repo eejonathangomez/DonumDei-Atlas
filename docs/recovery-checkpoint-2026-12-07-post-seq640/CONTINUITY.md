@@ -11,6 +11,10 @@
 
 Provider-independent adapters; recover before reinventing; integrated lifecycle qualification; auth preflight in real spawn context; minimum Founder intervention; fail-closed authentic provenance; generational continuity (no tip rewrite / no prune of prior DR snapshots).
 
+## Permanent handshake pack (recorded this checkpoint)
+
+Fresh-session recoverability required for: execution visibility V1; credential efficiency + Canonical BW V1; MANUAL=0; recovery by default; MOCKED/VERIFIED LIVE/REPORTED/HISTORICAL/UNKNOWN; Founder→Atlas→DORY→Cursor primary / Codex secondary; mandatory consolidated ATLAS ENGINEERING EXECUTION REPORT. See FOUNDER-DECISION-REGISTER 2026-12-07 entry and Efficiency Loop Handshake §4b.
+
 ## Next after this checkpoint
 
 - Task card: `DORY-DONUM-DEI-RESUMPTION-POST-SEQ640-V1` (product mutations require a **new** Founder LIVE card).

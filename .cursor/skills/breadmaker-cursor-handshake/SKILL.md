@@ -23,11 +23,12 @@ Before inventing work:
 1. Identify the **active project** (repo charter + control `active_project_id` when available).
 2. Retrieve the **canonical handshake** (`docs/EFFICIENCY-LOOP-HANDSHAKE.md` + manifest).
 3. Retrieve the **latest authoritative checkpoint** (`reports/session-handoffs/LATEST.md`, then reconcile to fresh evidence — do not treat LATEST as live authority).
-4. Retrieve **Founder preferences / standards** (`docs/decisions/FOUNDER-DECISION-REGISTER.md`, session-scoped elevation preference, engineering reporting standard).
+4. Retrieve **Founder preferences / standards** (`docs/decisions/FOUNDER-DECISION-REGISTER.md`, session-scoped elevation preference, engineering reporting standard, **Campaign Execution Visibility Standard V1**, Credential Efficiency + Canonical Bitwarden Register V1).
 5. Reconcile **DORY control** (`v2/STATE.json`, `TASK.md`, `RESULT.md`, `STOP`, `READY`) and `atlas/manual-results` evidence.
 6. Identify **current task**, authorization, and execution boundaries.
 7. Distinguish **completed milestones** from outstanding work.
 8. **Reject superseded authorization packages** as current execution authority (especially historical C35-R4 / Dec-4 “copy-control” packages).
+9. Recover the **permanent handshake pack** (2026-12-07 PT): (1) execution visibility, (2) credential efficiency + Canonical BW V1, (3) Founder intervention MANUAL=0, (4) recovery by default, (5) qualification labels MOCKED / VERIFIED LIVE / REPORTED / HISTORICAL / UNKNOWN, (6) Founder→Atlas→DORY→Cursor primary / Codex secondary, (7) mandatory consolidated ATLAS ENGINEERING EXECUTION REPORT in the required handoff channel.
 
 Never assume historical chat or old handoff pointers represent current machine state. Live truth wins.
 
@@ -51,12 +52,14 @@ Never assume historical chat or old handoff pointers represent current machine s
 
 ## Founder efficiency preferences (Breadmaker)
 
-- Minimize Founder intervention; Cursor owns routine host/guest ops after auth.
+- Minimize Founder intervention (**MANUAL=0**); Cursor owns routine host/guest ops after auth. Founder intervention = authentication and authorization only unless safety-critical.
 - Request necessary credentials together at campaign start (**Founder Credential Efficiency Standard** + **Canonical Bitwarden Credential Register V1**: exact Bitwarden titles beside fields; once per distinct credential per campaign; combined Seagate+B2 dialog when both authorized; session SecureString/env until campaign end; clear only at boundary; re-prompt only on genuine auth failure with reason). See `dory-backup` skill + Project `docs/dory-canonical-bitwarden-credential-register-v1-2026-12-07.md` and `docs/dory-credential-efficiency-standard-addendum-2026-12-07.md`.
+- **Campaign Execution Visibility Standard V1:** attach/launch a close-safe local progress observer for long-running jobs; indeterminate bar unless measurable; never fabricate %; never interrupt/dupe in-flight restic to attach UI; no secrets in the window. Prefer `dory-backup` observer pattern. Detail: Project `docs/dory-campaign-execution-visibility-standard-v1-2026-12-07.md`.
 - Use reviewed **session-scoped elevation** where supported; never disable UAC.
 - Non-interactive execution with explicit parameters and bounded timeouts.
 - Parallelize independent authorized work; avoid redundant auth requests.
 - Support bounded unattended / overnight campaigns only when separately authorized.
+- **Recovery by default:** recover qualified mechanisms before reinventing; preserve historical DR snapshots unless Founder authorizes destruction.
 
 ## Explicit invocation output — `Cursor, Handshake`
 
@@ -87,7 +90,7 @@ Prefer, in order:
 
 ## End-of-task / end-of-campaign (mandatory)
 
-Execution verdict · qualification (offline/mocked/LIVE distinct) · durable evidence · environment restore · privilege/credential release · blockers · recommended next task · exact next auth card · consolidated report via required channel · authority returned to Atlas and Founder.
+Execution verdict · qualification labels (**MOCKED / VERIFIED LIVE / REPORTED / HISTORICAL / UNKNOWN** — never conflate) · durable evidence · environment restore · privilege/credential release · blockers · recommended next task · exact next auth card · **one consolidated ATLAS ENGINEERING EXECUTION REPORT** via required channel · authority returned to Atlas and Founder.
 
 - MANUAL: complete copy-ready report in the **final visible chat response**.  
 - EFFICIENCY: canonical DORY RESULT publication path.  
