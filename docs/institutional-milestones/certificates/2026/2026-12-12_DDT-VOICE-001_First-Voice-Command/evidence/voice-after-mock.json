@@ -1,0 +1,19 @@
+{
+  "listeningLabel": "Voice",
+  "transcript": "heard: run founder experience",
+  "decision": "donum.research.founder_experience.run: DISPATCHED",
+  "interesting": [
+    "Donum CompanionVisual V1 · actions allowlisted · voice allowlisted",
+    "Visual V1 · actions allowlisted · voice allowlisted",
+    "Voice",
+    "heard: run founder experience",
+    "donum.research.founder_experience.run: DISPATCHED",
+    "Suggest: Draft journal lesson · CONFIRM",
+    "Suggest: Confirm Founder workspace",
+    "research.founder_experience.runSUPPORTED",
+    "journal.draft_lessonNOT_EXPOSED · CONFIRM",
+    "paper.submitRESTRICTED · CONFIRM · blocked",
+    "paper.connectRESTRICTED · CONFIRM · blocked",
+    "Conversational → versioned draft · confirmation statuses · chart evidence hooks · PAPER-first · no broker orders"
+  ]
+}

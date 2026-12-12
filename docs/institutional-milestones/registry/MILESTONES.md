@@ -1,0 +1,43 @@
+# Donum Dei Technologies — Milestone Registry (Atlas)
+
+Append-only chronological registry of company milestones preserved in DonumDei-Atlas. Corrections are new revision entries; do not silently rewrite history.
+
+**Archive home:** `docs/institutional-milestones/`  
+**Fingerprints:** [`../FINGERPRINTS.sha256`](../FINGERPRINTS.sha256)  
+**Certificate standard:** [`../standards/MILESTONE-CERTIFICATE-STANDARD.md`](../standards/MILESTONE-CERTIFICATE-STANDARD.md)
+
+---
+
+## 2026-10-27 — Donum Dei — First Verified End-to-End Broker-Executed Trade
+
+- **Product:** Donum Dei Trading Platform
+- **Summary:** First complete verified paper round trip (TSLA / IBKR PAPER)
+- **DORY sequence:** 362
+- **Record:** [`../certificates/2026/2026-10-27_Donum_First-Trade/milestone.md`](../certificates/2026/2026-10-27_Donum_First-Trade/milestone.md)
+- **Certificate (print-ready PNG):** `2026-10-27_Donum_Dei_First-Trade_Certificate.png`
+- **SHA-256:** `99e98306fee46b0da2b66db621498298d469d66677811c73c3cbb98b217fa870`
+- **Product checkpoint:** `c353473f0609391f715b9cc97a111a141a7faf08`
+- **Artwork note:** Exact filename `Donum Dei First Trade Certificate(3).png` **not found** on host; recovered byte-identical PNG under `Donum Dei First Trade Certificate.png` (Downloads) matching this SHA.
+
+## 2026-10-31 — Family Routine Board — First Public Beta Application Deployment — App #1
+
+- **Product:** Family Routine Board
+- **Summary:** First publicly deployed Donum Dei Technologies application
+- **Production domain:** `https://family.donumdeitech.com`
+- **Hosting:** Cloudflare Pages / HTTPS
+- **DORY archival sequence:** 537
+- **Record:** [`../certificates/2026/2026-10-31_Family_First-Beta-Deployment/milestone.md`](../certificates/2026/2026-10-31_Family_First-Beta-Deployment/milestone.md)
+- **Certificate (print-ready PDF):** `2026-10-31_Family_Routine_Board_First-Beta-Deployment_Certificate.pdf`
+- **SHA-256 (PDF):** `4830e2fbcf03bb70024a679a9f310495e7007b06639a0b9d09cc1ae34a3a0ee4`
+- **Design reference PNG:** `Donum_Dei_First_Beta_Certificate.png` (from `Donum Dei First Beta Certificate.png`)
+- **SHA-256 (PNG):** `7ed540ac845bd0a15c45909ee905b3e90fb5f7110de3d910581f076bce6a49ea`
+- **Family safe point:** `89daafdaae265dc094300e0bfd650a1d203674f0`
+
+## 2026-12-12 — DDT-VOICE-001 — First Voice Command
+
+- **Product:** Donum Dei Trading Platform (Interactive Intelligence / Companion voice)
+- **Summary:** First evidenced allowlisted voice phrase recognized, mapped, and **DISPATCHED** to `donum.research.founder_experience.run`
+- **Claim boundary:** **DISPATCHED only** — does **not** claim completed Founder Experience task execution beyond dispatch
+- **Record:** [`../certificates/2026/2026-12-12_DDT-VOICE-001_First-Voice-Command/milestone.md`](../certificates/2026/2026-12-12_DDT-VOICE-001_First-Voice-Command/milestone.md)
+- **Certificate artwork:** **BLOCKED** — no official ceremonial certificate binary provided; scaffolding + evidence only (no invented art)
+- **Evidence root (campaign):** Package C voice tip switch media + Founder-verified hear/DISPATCHED notes (2026-12-12 PT)
