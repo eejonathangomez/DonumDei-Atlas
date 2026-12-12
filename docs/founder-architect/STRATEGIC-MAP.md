@@ -65,6 +65,14 @@ No Headquarters repository. Do not invent members. Non-members and worktrees are
 
 ---
 
+## Founding mission (LEGGE)
+
+Permanent institutional arc: **Learn → Execute → Grow → Earn → Give Back**.
+
+Canonical framing: [FOUNDING-MISSION-LEGGE-V1.md](./FOUNDING-MISSION-LEGGE-V1.md). Roadmap retention there includes Donum Academy catalog intent, Scholarship Program, and voluntary 10% Give Back Covenant as **docs only** (no payments / enforcement platform; no new HQ repo).
+
+---
+
 ## Long-term goals
 
 - Preserve Founder/Architect continuity across computers and AI providers.
@@ -117,5 +125,6 @@ They are **not** a reason to stop bread development or to build a second operati
 | Product stage / campaign | TradingPlatform (or active worktree) ENGINEERING_CONTEXT / reports |
 | Active sequence | `DORY_LOOP_CONTROL/v2/STATE.json`, `TASK.md` |
 | Deeper doc index | [KNOWLEDGE-MAP.md](./KNOWLEDGE-MAP.md) |
+| Founding mission LEGGE | [FOUNDING-MISSION-LEGGE-V1.md](./FOUNDING-MISSION-LEGGE-V1.md) |
 
 *Established DORY sequence 311 · DonumDei-Atlas.*

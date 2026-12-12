@@ -47,14 +47,15 @@ Say **`DORY handshake`**. Recovery protocol: [EFFICIENCY-LOOP-HANDSHAKE.md](../E
 2. [EFFICIENCY-LOOP-HANDSHAKE.md](../EFFICIENCY-LOOP-HANDSHAKE.md) — if recovering the Atlas/DORY/Cursor operating model
 3. [FOUNDER-ARCHITECT.md](./FOUNDER-ARCHITECT.md) — partnership, continuity, employer boundary
 4. [STRATEGIC-MAP.md](./STRATEGIC-MAP.md) — North Star, bread vs oven, priorities
-5. [KNOWLEDGE-MAP.md](./KNOWLEDGE-MAP.md) — index of authoritative deeper sources (follow links; do not invent parallel maps)
-6. Ecosystem membership / ownership — EngineeringBridge:
+5. [FOUNDING-MISSION-LEGGE-V1.md](./FOUNDING-MISSION-LEGGE-V1.md) — founding mission arc (Learn → Execute → Grow → Earn → Give Back)
+6. [KNOWLEDGE-MAP.md](./KNOWLEDGE-MAP.md) — index of authoritative deeper sources (follow links; do not invent parallel maps)
+7. Ecosystem membership / ownership — EngineeringBridge:
    - `../../../DonumDei-EngineeringBridge/ecosystem/DONUM-DEI-ECOSYSTEM-REGISTRY.md`
    - `../../../DonumDei-EngineeringBridge/ecosystem/CAPABILITY-OWNERSHIP-MATRIX.md`
-7. Atlas institutional boot — [PROJECT_CONTEXT.md](../../PROJECT_CONTEXT.md), [ARCHITECTURE.md](../../ARCHITECTURE.md), [PHILOSOPHY.md](../../PHILOSOPHY.md)
-8. Product engineering constitution (reference only) — TradingPlatform `docs/THE-DONUM-DEI-WAY.md`, `docs/engineering-framework/` (DDEF / DDEOS)
-9. DORY operating truth (reference only) — `../../../../DORY_LOOP_CONTROL/docs/DORY_V2_SIMPLE_ARCHITECTURE.md`, `../../../../DORY_LOOP_CONTROL/docs/DORY-OPERATING-MODEL.md`
-10. Only then: active campaign TASK / product branch work (live state lives in product repo + DORY `v2/`, not here)
+8. Atlas institutional boot — [PROJECT_CONTEXT.md](../../PROJECT_CONTEXT.md), [ARCHITECTURE.md](../../ARCHITECTURE.md), [PHILOSOPHY.md](../../PHILOSOPHY.md)
+9. Product engineering constitution (reference only) — TradingPlatform `docs/THE-DONUM-DEI-WAY.md`, `docs/engineering-framework/` (DDEF / DDEOS)
+10. DORY operating truth (reference only) — `../../../../DORY_LOOP_CONTROL/docs/DORY_V2_SIMPLE_ARCHITECTURE.md`, `../../../../DORY_LOOP_CONTROL/docs/DORY-OPERATING-MODEL.md`
+11. Only then: active campaign TASK / product branch work (live state lives in product repo + DORY `v2/`, not here)
 
 ---
 
