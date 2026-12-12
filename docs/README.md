@@ -28,6 +28,7 @@
 | [../PHILOSOPHY.md](../PHILOSOPHY.md) | Atlas knowledge philosophy |
 | [../ARCHITECTURE.md](../ARCHITECTURE.md) | Knowledge architecture |
 | [../ROADMAP.md](../ROADMAP.md) | Planned knowledge work |
+| [founder-architect/FOUNDING-MISSION-LEGGE-V1.md](./founder-architect/FOUNDING-MISSION-LEGGE-V1.md) | Founding mission LEGGE (Learn → Execute → Grow → Earn → Give Back) |
 | [knowledge-domains/](./knowledge-domains/) | Domain knowledge organization |
 | [../reports/](../reports/) | Milestones and curation evidence |
 
