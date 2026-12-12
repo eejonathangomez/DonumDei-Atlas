@@ -9,7 +9,7 @@
 | Project / product | Donum Dei Trading Platform — Founder workspace Companion voice |
 | Company / brand | Donum Dei Technologies |
 | Historical status | Evidence-backed institutional milestone (**DISPATCHED claim only**) |
-| Certificate artwork | **BLOCKED** — no Founder-approved ceremonial certificate binary archived; do not invent |
+| Certificate artwork | **CANDIDATE** — institutional design composed from approved First Trade emblem/seal references; awaiting Founder OFFICIAL approval |
 
 ## Evidenced claim (ONLY)
 
@@ -35,18 +35,25 @@ On 2026-12-12 (PT), the allowlisted spoken phrase corresponding to **“Run Foun
 
 - Founder verified Voice founder_experience (heard + DISPATCHED) — Interactive Operations V2 PREP report / SCOPE
 - Package C tip `5592d91b469b53589c5951aab10368c9623b74fe` (TradingBot draft PR #22, **NO MERGE**)
+- Experience Qualification V1 LIVE — WS6 Hall of Firsts
 
 ## Certificate
 
 | Item | Status |
 | --- | --- |
-| Print-ready PDF/PNG ceremonial certificate | **NOT ARCHIVED** — artwork dependency blocked |
-| Editable template | **NONE FOUND** |
+| Print-ready PNG (CANDIDATE) | `2026-12-12_DDT-VOICE-001_First-Voice-Command_Certificate-CANDIDATE.png` |
+| SHA-256 (PNG) | `9b86c109cea1d87ded5ae67662ab9e4e20a1a0a27c5e580cb21e1de6b5960e06` |
+| Print-ready PDF (CANDIDATE) | `2026-12-12_DDT-VOICE-001_First-Voice-Command_Certificate-CANDIDATE.pdf` |
+| SHA-256 (PDF) | `28ffcd2ed928f2e15c2566da77188568564343cf813257d731e097c7231f14b7` |
+| Emblem / seal source | Exact crops from approved First Trade certificate PNG (not regenerated) |
+| Editable template | **NONE FOUND** on host (see `templates/README.md`) |
+| Governance status | **CANDIDATE** — awaiting Founder OFFICIAL / APPROVED |
 
-When Founder provides approved certificate artwork, archive as a **revision** with new SHA-256; do not invent substitutes.
+Related deferred milestone: [`../2026-12-12_DDT-VOICE-002_First-Voice-Task-Completion-DEFERRED/milestone.md`](../2026-12-12_DDT-VOICE-002_First-Voice-Task-Completion-DEFERRED/milestone.md) — **no** separate task-completion certificate until outcome evidence exists.
 
 ## Technical context (non-claim)
 
 - Companion subtitle: voice allowlisted
 - Fail-closed: paper submit / connect / merge remain denied
 - Runtime context recorded in Package C evidence notes (FE/bridge ports on that day)
+- Evidence screenshot also shows Strategy Research **“No research run yet”** — reinforces DISPATCHED-only claim boundary

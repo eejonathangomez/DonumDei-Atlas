@@ -17,7 +17,7 @@ Append-only chronological registry of company milestones preserved in DonumDei-A
 - **Certificate (print-ready PNG):** `2026-10-27_Donum_Dei_First-Trade_Certificate.png`
 - **SHA-256:** `99e98306fee46b0da2b66db621498298d469d66677811c73c3cbb98b217fa870`
 - **Product checkpoint:** `c353473f0609391f715b9cc97a111a141a7faf08`
-- **Artwork note:** Exact filename `Donum Dei First Trade Certificate(3).png` **not found** on host; recovered byte-identical PNG under `Donum Dei First Trade Certificate.png` (Downloads) matching this SHA.
+- **Artwork note:** Exact filename `Donum Dei First Trade Certificate(3).png` **not found** on host; recovered byte-identical PNG under `Donum Dei First Trade Certificate.png` (Downloads) matching this SHA. **Not regenerated.**
 
 ## 2026-10-31 — Family Routine Board — First Public Beta Application Deployment — App #1
 
@@ -32,6 +32,7 @@ Append-only chronological registry of company milestones preserved in DonumDei-A
 - **Design reference PNG:** `Donum_Dei_First_Beta_Certificate.png` (from `Donum Dei First Beta Certificate.png`)
 - **SHA-256 (PNG):** `7ed540ac845bd0a15c45909ee905b3e90fb5f7110de3d910581f076bce6a49ea`
 - **Family safe point:** `89daafdaae265dc094300e0bfd650a1d203674f0`
+- **Artwork note:** Canonical recovered binaries preserved byte-identical. **Not regenerated.**
 
 ## 2026-12-12 — DDT-VOICE-001 — First Voice Command
 
@@ -39,5 +40,19 @@ Append-only chronological registry of company milestones preserved in DonumDei-A
 - **Summary:** First evidenced allowlisted voice phrase recognized, mapped, and **DISPATCHED** to `donum.research.founder_experience.run`
 - **Claim boundary:** **DISPATCHED only** — does **not** claim completed Founder Experience task execution beyond dispatch
 - **Record:** [`../certificates/2026/2026-12-12_DDT-VOICE-001_First-Voice-Command/milestone.md`](../certificates/2026/2026-12-12_DDT-VOICE-001_First-Voice-Command/milestone.md)
-- **Certificate artwork:** **BLOCKED** — no official ceremonial certificate binary provided; scaffolding + evidence only (no invented art)
-- **Evidence root (campaign):** Package C voice tip switch media + Founder-verified hear/DISPATCHED notes (2026-12-12 PT)
+- **Certificate (PNG CANDIDATE):** `2026-12-12_DDT-VOICE-001_First-Voice-Command_Certificate-CANDIDATE.png`
+- **SHA-256 (PNG):** `9b86c109cea1d87ded5ae67662ab9e4e20a1a0a27c5e580cb21e1de6b5960e06`
+- **Certificate (PDF CANDIDATE):** `2026-12-12_DDT-VOICE-001_First-Voice-Command_Certificate-CANDIDATE.pdf`
+- **SHA-256 (PDF):** `28ffcd2ed928f2e15c2566da77188568564343cf813257d731e097c7231f14b7`
+- **Artwork status:** **CANDIDATE** — institutional design; emblem/seal cropped from approved First Trade original; awaiting Founder OFFICIAL approval
+- **Editable template:** **NONE FOUND**
+- **Evidence root:** Package C voice tip switch media + Founder-verified hear/DISPATCHED notes (2026-12-12 PT)
+- **WS6:** Experience Qualification V1 LIVE — Hall of First Achievements (Atlas PR #11)
+
+## 2026-12-12 — DDT-VOICE-002 — First Voice-Controlled Task Completion — DEFERRED
+
+- **Product:** Donum Dei Trading Platform (Interactive Intelligence / Companion voice)
+- **Summary:** Separate completion certificate **not issued**
+- **Reason:** Outcome evidence absent — DISPATCHED evidence frame shows Strategy Research **“No research run yet”**; no completed voice-driven task artifacts archived
+- **Record:** [`../certificates/2026/2026-12-12_DDT-VOICE-002_First-Voice-Task-Completion-DEFERRED/milestone.md`](../certificates/2026/2026-12-12_DDT-VOICE-002_First-Voice-Task-Completion-DEFERRED/milestone.md)
+- **Certificate artwork:** **NOT ISSUED** (deferred until completion evidence + Founder authorization)

@@ -40,3 +40,11 @@ Not accessible from this host agent. Exact `(3)` download name not present on di
 ## Prior milestone directory discovery
 
 `C:\Users\eejon\OneDrive\Desktop\AI_Projects\kanban\Donum-Dei-Milestones\` — certificates, registry, and standard used as discovery source for Atlas institutional copy.
+
+## WS6 addendum (2026-12-12 PT) — DDT-VOICE-001 CANDIDATE
+
+- Founder LIVE Experience Qualification authorized preparing First Voice Command certificate using approved institutional design + DISPATCHED evidence.
+- Historical First Trade / First Beta binaries left byte-identical (SHA re-verified).
+- CANDIDATE PNG/PDF composed with **exact emblem and seal crops** from approved First Trade PNG (`99e98306…`); not regenerated from memory.
+- Editable layered master still **NONE FOUND**.
+- Separate voice **task-completion** certificate (**DDT-VOICE-002**) **DEFERRED** — evidence shows DISPATCHED with Strategy Research “No research run yet”.

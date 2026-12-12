@@ -31,3 +31,15 @@ This archive records commemorative certificates, SHA-256 fingerprints, provenanc
 | `Donum Dei First Beta Certificate.png` | **FOUND** (Downloads) — archived |
 | First Beta print-ready PDF | **FOUND** — archived |
 | Editable templates (PSD/AI/FIG/SVG masters) | **NONE FOUND** |
+
+## WS6 Hall of First Achievements (2026-12-12 PT)
+
+Continues this archive on the same isolated PR #11 branch (**NO MERGE**).
+
+| Item | Status |
+| --- | --- |
+| Historical certificates | **PRESERVED** byte-identical — not regenerated |
+| DDT-VOICE-001 ceremonial PNG/PDF | **CANDIDATE** prepared (emblem/seal cropped from approved First Trade original) |
+| DDT-VOICE-002 voice task-completion certificate | **DEFERRED** — no completion outcome evidence |
+| Editable templates | Still **NONE FOUND** |
+| Report | [`../../reports/WS6-HALL-OF-FIRST-ACHIEVEMENTS-2026-12-12.md`](../../reports/WS6-HALL-OF-FIRST-ACHIEVEMENTS-2026-12-12.md) |
