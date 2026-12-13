@@ -68,3 +68,9 @@ Append-only chronological registry of company milestones preserved in DonumDei-A
 - **Certificate (PDF):** `2026-12-13_Donum_Dei_First_Official_Logo_Adoption_Certificate-CANDIDATE.pdf` — SHA-256 `2eb9e27be926af247a836319bc2d6ba8bb7b2c6649a64713743bed27c53e523b`.
 - **Certificate (PNG):** `2026-12-13_Donum_Dei_First_Official_Logo_Adoption_Certificate-CANDIDATE.png` — SHA-256 `b08453f138ec751c9000f9ff660a4795c3234a96c3fe0f57f90e7aad6f44e9fb`.
 
+## Revision 2 (2026-12-13 PT) — Historical First Official Logo Creation — 2025-11-03
+
+- Founder correction: logo was created in 2025. Corrected historical certificate date to November 3, 2025 PT (best-supported reconstruction; exact day pending confirmation).
+- Formal adoption and archive date December 13, 2026 retained separately; original gold artwork unchanged.
+- **Certificate (CANDIDATE, REV2):** [revision record](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV2-2025-11-03/REVISION.md), [PDF](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV2-2025-11-03/2025-11-03_Donum_Dei_First_Official_Logo_Certificate-REV2-CANDIDATE.pdf), [PNG](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV2-2025-11-03/2025-11-03_Donum_Dei_First_Official_Logo_Certificate-REV2-CANDIDATE.png).
+- Prior candidate preserved; revision supersedes it for historical creation milestone, pending Founder approval.
