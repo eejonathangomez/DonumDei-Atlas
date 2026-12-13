@@ -1,0 +1,16 @@
+{
+  "title": "FIRST SAMPLE MILESTONE",
+  "date": "JANUARY 1, 2000",
+  "declaration": ["Synthetic demonstration for renderer verification only.", "Not a real Donum Dei milestone or certificate."],
+  "panel_title": "GENERAL ACHIEVEMENT",
+  "panel_subtitle": "SYNTHETIC | LOCAL TEST ONLY",
+  "steps": [{"label":"PREPARED","value":"Test input"},{"label":"RENDERED","value":"Local preview"},{"label":"REVIEWED","value":"No issuance"}],
+  "panel_note": "Test fixture - not an achievement.",
+  "evidence_note": "This sample must never be published as an official certificate.",
+  "metadata": [{"label":"PROJECT","value":"Test only"},{"label":"RELEASE","value":"None"},{"label":"EVIDENCE","value":"Synthetic"},{"label":"FOUNDER","value":"Jonathan Gomez"}],
+  "quote": "A demonstration of the certificate layout.",
+  "tagline": "- NOT FOR ISSUANCE -",
+  "closing_quote": "Test only.",
+  "closing_caption": "DONUM DEI | SYNTHETIC TEST",
+  "show_logo_in_panel": true
+}
