@@ -82,3 +82,8 @@ Append-only chronological registry of company milestones preserved in DonumDei-A
 - **Record:** [Founder approval](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV3-OFFICIAL-2026-12-13/OFFICIAL-APPROVAL.md).
 - **Official PDF:** [2025-11-03_Donum_Dei_First_Official_Logo_Certificate-OFFICIAL.pdf](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV3-OFFICIAL-2026-12-13/2025-11-03_Donum_Dei_First_Official_Logo_Certificate-OFFICIAL.pdf) — SHA-256 `fac313f43d2df61c7cac96e1724972de974b87df951761f2ef82ab77f51a0c8e`.
 - **Official PNG:** [2025-11-03_Donum_Dei_First_Official_Logo_Certificate-OFFICIAL.png](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV3-OFFICIAL-2026-12-13/2025-11-03_Donum_Dei_First_Official_Logo_Certificate-OFFICIAL.png) — SHA-256 `636950acea46005dcc258653bbbe5cc5b042ead086fa87be2142a13ea26dfdf0`.
+
+## Print rendition (2026-12-13 PT) — Official First Logo Creation
+
+- Founder requested maximum print definition; [600-DPI lossless PNG](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV3-OFFICIAL-2026-12-13/print-renditions/2025-11-03_Donum_Dei_First_Official_Logo_Certificate-PRINT-600DPI.png) from unchanged OFFICIAL vector PDF, US Letter landscape, 6600 × 5100 pixels. SHA-256 `18dc4e0abd179e31f121946a4772af8ab8e628e64d3c83744e378c8d296d583d`.
+- [Print rendition metadata](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV3-OFFICIAL-2026-12-13/print-renditions/PRINT-RENDITION.md). Original OFFICIAL PDF/PNG and prior revisions remain immutable; no new milestone or approval claim.

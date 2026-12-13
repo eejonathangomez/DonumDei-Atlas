@@ -190,3 +190,9 @@ Every official certificate must carry:
 13. Update metadata and the registry.
 
 **Never** rely only on a text prompt when an approved visual reference exists.
+
+## Archival print quality (Founder direction, 2026-12-13 PT)
+
+- Professional print master: vector PDF where genuine vector/text components exist, with fonts embedded and exact original raster assets placed at native effective resolution. Lossless PNG export default 600 DPI at final physical print size (US Letter landscape: 6600 × 5100 pixels); optional 1200 DPI when justified. 300 effective PPI minimum for placed artwork, aim for 600 PPI for logos/line art; disclose any source limitation. Raster export resolution does not create new genuine source detail.
+- Preserve approved originals and the highest available source resolution. Never overwrite or upscale an OFFICIAL file to claim greater fidelity, redraw canonical brand artwork, or apply lossy compression. For raster-only historical certificates, locate the highest-resolution original or document the print-size limitation.
+- Verify print page dimensions, embedded fonts, raster pixel dimensions and DPI metadata, effective artwork PPI, margins and clipping; record hashes. Print renditions generated directly from approved PDF masters may be archived as separate derivative files without altering historical originals. Use the original master for professional print.
