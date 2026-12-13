@@ -57,3 +57,14 @@ Append-only chronological registry of company milestones preserved in DonumDei-A
 - **Reason:** Outcome evidence absent — DISPATCHED evidence frame shows Strategy Research **“No research run yet”**; no completed voice-driven task artifacts archived
 - **Record:** [`../certificates/2026/2026-12-12_DDT-VOICE-002_First-Voice-Task-Completion-DEFERRED/milestone.md`](../certificates/2026/2026-12-12_DDT-VOICE-002_First-Voice-Task-Completion-DEFERRED/milestone.md)
 - **Certificate artwork:** **NOT ISSUED** (deferred until completion evidence + Founder authorization)
+
+## 2026-12-13 — Donum Dei Trading — First Official Logo Adoption
+
+- **Summary:** Formal Founder designation of the original gold diamond, Saint Benedict medal and Donum Dei Trading wordmark as the first official logo.
+- **Logo status:** OFFICIAL; certificate artwork status: **CANDIDATE** (pending visual approval).
+- **Date boundary:** formal adoption date; exact original creation date not verified.
+- **Record:** [milestone.md](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/milestone.md)
+- **Original:** [Donum Dei Trading Official Gold Logo](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/evidence/Donum_Dei_Trading_Official_Gold_Logo.png) — SHA-256 `c9e8eeaec7c9e5f489ba4de72df61d3554dcf6291cde03f870be89d68667d408`.
+- **Certificate (PDF):** `2026-12-13_Donum_Dei_First_Official_Logo_Adoption_Certificate-CANDIDATE.pdf` — SHA-256 `2eb9e27be926af247a836319bc2d6ba8bb7b2c6649a64713743bed27c53e523b`.
+- **Certificate (PNG):** `2026-12-13_Donum_Dei_First_Official_Logo_Adoption_Certificate-CANDIDATE.png` — SHA-256 `b08453f138ec751c9000f9ff660a4795c3234a96c3fe0f57f90e7aad6f44e9fb`.
+
