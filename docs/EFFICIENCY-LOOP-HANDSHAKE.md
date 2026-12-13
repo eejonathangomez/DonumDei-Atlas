@@ -203,5 +203,7 @@ Do not copy these documents into this contract:
 - Founder/Architect bootstrap: `docs/founder-architect/START-HERE.md`
 - DORY simple architecture (control repo): `DORY_LOOP_CONTROL/docs/DORY_V2_SIMPLE_ARCHITECTURE.md`
 - Dual-Atlas clarification (control repo): `DORY_LOOP_CONTROL/docs/ATLAS_WHAT_IS_AND_IS_NOT.md`
+- Detective Donum mascot (Atlas pointer; canonical PNG in TradingBot): `docs/design/detective-donum/CANONICAL-REFERENCE.md` → TradingBot `docs/design/detective-donum/DetectiveDonum.png` @ `4e7f00a7aef1a65e944c9c5c813f57b48d8dc114` on `atlas/detective-donum-mascot-reference` (no redesign; do not bake product tips into this protocol)
+- Institutional milestone certificates (selection/archive): `docs/institutional-milestones/CERTIFICATE-SELECTION-AND-ARCHIVE.md`
 
 *Knowledge and recovery protocol only. Not execution authority. Ad Majorem Dei Gloriam.*

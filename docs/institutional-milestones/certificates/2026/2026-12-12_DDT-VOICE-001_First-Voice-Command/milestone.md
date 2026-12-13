@@ -34,8 +34,25 @@ On 2026-12-12 (PT), the allowlisted spoken phrase corresponding to **“Run Foun
 **Campaign cross-refs (Agent Store, not duplicated as masters):**
 
 - Founder verified Voice founder_experience (heard + DISPATCHED) — Interactive Operations V2 PREP report / SCOPE
-- Package C tip `5592d91b469b53589c5951aab10368c9623b74fe` (TradingBot draft PR #22, **NO MERGE**)
+- Package C tip `5592d91b469b53589c5951aab10368c9623b74fe` (TradingBot draft PR #22, **NO MERGE**) — DISPATCHED-first-claim evidence lineage
 - Experience Qualification V1 LIVE — WS6 Hall of Firsts
+
+## Provenance append (2026-12-13 PT) — Founder Voice Acceptance Campaign V1
+
+Append-only cross-link. Does **not** change the DISPATCHED-first claim, does **not** rewrite certificate artwork, and does **not** promote governance status.
+
+| Field | Value |
+| --- | --- |
+| Product tip (acceptance closeout) | `62e3e30a60f9e91d2d207f16fb566f1a2ac82fcc` |
+| Product branch | `cursor/fix-layout-single-compare-d719` |
+| Product PR | TradingBot #26 (**STOP / NO MERGE**) |
+| Closeout result | **PASS WITH CONDITIONS** |
+| Agent Store evidence root | `…/internal/founder-voice-acceptance-campaign-v1-2026-12-12/` (Project store `bc-321056f1-340e-486f-b447-3466a803d018`) |
+| Primary closeout docs | `SESSION-CLOSEOUT.md`, `VOICE-CAPABILITY-MATRIX.md`, `ATLAS-ENGINEERING-EXECUTION-REPORT.md` |
+| Relation to Package C tip | Package C tip `5592d91…` remains the DISPATCHED-first-claim evidence set; tip `62e3e30…` is the later Founder voice acceptance campaign runtime tip (V-FE-01 and related PASSes recorded there) |
+| Governance status after append | **CANDIDATE** (unchanged — not ADOPTED / OFFICIAL) |
+| Artwork binaries | Unchanged (PNG `9b86c109…` / PDF `28ffcd2e…`) |
+| Pointer note | `evidence/FOUNDER-VOICE-ACCEPTANCE-PROVENANCE-2026-12-13.md` |
 
 ## Certificate
 

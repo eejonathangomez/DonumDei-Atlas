@@ -37,3 +37,15 @@
 ## Agent Store
 
 `internal/interactive-experience-qualification-v1-live-2026-12-12/ws6/`
+
+## Provenance appendendum (2026-12-13 PT)
+
+Append-only cross-link on the same PR #11 lineage branch (**NO MERGE**):
+
+| Field | Value |
+| --- | --- |
+| Acceptance tip | `62e3e30a60f9e91d2d207f16fb566f1a2ac82fcc` (TradingBot PR #26 · STOP/NO MERGE · PASS WITH CONDITIONS) |
+| Agent Store | `internal/founder-voice-acceptance-campaign-v1-2026-12-12/` |
+| DDT-VOICE-001 status | **CANDIDATE** retained |
+| Artwork | Unchanged (Founder-approved CANDIDATE PNG/PDF preserved) |
+| Archive note | See milestone provenance section + `CERTIFICATE-SELECTION-AND-ARCHIVE.md` |

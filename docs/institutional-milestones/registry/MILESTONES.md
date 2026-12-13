@@ -48,6 +48,7 @@ Append-only chronological registry of company milestones preserved in DonumDei-A
 - **Editable template:** **NONE FOUND**
 - **Evidence root:** Package C voice tip switch media + Founder-verified hear/DISPATCHED notes (2026-12-12 PT)
 - **WS6:** Experience Qualification V1 LIVE — Hall of First Achievements (Atlas PR #11)
+- **Provenance append (2026-12-13 PT):** Founder Voice Acceptance Campaign V1 tip `62e3e30a60f9e91d2d207f16fb566f1a2ac82fcc` (TradingBot PR #26, STOP/NO MERGE, PASS WITH CONDITIONS); Agent Store `internal/founder-voice-acceptance-campaign-v1-2026-12-12/`; status remains **CANDIDATE**; artwork unchanged
 
 ## 2026-12-12 — DDT-VOICE-002 — First Voice-Controlled Task Completion — DEFERRED
 

@@ -29,3 +29,9 @@
 ## Prior state
 
 Earlier WS8 scaffolding recorded artwork as BLOCKED before WS6 prepared this CANDIDATE from approved institutional design + DISPATCHED evidence.
+
+## Overnight provenance append (2026-12-13 PT)
+
+- Status remains **CANDIDATE** (not ADOPTED / OFFICIAL).
+- PNG/PDF binaries **not redesigned, not replaced, not re-hashed as new artwork**.
+- Provenance only: acceptance tip `62e3e30…` + Agent Store `founder-voice-acceptance-campaign-v1-2026-12-12/` (see `milestone.md` and `evidence/FOUNDER-VOICE-ACCEPTANCE-PROVENANCE-2026-12-13.md`).
