@@ -74,3 +74,11 @@ Append-only chronological registry of company milestones preserved in DonumDei-A
 - Formal adoption and archive date December 13, 2026 retained separately; original gold artwork unchanged.
 - **Certificate (CANDIDATE, REV2):** [revision record](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV2-2025-11-03/REVISION.md), [PDF](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV2-2025-11-03/2025-11-03_Donum_Dei_First_Official_Logo_Certificate-REV2-CANDIDATE.pdf), [PNG](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV2-2025-11-03/2025-11-03_Donum_Dei_First_Official_Logo_Certificate-REV2-CANDIDATE.png).
 - Prior candidate preserved; revision supersedes it for historical creation milestone, pending Founder approval.
+
+## Revision 3 (2026-12-13 PT) — First Official Logo Creation — OFFICIAL / APPROVED
+
+- **Founder-approved commemorative date:** November 3, 2025 PT; date basis is the historical reconstruction documented in Revision 2, accepted by Founder. Formal adoption/archive date remains December 13, 2026.
+- **Certificate status:** **OFFICIAL / APPROVED**; Revision 2 candidate promoted byte-identically and preserved as historical evidence.
+- **Record:** [Founder approval](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV3-OFFICIAL-2026-12-13/OFFICIAL-APPROVAL.md).
+- **Official PDF:** [2025-11-03_Donum_Dei_First_Official_Logo_Certificate-OFFICIAL.pdf](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV3-OFFICIAL-2026-12-13/2025-11-03_Donum_Dei_First_Official_Logo_Certificate-OFFICIAL.pdf) — SHA-256 `fac313f43d2df61c7cac96e1724972de974b87df951761f2ef82ab77f51a0c8e`.
+- **Official PNG:** [2025-11-03_Donum_Dei_First_Official_Logo_Certificate-OFFICIAL.png](../certificates/2026/2026-12-13_Donum_First-Official-Logo-Adoption/revisions/REV3-OFFICIAL-2026-12-13/2025-11-03_Donum_Dei_First_Official_Logo_Certificate-OFFICIAL.png) — SHA-256 `636950acea46005dcc258653bbbe5cc5b042ead086fa87be2142a13ea26dfdf0`.
