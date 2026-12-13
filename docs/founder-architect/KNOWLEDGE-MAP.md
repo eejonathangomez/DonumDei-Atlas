@@ -26,6 +26,8 @@ Entry: [START-HERE.md](./START-HERE.md)
 | [EFFICIENCY-LOOP-HANDSHAKE.md](../EFFICIENCY-LOOP-HANDSHAKE.md) | Durable Atlas/DORY/Cursor recovery protocol (`DORY handshake`) |
 | [efficiency-loop-handshake.json](../../handshake/efficiency-loop-handshake.json) | Machine-readable handshake manifest |
 | [efficiency-loop-handshake-lessons.json](../lessons/efficiency-loop-handshake-lessons.json) | Deduplicated reusable recovery lessons |
+| [Detective Donum canonical reference](../design/detective-donum/CANONICAL-REFERENCE.md) | Atlas pointer to TradingBot `DetectiveDonum.png` (no redesign) |
+| [Certificate selection & archive](../institutional-milestones/CERTIFICATE-SELECTION-AND-ARCHIVE.md) | Milestone certificate defaults and archive procedures |
 
 ---
 
