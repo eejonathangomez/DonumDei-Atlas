@@ -26,6 +26,20 @@ Historical superseded V1 files remain in the same Project `docs/` folder with SU
 
 Sections **17–20** on every formal paste: Engineering retrospective · Continuous improvement · Enhancement/innovation (`NOW`/`NEXT`/`LATER`/`REJECT`) · Independent strategic feedback (`AGREE`/`IMPROVE`/`CHALLENGE`/`REFUSE`).
 
+## Inline chat delivery (mandatory)
+
+Formal pastes must be **visible copyable plain-text in chat**. Forbidden sole substitutes: `$file:` tokens, temp/local absolute paths, attachments-only, Library/store links-only. Auto-file-ref → re-emit inline (`PART n/N` OK). Detail in Project-store V2 body.
+
+## Handshake skill REUSE (no parallel standard)
+
+`DonumDei-Atlas/.cursor/skills/breadmaker-cursor-handshake/SKILL.md` is **missing** on `main`. Until a thin Atlas pointer skill is separately authorized, recover via:
+
+1. Personal skill: `C:\Users\eejon\.cursor\skills\breadmaker-cursor-handshake\SKILL.md` (**REUSE**)
+2. This pointer + `EFFICIENCY-LOOP-ENGINEERING-REPORTING-STANDARD-V1.md` + `.cursor/skills/reminder-handshake/`
+3. Project-store canonical V2 body (above)
+
+Do **not** invent a competing handoff body or second editable standard.
+
 ## Safety
 
 Does not CLEAR STOP · does not grant LIVE/mailbox/merge/broker/model install.

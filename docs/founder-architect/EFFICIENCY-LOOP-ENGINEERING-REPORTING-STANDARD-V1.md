@@ -14,6 +14,8 @@ Canonical Project-store body (do **not** duplicate here):
 
 Every formal checkpoint / execution / authorization / acceptance / closeout paste must include sections **1–20** (V1 sections 1–16 preserved + mandatory retrospective, continuous improvement, enhancement/innovation NOW|NEXT|LATER|REJECT, independent strategic feedback AGREE|IMPROVE|CHALLENGE|REFUSE). Evidence classes: VERIFIED / REPORTED / PARTIAL / BLOCKED / PENDING. Links are archival only.
 
+**Inline chat delivery:** the paste must be visible plain-text **in the chat message itself**. Forbidden sole substitutes: `$file:` / temp paths / attachments-only / Library links-only. Split as `PART n/N` if needed.
+
 ## Compact handshake recovery (unchanged)
 
 For `DORY handshake` / `Atlas Handshake` recovery summaries, continue to use the compact `ATLAS HANDSHAKE` shape in `docs/EFFICIENCY-LOOP-HANDSHAKE.md`. That compact recovery block is **not** a substitute for a formal V2 campaign paste.
