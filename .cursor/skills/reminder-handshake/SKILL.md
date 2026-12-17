@@ -11,6 +11,8 @@ description: >-
 
 **Goal:** Reconstruct the proven operating model for Atlas without Founder reteaching. Knowledge recovery only — **never** grant READY or invent authority from documentation.
 
+**Formal campaign pastes (not this compact recovery block):** recover **GLOBAL-SELF-CONTAINED-ENGINEERING-HANDOFF-STANDARD-V2** via `docs/founder-architect/GLOBAL-SELF-CONTAINED-ENGINEERING-HANDOFF-STANDARD-V2.md` (Project-store canonical body). Compact `ATLAS HANDSHAKE` output below remains for recovery only.
+
 **Founder phrase:** `DORY handshake`
 
 ## Required reads (every invocation)

@@ -174,6 +174,7 @@ next: <smallest safe step or "await Founder/DORY">
 ## Related pointers (reference only)
 
 - Founder/Architect bootstrap: `docs/founder-architect/START-HERE.md`
+- Formal campaign paste shape (ADOPTED V2; Project-store canonical — do not fork a competing body here): `docs/founder-architect/GLOBAL-SELF-CONTAINED-ENGINEERING-HANDOFF-STANDARD-V2.md` · reporting pointer `docs/founder-architect/EFFICIENCY-LOOP-ENGINEERING-REPORTING-STANDARD-V1.md` (historical V1 outline superseded; formal pastes use V2 sections 1–20)
 - DORY simple architecture (control repo): `DORY_LOOP_CONTROL/docs/DORY_V2_SIMPLE_ARCHITECTURE.md`
 - Dual-Atlas clarification (control repo): `DORY_LOOP_CONTROL/docs/ATLAS_WHAT_IS_AND_IS_NOT.md`
 
