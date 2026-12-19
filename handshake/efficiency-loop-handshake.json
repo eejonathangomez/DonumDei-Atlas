@@ -82,8 +82,17 @@
     "Confirm roles Founder/Atlas/DORY/Cursor and Atlas != DORY",
     "Verify live control truth from DORY_LOOP_CONTROL/v2 (STATE, TASK, RESULT, STOP, worker, publish flags) — never trust baked PID or sequence",
     "If live truth conflicts with docs, prefer live truth and report mismatch",
+    "Before backup troubleshooting, retrieve C:\\Users\\eejon\\AppData\\Local\\DORY_DR_Preparation\\docs\\RECOVERY.md; do not invent a competing recovery source",
     "Emit compact ATLAS HANDSHAKE; do not grant READY; do not silently mutate projects"
   ],
+  "disaster_recovery_procedure": {
+    "canonical": "C:\\Users\\eejon\\AppData\\Local\\DORY_DR_Preparation\\docs\\RECOVERY.md",
+    "rule": "Retrieve before backup troubleshooting. Pointer only. Not backup authorization.",
+    "seagate_serial": "NA8T1PYC",
+    "seagate_label": "Seagate Backup Plus Drive",
+    "historical_letter": "E:",
+    "repository": "E:\\DORY_Disaster_Recovery\\restic-repo-seagate"
+  },
   "transient_current_truth": {
     "note": "Observe live; never store as protocol constants",
     "examples": [

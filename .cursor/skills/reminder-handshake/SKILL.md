@@ -20,6 +20,7 @@ description: >-
 1. `docs/EFFICIENCY-LOOP-HANDSHAKE.md` — authoritative protocol
 2. `handshake/efficiency-loop-handshake.json` — machine manifest
 3. Live control truth under the DORY control repo `v2/` (`STATE.json`, and as needed `TASK.md`, `RESULT.md`, `STOP`) — **mandatory**
+4. Before backup troubleshooting: `C:\Users\eejon\AppData\Local\DORY_DR_Preparation\docs\RECOVERY.md` — canonical Seagate / restic procedure. Do not invent a competing recovery source.
 
 If the control repo path is unknown, locate `eejonathangomez/dory-loop-control` / local `DORY_LOOP_CONTROL` and say so. Do not invent mailbox state.
 
@@ -33,6 +34,7 @@ If the control repo path is unknown, locate `eejonathangomez/dory-loop-control` 
 - Do **not** silently mutate any project during recovery.
 - Do **not** bake or trust stale PID / sequence / checkpoint values from chat or old docs — verify live.
 - If live truth conflicts with the handshake doc, **live truth wins**; report the mismatch before action.
+- Before backup troubleshooting, retrieve `C:\Users\eejon\AppData\Local\DORY_DR_Preparation\docs\RECOVERY.md`. Do not invent a competing recovery source.
 
 ## Procedure
 

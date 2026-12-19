@@ -171,11 +171,24 @@ next: <smallest safe step or "await Founder/DORY">
 
 ---
 
+## Backup troubleshooting retrieval (permanent, 2026-12-19 PT)
+
+Canonical disaster-recovery procedure: `C:\Users\eejon\AppData\Local\DORY_DR_Preparation\docs\RECOVERY.md`.
+
+Before any Seagate or restic backup troubleshooting, future Atlas, Cursor, and DORY sessions must retrieve that procedure. Do not copy it into a second recovery manual. Handshake text here is a retrieval pointer, not a competing source of truth, and not backup authorization.
+
+Seagate identity to recover with the procedure: serial `NA8T1PYC`; label `Seagate Backup Plus Drive`; historical letter `E:`; repository `E:\DORY_Disaster_Recovery\restic-repo-seagate`. Resolve the live letter by serial.
+
+A physically connected drive that is unavailable is not, by itself, hardware failure. Follow the recovered pre-backup sequence: connectivity, serial identity, leftover Offline or dismount state, established safe activation, volume and repository identity, secure authentication, repository and manifest coverage, then authorized scope only. Offsite transfer remains a separate authorization. Major engineering milestones require a full protected ecosystem recovery checkpoint, incremental where supported, preserving existing manifest coverage and adding newly introduced critical assets.
+
+This pointer does not CLEAR STOP, grant READY, start a backup, or authorize disk mutation.
+
 ## Related pointers (reference only)
 
 - Founder/Architect bootstrap: `docs/founder-architect/START-HERE.md`
 - Formal campaign paste shape (ADOPTED V2; Project-store canonical — do not fork a competing body here): `docs/founder-architect/GLOBAL-SELF-CONTAINED-ENGINEERING-HANDOFF-STANDARD-V2.md` · reporting pointer `docs/founder-architect/EFFICIENCY-LOOP-ENGINEERING-REPORTING-STANDARD-V1.md` (historical V1 outline superseded; formal pastes use V2 sections 1–20)
 - DORY simple architecture (control repo): `DORY_LOOP_CONTROL/docs/DORY_V2_SIMPLE_ARCHITECTURE.md`
 - Dual-Atlas clarification (control repo): `DORY_LOOP_CONTROL/docs/ATLAS_WHAT_IS_AND_IS_NOT.md`
+- Canonical disaster-recovery procedure (local prep package; not this handshake): `C:\Users\eejon\AppData\Local\DORY_DR_Preparation\docs\RECOVERY.md`
 
 *Knowledge and recovery protocol only. Not execution authority. Ad Majorem Dei Gloriam.*

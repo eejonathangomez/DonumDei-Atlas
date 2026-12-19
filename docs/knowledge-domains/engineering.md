@@ -33,6 +33,7 @@ Donum Dei engineering practice as applied across the ecosystem:
 | DECS library | [engineering-case-studies](../../DonumDei-TradingPlatform/docs/engineering-case-studies/) |
 | Engineering framework | [engineering-framework](../../DonumDei-TradingPlatform/docs/engineering-framework/) |
 | Provisional Efficiency Loop v1.0 | [EFFICIENCY-LOOP-v1.0](./engineering/EFFICIENCY-LOOP-v1.0.md) — advisory method, canonical home pending, not execution authority |
+| Canonical disaster-recovery procedure | `C:\Users\eejon\AppData\Local\DORY_DR_Preparation\docs\RECOVERY.md` — retrieve before backup troubleshooting; do not fork a second manual |
 | DDTP experience | [DonumDei-TradingPlatform](../../DonumDei-TradingPlatform/) — curated, not duplicated |
 
 ---
