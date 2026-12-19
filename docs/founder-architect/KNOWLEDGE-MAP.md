@@ -26,6 +26,7 @@ Entry: [START-HERE.md](./START-HERE.md)
 | [EFFICIENCY-LOOP-HANDSHAKE.md](../EFFICIENCY-LOOP-HANDSHAKE.md) | Durable Atlas/DORY/Cursor recovery protocol (`DORY handshake`) |
 | [efficiency-loop-handshake.json](../../handshake/efficiency-loop-handshake.json) | Machine-readable handshake manifest |
 | [efficiency-loop-handshake-lessons.json](../lessons/efficiency-loop-handshake-lessons.json) | Deduplicated reusable recovery lessons |
+| `C:\Users\eejon\AppData\Local\DORY_DR_Preparation\docs\RECOVERY.md` | Canonical Seagate / restic disaster-recovery procedure. Retrieve before backup troubleshooting. Pointer only; do not copy the manual into Atlas. |
 
 ---
 

@@ -37,7 +37,7 @@ Never merge these trees. Never dump raw chat into this repository.
 
 ## Founder recovery phrase
 
-Say **`DORY handshake`**. Recovery protocol: [EFFICIENCY-LOOP-HANDSHAKE.md](../EFFICIENCY-LOOP-HANDSHAKE.md) · manifest: [`handshake/efficiency-loop-handshake.json`](../../handshake/efficiency-loop-handshake.json) · Cursor skill: `.cursor/skills/reminder-handshake/`. Always verify live DORY `v2/` truth; docs alone are not READY.
+Say **`DORY handshake`**. Recovery protocol: [EFFICIENCY-LOOP-HANDSHAKE.md](../EFFICIENCY-LOOP-HANDSHAKE.md) · manifest: [`handshake/efficiency-loop-handshake.json`](../../handshake/efficiency-loop-handshake.json) · Cursor skill: `.cursor/skills/reminder-handshake/`. Always verify live DORY `v2/` truth; docs alone are not READY. Before backup troubleshooting, retrieve `C:\Users\eejon\AppData\Local\DORY_DR_Preparation\docs\RECOVERY.md`.
 
 Formal campaign / checkpoint pastes use **GLOBAL-SELF-CONTAINED-ENGINEERING-HANDOFF-STANDARD-V2** (Project-store canonical): [GLOBAL-SELF-CONTAINED-ENGINEERING-HANDOFF-STANDARD-V2.md](./GLOBAL-SELF-CONTAINED-ENGINEERING-HANDOFF-STANDARD-V2.md) · reporting pointer [EFFICIENCY-LOOP-ENGINEERING-REPORTING-STANDARD-V1.md](./EFFICIENCY-LOOP-ENGINEERING-REPORTING-STANDARD-V1.md). Compact handshake recovery ≠ formal V2 paste.
 

@@ -43,6 +43,24 @@
       "applicability": ["any-registered-project", "control-plane-ops"]
     },
     {
+      "lesson_id": "RETRIEVE-CANONICAL-RECOVERY-PROCEDURE-BEFORE-BACKUP-TROUBLESHOOTING",
+      "scope": "REUSABLE",
+      "status": "QUALIFIED",
+      "application": "ADVISORY",
+      "authority": false,
+      "learned_from_project": "founder-architect-knowledge",
+      "triggering_task": "DORY-RECOVERY-PERMANENT-CONTEXT-UPDATE-V1",
+      "generalized_mechanism": "Future Atlas, Cursor, and DORY sessions must retrieve the canonical disaster-recovery procedure before Seagate or restic backup troubleshooting. The canonical home is DORY_DR_Preparation docs/RECOVERY.md. Handshakes point; they do not fork a second manual. An unavailable but physically connected drive is not, by itself, hardware failure.",
+      "evidence": "Founder authorization 2026-12-19 8:03 AM PT recorded permanent Seagate identity serial NA8T1PYC, label Seagate Backup Plus Drive, historical letter E:, repository E:\\DORY_Disaster_Recovery\\restic-repo-seagate, plus mandatory pre-backup and post-backup sequences in the existing recovery manual.",
+      "constraints": [
+        "advisory only",
+        "grants no READY, backup, disk mutation, or STOP CLEAR",
+        "do not store passwords",
+        "do not copy the recovery manual into Atlas"
+      ],
+      "applicability": ["atlas-recovery", "cursor-recovery", "dory-recovery", "backup-troubleshooting"]
+    },
+    {
       "lesson_id": "ATLAS-REMOTE-REQUEST-IS-NOT-EXECUTION-AUTHORITY",
       "scope": "REFERENCE",
       "status": "DEDUPLICATED-REFERENCE",
